@@ -126,7 +126,7 @@ section{position:relative}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* members: kleine portretten, originele verhouding */
-.members{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
+.members{display:flex;flex-wrap:wrap;gap:28px 24px;align-items:flex-start;justify-content:center}
 .mem{flex:0 0 auto;width:clamp(138px,17vw,210px);text-align:left;background:none;border:0;padding:0;display:block}
 .mem .ph{width:100%;border-radius:6px;transition:transform .5s var(--ease),box-shadow .5s}
 .mem .t{display:block;margin-top:12px;font-family:var(--ov-font-title);font-size:1.1rem;line-height:1.2}
@@ -137,10 +137,10 @@ section{position:relative}
 @media (max-width:520px){.members{gap:18px 14px}.mem{width:calc(50% - 7px)}}
 
 /* partners */
-.partners{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.pcard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#0f0f0f;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;text-align:left;padding:0;transition:border-color .3s,transform .5s var(--ease)}
-.pcard .body{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.pcard .lg{height:56px;border:1px dashed rgba(195,163,80,.4);border-radius:8px;display:grid;place-items:center;font-family:var(--ov-font-title);color:var(--ov-gold-2);font-size:.95rem;padding:0 10px;text-align:center}
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:stretch}
+.pcard{display:grid;grid-template-columns:minmax(0,1fr);background:#0f0f0f;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;text-align:left;padding:0;transition:border-color .3s,transform .5s var(--ease)}
+.pcard .ph{aspect-ratio:4/5!important;height:auto!important;border-radius:0}.pcard .body{padding:22px 24px 24px;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;height:100%}
+.pcard .lg{margin-top:auto;height:56px;border:1px dashed rgba(195,163,80,.4);border-radius:8px;display:grid;place-items:center;font-family:var(--ov-font-title);color:var(--ov-gold-2);font-size:.95rem;padding:0 10px;text-align:center}
 .pcard .lg img{max-height:100%;width:auto}
 .pcard h3{font-size:1.6rem;margin-bottom:4px}
 .pcard .tier{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ov-gold)}
@@ -547,7 +547,7 @@ function marquee(){
 function members(){
   $('#memGrid').innerHTML=DATA.members.map(function(m,i){
     var mark=m.reportageUrl?'Reportage':(m.podcastUrl?'Podcast':'');
-    return '<button class="mem rv" data-k="m'+i+'" style="--i:'+i+'">'+ph(m.photo,m.name)+'<span class="t">'+esc(m.name)+'</span><span class="s">'+esc(m.company||m.role||m.sector||'Ondernemer')+'</span>'+'<span class="mark">'+(mark||'&nbsp;')+'</span>'+'</button>';
+    return '<button class="mem rv" data-k="m'+i+'" style="--i:'+i+'">'+ph(m.photo,m.name)+'<span class="t">'+esc(m.name)+'</span><span class="s">'+esc(m.company||m.role||m.sector||'Ondernemer')+'</span>'+(mark?'<span class="mark">'+mark+'</span>':'')+'</button>';
   }).join('');
 }
 /* Partners */

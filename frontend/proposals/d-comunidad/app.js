@@ -9,6 +9,7 @@ const src=p=>/^(https?:|\/)/.test(p)?p:"../../"+p;
 const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const DTF=new Intl.DateTimeFormat("nl-BE",{day:"numeric",month:"long",year:"numeric"}),MTF=new Intl.DateTimeFormat("nl-BE",{month:"long",year:"numeric"}),MSF=new Intl.DateTimeFormat("nl-BE",{month:"short"});
 const pd=iso=>{const [y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d)};
+const SHOW_COUNTS=false; /* Gunter: de bezoeker mag het aantal members/partners niet kunnen afleiden. Zet op true om de aantallen weer te tonen. */
 let D,DIMS={},PEOPLE=[],COMP=[],BY={},EVBY={},ALLEV=[],dirO,dirC;
 const dim=(p,def)=>DIMS[p]||def;
 
@@ -31,7 +32,7 @@ const choose=()=>`<a class="glass opt gold rv" href="#/word-lid"><span class="ki
 const PODCAST={"lies-van-hoof":{t:"Perfect skin by Lies — in gesprek",d:"Over huid, mindset en ondernemen met aandacht. Voorbeeld van de podcastmodule op een ondernemersprofiel.",len:"32 min"}};
 const COMPOF={};const hostOf=u=>{try{return new URL(cleanUrl(u)).hostname.replace(/^www\./,"")}catch{return""}};
 const PILLARS=[["01","Artistiek portret","In je werkoutfit, met een object uit je vak. In studio The Spot in Zottegem of op jouw locatie."],["02","Online profiel","Permanent online en vindbaar per provincie, gemeente en sector."],["03","Social media","Een publicatie per jaar op onze social media."],["04","Netwerk & events","Netwerkevents waar je andere ondernemers ontmoet."]];
-const pillars=()=>PILLARS.map((p,i)=>`<article class="glass pillar rv" style="--d:${i*70}ms"><span class="n">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join("");
+const pillars=()=>PILLARS.map((p,i)=>`<article class="prow rv" style="--d:${i*70}ms"><span class="n">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join("");
 function evCard(e,i=0){const [w,h]=[3,2];return `<a class="evc rv" href="#/event/${e.slug}" data-vt-host data-ek="${e.date}" style="--d:${(i%2)*70}ms"><div class="ph" data-vt="e-${e.slug}" style="aspect-ratio:${w}/${h}"><img src="${src(e.cover)}" alt="" width="900" height="600" loading="lazy" decoding="async"></div><div class="body"><time datetime="${e.date}">${DTF.format(pd(e.date))}</time><h3>${esc(e.title)}</h3><p>${esc(e.place)}</p><small>${e.photoCount?e.photoCount+" foto's":""}${e.photoCount&&e.video?" · ":""}${e.video?"aftermovie":""}</small></div></a>`}
 function upcBlock(e,i=0){const d=pd(e.date);return `<article class="solid upc rv" data-ek="${e.date}" style="--d:${i*70}ms"><div class="dbig" aria-hidden="true"><b>${d.getDate()}</b><span>${MSF.format(d).replace(".","")}</span></div><div><h3>${esc(e.title)}</h3><p><time datetime="${e.date}">${DTF.format(d)}</time> · ${esc(e.place)}</p><a href="#/contact">Meer info aanvragen</a></div></article>`}
 const cleanUrl=u=>{try{const x=new URL(String(u).replace(/&#038;/g,"&"));["fbclid","utm_id","utm_source","utm_medium","utm_campaign"].forEach(k=>x.searchParams.delete(k));return x.href}catch{return ""}};
@@ -49,10 +50,10 @@ function Directory(kind,fRoot,lRoot,{row,onChange,onHover}={}){
  const filtered=()=>list.filter(match);
  function fillMun(){const ms=S.prov?munAll.filter(m=>m.prov===S.prov):munAll;sm.innerHTML=`<option value="">Alle gemeenten</option>`+(S.prov?ms.map(m=>`<option value="${m.slug}">${esc(m.label)}</option>`):D.provinces.map(p=>`<optgroup label="${esc(p.label)}">${p.municipalities.map(m=>`<option value="${m.slug}">${esc(m.label)}</option>`).join("")}</optgroup>`)).join("");sm.value=S.mun}
  function render(append){const res=filtered(),total=list.length,vis=res.slice(0,S.shown);
-  cnt.textContent=`${res.length===total?res.length:res.length+" van "+total} ${res.length===1&&total===1?word[0]:word[1]}`;
+  cnt.textContent=SHOW_COUNTS?`${res.length===total?res.length:res.length+" van "+total} ${res.length===1&&total===1?word[0]:word[1]}`:"";
   if(!append){grid.innerHTML=res.length?vis.map(card).join(""):`<div class="empty"><p>Geen ${word[1]} gevonden voor deze zoekopdracht.</p><button class="btn clear" type="button">Filters wissen</button></div>`}
   else{const from=grid.children.length;grid.insertAdjacentHTML("beforeend",vis.slice(from).map((p,i)=>card(p,i)).join(""))}
-  observe(grid);more.hidden=res.length<=S.shown;const mb=$("button",more);mb.textContent=`Meer laden (${Math.min(S.shown,res.length)} van ${res.length})`;
+  observe(grid);more.hidden=res.length<=S.shown;const mb=$("button",more);mb.textContent=SHOW_COUNTS?`Meer laden (${Math.min(S.shown,res.length)} van ${res.length})`:"Meer laden";
   onChange&&onChange(res,S)}
  function set(patch,keep){Object.assign(S,patch);if(S.mun&&!S.prov){const m=munAll.find(x=>x.slug===S.mun);if(m)S.prov=m.prov}
   if(S.mun&&S.prov&&!munAll.some(m=>m.slug===S.mun&&m.prov===S.prov)&&munAll.some(m=>m.slug===S.mun))S.mun="";
@@ -105,7 +106,7 @@ function MapView(root,svg,tip,dir){
   world=$(".world",svg);dots={};$$(".dotg",svg).forEach(g=>dots[g.dataset.k]=g);setTimeout(()=>$(".dg",svg)?.classList.remove("map-in"),1800);sync(dir.filtered(),dir.S)}
  function sync(res,S){
   const c={};res.forEach(p=>{const k=p.municipalitySlug||(p.provinceSlug?"~"+p.provinceSlug:"");c[k]=(c[k]||0)+1});
-  pts.forEach(p=>{const g=dots[p.k],n=c[p.k]||0;g.classList.toggle("dim",!n);g.classList.toggle("sel",S.mun===p.k);const t=`${p.k[0]==="~"?p.label:p.label}: ${n===p.n?p.n:n+" van "+p.n} ${p.n===1?"ondernemer":"ondernemers"}`;g.setAttribute("aria-label",t);g.dataset.tip=t});
+  pts.forEach(p=>{const g=dots[p.k],n=c[p.k]||0;g.classList.toggle("dim",!n);g.classList.toggle("sel",S.mun===p.k);const t=SHOW_COUNTS?`${p.label}: ${n===p.n?p.n:n+" van "+p.n} ${p.n===1?"ondernemer":"ondernemers"}`:p.label;g.setAttribute("aria-label",t);g.dataset.tip=t});
   $$(".prov[data-p]",svg).forEach(e=>e.classList.toggle("on",e.dataset.p===S.prov));
   let tr="none";svg.classList.toggle("zoomed",!!S.prov);
   if(S.prov&&bbox[S.prov]){const[a,b,c2,d]=bbox[S.prov],z=Math.min(900/(c2-a+80),430/(d-b+60),2.4);tr=`translate(${(450-z*(a+c2)/2).toFixed(1)}px,${(215-z*(b+d)/2).toFixed(1)}px) scale(${z.toFixed(3)})`}
@@ -266,7 +267,7 @@ document.addEventListener("pointerout",e=>{const b=e.target.closest?.(".mag");if
 
 /* ---------- formularios ---------- */
 const API=/^https?:/.test(location.protocol)&&!/[?&]noapi=1/.test(location.search);
-function setTab(t){$$(".seg[aria-label=Formulier] button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));const a=t!=="contact";$$("#cf .ap").forEach(x=>x.hidden=!a);$$("#cf .co").forEach(x=>x.hidden=a);$("#cfbtn").firstChild.textContent=a?"Verstuur mijn aanvraag ":"Verstuur bericht ";$("#cf").dataset.ep=a?"apply":"contact";$("#cf").dataset.m=t==="partner"?"partner":"member";$("#v-contact .vhead .kick").textContent=t==="contact"?"Contact":"Aanvraag";$("#ctitle").innerHTML=t==="contact"?"Neem <em>contact</em> op":t==="partner"?"Word <em>partner</em>":"Word <em>member</em>"}
+function setTab(t){$$(".seg[aria-label=Formulier] button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));const a=t!=="contact";$$("#cf .ap").forEach(x=>x.hidden=!a);$$("#cf .co").forEach(x=>x.hidden=a);$("#cfbtn").firstChild.textContent=a?"Verstuur mijn aanvraag ":"Verstuur bericht ";$("#cf").dataset.ep=a?"apply":"contact";$("#cf").dataset.m=t==="partner"?"partner":"member";$("#v-contact .vhead .kick").textContent=t==="contact"?"Contact":"Aanvraag";$("#cnote").hidden=!a}
 $(".seg[aria-label=Formulier]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h={apply:"#/word-lid",partner:"#/word-partner",contact:"#/contact"}[b.dataset.t];history.replaceState({i:idx},"",h);route(h)});
 $$("form").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();
  const msg=$(".msg",f),fd=Object.fromEntries(new FormData(f));msg.className="msg";
@@ -301,7 +302,7 @@ async function boot(){
  const feat=[...PEOPLE.filter(p=>p.featured),...PEOPLE].filter((p,i,a)=>!PARTNERS.includes(p)&&a.indexOf(p)===i).slice(0,8);
  $("#hfeat").innerHTML=feat.map(card).join("");$("#hfounder").innerHTML=$("#v-founder .founder").outerHTML;
  $("#hpillars").innerHTML=$("#cpillars").innerHTML=pillars();
- const pc=PARTNERS.map((p,i)=>`<a class="glass pcard rv" href="${href(p)}" data-vt-host style="--d:${(i%3)*70}ms">${photo(p)}<div class="body"><span class="co">${esc(p.subtitle)}</span><h3>${esc(p.name)}</h3><p>${esc(firstSentence(p.bio[0]||""))}</p></div></a>`).join("")+`<a class="glass pcard cta rv" href="#/word-partner"><div class="body"><span class="co">Business Club</span><h3>Jouw bedrijf hier?</h3><p>Word partner en toon je bedrijf én je gezicht op het platform.</p><span class="btn gold">Word partner <i class="ar">→</i></span></div></a>`;
+ const pc=PARTNERS.map((p,i)=>`<a class="glass pcard rv" href="${href(p)}" data-vt-host style="--d:${(i%3)*70}ms">${photo(p)}<div class="body"><span class="co">${esc(p.subtitle)}</span><h3>${esc(p.name)}</h3></div></a>`).join("")+`<a class="glass pcard cta rv" href="#/word-partner"><div class="body"><span class="co">Business Club</span><h3>Jouw bedrijf hier?</h3><p>Word partner en toon je bedrijf én je gezicht op het platform.</p><span class="btn gold">Word partner <i class="ar">→</i></span></div></a>`;
  $("#pcards").innerHTML=pc;$("#hpartners").innerHTML=pc;
  $("#faq").innerHTML=D.faq.map(f=>`<details class="solid rv"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
  let mv;

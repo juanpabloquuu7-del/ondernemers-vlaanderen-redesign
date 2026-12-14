@@ -400,3 +400,11 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding-block:44px 56px;color:
 .wave{display:flex;align-items:center;gap:3px;height:44px}.wave i{flex:1;min-width:2px;height:var(--h);background:var(--ov-gold-deep);border-radius:2px}
 .seg{flex-wrap:wrap}
 @media(max-width:700px){.choice,.extg{grid-template-columns:1fr}.pod{grid-template-columns:1fr}.hero{min-height:0}}
+
+/* concept: rijen met cijfer, titel en uitleg */
+.pillars{display:block;border-top:1px solid rgba(255,255,255,.12)}
+.prow{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr);gap:10px 24px;align-items:baseline;padding:clamp(20px,3vw,30px) 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.prow .n{font-family:var(--ov-font-title);color:var(--ov-gold);font-size:.95rem}
+.prow h3{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:400}.prow p{color:var(--ov-grey);max-width:52ch}
+.cnote{color:var(--ov-gold);margin-bottom:18px}
+@media(max-width:700px){.prow{grid-template-columns:44px minmax(0,1fr)}.prow p{grid-column:2}}

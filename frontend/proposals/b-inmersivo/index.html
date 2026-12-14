@@ -498,16 +498,22 @@ if(!SH)document.documentElement.classList.remove('js-off');
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var API=window.OV_API||'/api';
 
-/* Mock embebido (frontend/shared/mock.json). Sin URLs de foto: placeholders locales con proporción original. */
+/* Mock embebido: personas reales de ondernemersvlaanderen.be (frontend/shared/people.json), fotos en ../../shared/people/. Bios: texto propio de cada persona, recortado por excerpt(). */
 var DATA={
  members:[
-  {slug:"an-peeters",name:"An Peeters",role:"Interieurarchitect",sector:"Design",province:"Oost-Vlaanderen",municipality:"Gent",photo:{width:600,height:800},bio:"Ruimtes met karakter, gebouwd op vakmanschap."},
-  {slug:"bart-claes",name:"Bart Claes",role:"Zaakvoerder",company:"Claes Metaalbouw",sector:"Industrie",province:"Antwerpen",municipality:"Mechelen",photo:{width:800,height:600},bio:"Derde generatie, eerste klas staal.",podcastUrl:"#"},
-  {slug:"lien-maes",name:"Lien Maes",role:"Oprichter",company:"Maes Studio",sector:"Marketing",province:"Vlaams-Brabant",municipality:"Leuven",photo:{width:600,height:750},bio:"Merken die blijven hangen.",reportageUrl:"#"},
-  {slug:"tom-vermeulen",name:"Tom Vermeulen",role:"Chef",company:"Brasserie Tom",sector:"Horeca",province:"West-Vlaanderen",municipality:"Brugge",photo:{width:700,height:700},bio:"Seizoenskeuken zonder omwegen."}],
+  {slug:"ine-beyen",name:"Ine Beyen",sector:"Ondernemer",province:"Vlaanderen",photo:{url:"../../shared/people/ine-beyen.webp",width:720,height:1079},bio:"Mijn verleden als profrenster heeft mij gebracht tot waar ik vandaag sta. Topsport leerde mij door te zetten, leerde mij te durven, te gelov"},
+  {slug:"laura-calleeuw",name:"Laura Calleeuw",role:"Interieurarchitect",sector:"Interieur",province:"Vlaanderen",photo:{url:"../../shared/people/laura-calleeuw.webp",width:683,height:1024},bio:"Laura Calleeuw is een Belgische interieurarchitect die ruimtes ontwerpt vanuit één heldere overtuiging: een sterk interieur zie je niet alle"},
+  {slug:"christiaan-van-bignoot",name:"Christiaan Van Bignoot",sector:"Juwelen",province:"Vlaanderen",photo:{url:"../../shared/people/christiaan-van-bignoot.webp",width:720,height:1079},bio:"Samen met jou. De perfecte match om jou te begeleiden in de zoektocht naar het perfecte juweel. Hiervoor kom ik langs bij jou. Op afspraak. "},
+  {slug:"michele-thissen",name:"Michèle Thissen",role:"Oprichter",company:"A Woman’s Empire",sector:"Ondernemer",province:"Vlaanderen",photo:{url:"../../shared/people/michele-thissen.webp",width:683,height:1024},bio:"Michèle Thissen is ondernemer, mentor en oprichter van A Woman’s Empire en House of Her. Met meer dan tien jaar ervaring begeleidt zij onder"},
+  {slug:"rob-simons",name:"Rob Simons",sector:"Ondernemer",province:"Vlaanderen",photo:{url:"../../shared/people/rob-simons.webp",width:683,height:1024},bio:"Toen ik als 16-jarige puber me een wat stoerder postuur wilde aanmeten en me dus aansloot bij één van de vele (en toen nog uitsluitend) loka"},
+  {slug:"natalie-de-nul",name:"Natalie De Nul",company:"VORM",sector:"Interieur",province:"Vlaanderen",photo:{url:"../../shared/people/natalie-de-nul.webp",width:683,height:1024},bio:"Ik ben Natalie De Nul, het gezicht achter VORM. Met VORM help ik mensen om van hun huis een warme, persoonlijke plek te maken die écht bij h"},
+  {slug:"neven-soldo",name:"Neven Soldo",company:"SOLDO CREPI",sector:"Bouw",province:"Vlaanderen",photo:{url:"../../shared/people/neven-soldo.webp",width:683,height:1024},bio:"Bij SOLDO CREPI isoleren we uw woning en steken die vervolgens in een nieuw kleedje. “Verstandig bouwen of renoveren begint steeds met isole"},
+  {slug:"karen-rigole",name:"Karen Rigole",role:"Zaakvoerder",company:"Home 4 You Gent",sector:"Vastgoed",municipality:"Gent",province:"Oost-Vlaanderen",photo:{url:"../../shared/people/karen-rigole.webp",width:720,height:1079},bio:"Ik ben Karen Rigole, zaakvoerder van Home 4 You Gent, erkend vastgoedmakelaar en schatter-expert met meer dan tien jaar ervaring in de vastg"},
+  {slug:"david-verschueren",name:"David Verschueren",sector:"Ondernemer",province:"Vlaanderen",photo:{url:"../../shared/people/david-verschueren.webp",width:683,height:1024},bio:"Ik geloof dat je geen groot bedrijf hoeft te zijn om een grote impact te maken. Tijdens mijn jaren bij Odoo leerde ik honderden ondernemers "}],
  partners:[
-  {slug:"voorbeeld-bank",name:"Voorbeeld Bank",tier:"club",person:"Eva Jacobs",logo:{},portrait:{width:600,height:800},bio:"Financiële partner van de Business Club."},
-  {slug:"voorbeeld-legal",name:"Voorbeeld Legal",tier:"partner",person:"Karel De Smet",logo:{},portrait:{width:600,height:800},bio:"Juridisch advies voor ondernemers."}],
+  {slug:"niels-van-rijsselberghe",name:"SBB Accountants & Adviseurs",tier:"partner",person:"Niels Van Rijsselberghe",logo:{},portrait:{url:"../../shared/people/niels-van-rijsselberghe.webp",width:720,height:1079},bio:"Ik ben Niels Van Rijsselberghe - bruggenbouwer bij SBB Accountants & Adviseurs. Al meer dan 10 jaar werk ik met passie voor SBB. Als Custome"},
+  {slug:"gunther-de-vleeshouwer",name:"INVESTINSPAIN",tier:"partner",person:"Gunther De Vleeshouwer",logo:{},portrait:{url:"../../shared/people/gunther-de-vleeshouwer.webp",width:683,height:1024},bio:"Ik ben Gunther De Vleeshouwer founder van INVESTINSPAIN. Wij begeleiden klanten in alle facetten van hun leven in Zuid-Spanje. Met INVESTINS"},
+  {slug:"tom-noyez",name:"Noyez Performance",tier:"partner",person:"Tom Noyez",logo:{},portrait:{url:"../../shared/people/tom-noyez.webp",width:720,height:1079},bio:"Hoeveel heb jij in je professionele leven al verloren door niet of niet goed te onderhandelen?Veel ondernemers zijn ervan overtuigd dat ze s"}],
  events:[
   {slug:"netwerkavond-2027",title:"Netwerkavond",startsAt:"2027-01-28T19:00:00",venue:"Voorbeeldlocatie",city:"Zottegem",description:"Een avond voor leden en partners.",ticketUrl:"#",status:"upcoming"},
   {slug:"zomerborrel-2026",title:"Zomerborrel",startsAt:"2026-06-12T18:00:00",venue:"Voorbeeldlocatie",city:"Gent",description:"Terugblik met foto's.",status:"past"}],
@@ -517,11 +523,16 @@ var DATA={
 var $=function(s,c){return (c||document).querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ini(n){return n.split(/\s+/).map(function(w){return w[0]}).slice(0,2).join('')}
-var PIC={},PICN=0;
-function pic(name){if(!PIC[name])PIC[name]='assets/portraits/m'+((PICN++%8)+1)+'.svg';return PIC[name]}
+/* extracto ≤140: frase completa si la hay; si no, corte en palabra + … */
+function excerpt(b){b=String(b||'').replace(/\s+/g,' ').trim();if(!b)return '';
+  var s=b.slice(0,140),m=s.match(/^[\s\S]*[.!?]["”’]?(?=\s|$)/);
+  if(b.length<=140&&/[.!?"”’]$/.test(b))return b;
+  if(m&&m[0].length>25)return m[0];
+  return s.replace(/\s+\S*$/,'').replace(/[\s,;:\-–—]+$/,'')+'…'}
+function loc(o){return o.municipality&&o.province?o.municipality+', '+o.province:(o.province||'Vlaanderen')}
 function ph(img,name,extra){
-  var w=(img&&img.width)||3,h=(img&&img.height)||4,u=(img&&img.url)||pic(name);
-  return '<div class="ph" style="aspect-ratio:'+w+'/'+h+';'+(extra||'')+'" role="img" aria-label="Portret '+esc(name)+'"><img src="'+esc(u)+'" alt="" loading="lazy" width="'+w+'" height="'+h+'"></div>';
+  var w=(img&&img.width)||3,h=(img&&img.height)||4,u=img&&img.url;
+  return '<div class="ph" style="aspect-ratio:'+w+'/'+h+';'+(extra||'')+'" role="img" aria-label="Portret '+esc(name)+'">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" width="'+w+'" height="'+h+'">':esc(ini(name)))+'</div>';
 }
 
 /* Marquee */
@@ -536,14 +547,14 @@ function marquee(){
 function members(){
   $('#memGrid').innerHTML=DATA.members.map(function(m,i){
     var mark=m.reportageUrl?'Reportage':(m.podcastUrl?'Podcast':'');
-    return '<button class="mem rv" data-k="m'+i+'" style="--i:'+i+'">'+ph(m.photo,m.name)+'<span class="t">'+esc(m.name)+'</span><span class="s">'+esc(m.company||m.role)+'</span>'+'<span class="mark">'+(mark||'&nbsp;')+'</span>'+'</button>';
+    return '<button class="mem rv" data-k="m'+i+'" style="--i:'+i+'">'+ph(m.photo,m.name)+'<span class="t">'+esc(m.name)+'</span><span class="s">'+esc(m.company||m.role||m.sector||'Ondernemer')+'</span>'+'<span class="mark">'+(mark||'&nbsp;')+'</span>'+'</button>';
   }).join('');
 }
 /* Partners */
 function partners(){
   $('#parGrid').innerHTML=DATA.partners.map(function(p,i){
     var lg=p.logo&&p.logo.url?'<img src="'+esc(p.logo.url)+'" alt="'+esc(p.name)+'">':esc(p.name);
-    return '<button class="pcard rv '+(p.tier==='club'?'club':'')+'" data-k="p'+i+'">'+ph(p.portrait,p.person||p.name,'height:100%')+'<div class="body"><div><span class="tier">'+(p.tier==='club'?'Business Club':'Partner')+'</span><h3>'+esc(p.person||p.name)+'</h3><p>'+esc(p.bio||'')+'</p></div><div class="lg">'+lg+'</div></div></button>';
+    return '<button class="pcard rv '+(p.tier==='club'?'club':'')+'" data-k="p'+i+'">'+ph(p.portrait,p.person||p.name,'height:100%')+'<div class="body"><div><span class="tier">'+(p.tier==='club'?'Business Club':'Partner')+'</span><h3>'+esc(p.person||p.name)+'</h3><p>'+esc(excerpt(p.bio))+'</p></div><div class="lg">'+lg+'</div></div></button>';
   }).join('');
 }
 /* Events */
@@ -575,12 +586,12 @@ var dlg=$('#dlg'),last;
 function profile(k){
   var t=k[0],i=+k.slice(1),o=t==='m'?DATA.members[i]:DATA.partners[i];
   var name=t==='m'?o.name:(o.person||o.name),img=t==='m'?o.photo:o.portrait;
-  var meta=t==='m'?[o.role,o.company,o.municipality+', '+o.province].filter(Boolean).join(' · '):(o.tier==='club'?'Business Club':'Partner')+' · '+o.name;
+  var meta=t==='m'?[o.role,o.company,loc(o)].filter(Boolean).join(' · '):(o.tier==='club'?'Business Club':'Partner')+' · '+o.name;
   var acts='';
   if(o.reportageUrl)acts+='<a class="btn" href="'+esc(o.reportageUrl)+'" target="_blank" rel="noopener">Lees de reportage</a>';
   if(o.podcastUrl)acts+='<a class="btn ghost" href="'+esc(o.podcastUrl)+'" target="_blank" rel="noopener">Beluister de podcast</a>';
   if(o.website)acts+='<a class="btn ghost" href="'+esc(o.website)+'" target="_blank" rel="noopener">Website</a>';
-  $('#pf').innerHTML=ph(img,name,'height:100%')+'<div class="info"><p class="eyebrow">'+(t==='m'?esc(o.sector):'Partner')+'</p><h3>'+esc(name)+'</h3><p class="meta">'+esc(meta)+'</p><p class="lead">'+esc(o.bio||'')+'</p>'+(o.podcastUrl&&!o.reportageUrl?'<div class="embed">Podcast-embed verschijnt hier</div>':'')+(o.reportageUrl?'<div class="embed">Reportage-embed verschijnt hier</div>':'')+'<div class="acts">'+acts+'</div></div>';
+  $('#pf').innerHTML=ph(img,name,'height:100%')+'<div class="info"><p class="eyebrow">'+(t==='m'?esc(o.sector||'Ondernemer'):'Partner')+'</p><h3>'+esc(name)+'</h3><p class="meta">'+esc(meta)+'</p><p class="lead">'+esc(excerpt(o.bio))+'</p>'+(o.podcastUrl&&!o.reportageUrl?'<div class="embed">Podcast-embed verschijnt hier</div>':'')+(o.reportageUrl?'<div class="embed">Reportage-embed verschijnt hier</div>':'')+'<div class="acts">'+acts+'</div></div>';
   last=document.activeElement;dlg.showModal();
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)profile(b.dataset.k)});
@@ -654,7 +665,7 @@ render();
 if(SH){var el=document.getElementById(SH);if(SH==='dialog')profile('m1');
   else if(el){for(var n=el;n&&n!==document.body;n=n.parentNode)[].forEach.call(n.parentNode.children,function(c){if(c!==n&&!c.matches('.nav'))c.style.display='none'});onScroll()}}
 /* Con API disponible (http/https) sustituye el mock; si falla, se queda el mock */
-if(/^https?:/.test(location.protocol)){
+if(/^https?:/.test(location.protocol)&&!/[?&]noapi=1/.test(location.search)){
   Promise.all(['members','partners','events','testimonials'].map(function(k){return fetch(API+'/'+k).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){if(Array.isArray(d)&&d.length)DATA[k]=d}).catch(function(){})})).then(function(){render()});
 }
 })();

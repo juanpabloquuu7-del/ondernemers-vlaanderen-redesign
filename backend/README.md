@@ -8,7 +8,7 @@ cd backend
 npm install
 cp .env.example .env
 npm run hash-password -- 'tu-contraseña'   # pega el resultado en ADMIN_PASSWORD_HASH (entre comillas simples en .env)
-npm run seed                                # datos ficticios (borra y recrea el contenido)
+npm run seed                                # borra y recrea el contenido: 12 miembros + 3 partners reales (lee ../frontend/shared/people.json y copia las fotos a uploads/people/; ruta con FRONTEND_DIR, si falta usa datos ficticios). Events y testimonials son de ejemplo ("voorbeeld")
 npm run dev                                 # http://localhost:3000/api
 ```
 Producción: `npm run build && npm start`. Tests: `npm test`.

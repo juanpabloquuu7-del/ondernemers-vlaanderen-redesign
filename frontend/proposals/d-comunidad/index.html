@@ -70,7 +70,7 @@ header{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
 /* placeholder photo */
 .ph{position:relative;width:100%;overflow:hidden;background:linear-gradient(160deg,#2a2a2a,#141414)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph::after{content:"Placeholder";position:absolute;left:8px;bottom:8px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.ph.pl::after{content:"Placeholder";position:absolute;left:8px;bottom:8px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45)}
 /* proof */
 .proof{padding-block:36px;border-block:1px solid rgba(255,255,255,.07)}
 .logos{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
@@ -102,7 +102,7 @@ header{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(3.4);opacity:0}}
 .maplab{font-size:12px;fill:#b0b0b0;paint-order:stroke;stroke:#0a0a0a;stroke-width:3px;pointer-events:none;letter-spacing:.06em;text-transform:uppercase}
 .filters{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips[hidden]{display:none}.chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:40px;padding:0 16px;border-radius:100px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);font-size:.85rem;transition:all .2s}
 .chip[aria-pressed=true]{background:var(--ov-gold);border-color:var(--ov-gold);color:#0a0a0a;font-weight:500}
 @media(hover:hover){.chip:not([aria-pressed=true]):hover{border-color:var(--ov-gold)}}
@@ -295,7 +295,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding-block:44px 56px;color:
 
 <section id="netwerk">
  <div class="wrap">
-  <div class="head"><div><p class="kick">Members</p><h2>Ontmoet het <em>netwerk</em>.</h2><p class="lead">Filter op provincie of sector, of tik een punt op de kaart. Open een profiel voor het volledige verhaal.</p></div></div>
+  <div class="head"><div><p class="kick">Members</p><h2>Ontmoet het <em>netwerk</em>.</h2><p class="lead">Filter op sector en open een profiel voor het volledige verhaal. De kaart toont alleen profielen met bekende locatie.</p></div></div>
   <div class="net">
    <div class="mapbox glass">
     <svg viewBox="0 0 505 300" role="group" aria-label="Schematische kaart van Vlaanderen" id="map">
@@ -308,7 +308,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding-block:44px 56px;color:
      </g>
      <g id="dots"></g>
     </svg>
-    <p class="note" style="text-align:center">Schematisch, niet op schaal.</p>
+    <p class="note" style="text-align:center">Schematisch, niet op schaal. Locatie volgt voor de overige profielen.</p>
    </div>
    <div>
     <div class="filters">
@@ -377,7 +377,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding-block:44px 56px;color:
  <div class="wrap cf">
   <div class="solid"><p class="kick">Concept</p><h2>Portret, profiel, netwerk.</h2><p>Elk lid krijgt een artistiek portret dat jaren meegaat, een online profiel en een plek in een community die elkaar versterkt. Concepttekst is een voorstel en wordt met de klant afgestemd.</p></div>
   <div class="solid"><p class="kick">Founder</p>
-   <div class="founder"><div class="ph" style="aspect-ratio:3/4" data-ph="GV"></div><div><h3>Gunter</h3><p style="margin:6px 0 0">Oprichter van Ondernemers Vlaanderen. <span class="tbc">[te bevestigen door klant]</span> Bio en portret volgen.</p></div></div></div>
+   <div class="founder"><div class="ph pl" style="aspect-ratio:3/4"><img src="assets/portraits/founder.svg" alt="" width="600" height="800"></div><div><h3 class="tbc">[te bevestigen door klant]</h3><p style="margin:6px 0 0">Oprichter van Ondernemers Vlaanderen. Naam, bio en portret volgen.</p></div></div></div>
  </div>
 </section>
 
@@ -431,26 +431,29 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding-block:44px 56px;color:
 <script>
 /* Data: zelfde vorm als docs/api.md, uitgebreid voor deze propose. Embedded (uitgebreide kopie van shared/mock.json), werkt via file://. */
 const FALLBACK={members:[
-{slug:"an-peeters",name:"An Peeters",role:"Interieurarchitect",sector:"Design",province:"Oost-Vlaanderen",municipality:"Gent",photo:{width:600,height:800},bio:"Ruimtes met karakter, gebouwd op vakmanschap."},
-{slug:"bart-claes",name:"Bart Claes",role:"Zaakvoerder",company:"Claes Metaalbouw",sector:"Industrie",province:"Antwerpen",municipality:"Mechelen",photo:{width:800,height:600},bio:"Derde generatie, eerste klas staal.",podcastUrl:"#podcast"},
-{slug:"lien-maes",name:"Lien Maes",role:"Oprichter",company:"Maes Studio",sector:"Marketing",province:"Vlaams-Brabant",municipality:"Leuven",photo:{width:600,height:750},bio:"Merken die blijven hangen.",reportageUrl:"#reportage"},
-{slug:"tom-vermeulen",name:"Tom Vermeulen",role:"Chef",company:"Brasserie Tom",sector:"Horeca",province:"West-Vlaanderen",municipality:"Brugge",photo:{width:700,height:700},bio:"Seizoenskeuken zonder omwegen."},
-{slug:"sara-willems",name:"Sara Willems",role:"Tandarts",sector:"Zorg",province:"Limburg",municipality:"Hasselt",photo:{width:600,height:800},bio:"Zorg met tijd en aandacht.",reportageUrl:"#reportage"},
-{slug:"joris-dc",name:"Joris De Clercq",role:"Zaakvoerder",company:"DC Bouw",sector:"Bouw",province:"Oost-Vlaanderen",municipality:"Zottegem",photo:{width:640,height:800},bio:"Bouwen met respect voor de streek."},
-{slug:"eline-h",name:"Eline Hermans",role:"Eigenaar",company:"Atelier Eline",sector:"Design",province:"West-Vlaanderen",municipality:"Kortrijk",photo:{width:800,height:600},bio:"Handgemaakt, met oog voor detail."},
-{slug:"wout-v",name:"Wout Verhaegen",role:"Adviseur",company:"Verhaegen Advies",sector:"Marketing",province:"Antwerpen",municipality:"Antwerpen",photo:{width:600,height:750},bio:"Strategie die uitvoerbaar blijft.",podcastUrl:"#podcast"}],
+{"slug":"ine-beyen","name":"Ine Beyen","sector":"Ondernemer","photo":{"url":"shared/people/ine-beyen.webp","width":720,"height":1079},"bio":"Mijn verleden als profrenster heeft mij gebracht tot waar ik vandaag sta.","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/ine-beyen/"},
+{"slug":"niels-van-rijsselberghe","name":"Niels Van Rijsselberghe","company":"SBB Accountants & Adviseurs","sector":"Financieel","photo":{"url":"shared/people/niels-van-rijsselberghe.webp","width":720,"height":1079},"bio":"Ik ben Niels Van Rijsselberghe - bruggenbouwer bij SBB Accountants & Adviseurs. Al meer dan 10 jaar werk ik met passie voor SBB.","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/niels-van-rijsselberghe/"},
+{"slug":"laura-calleeuw","name":"Laura Calleeuw","role":"Interieurarchitect","sector":"Interieur","photo":{"url":"shared/people/laura-calleeuw.webp","width":683,"height":1024},"bio":"Laura Calleeuw is een Belgische interieurarchitect die ruimtes ontwerpt vanuit één heldere overtuiging: een sterk interieur zie je niet…","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/laura-calleeuw/"},
+{"slug":"gunther-de-vleeshouwer","name":"Gunther De Vleeshouwer","role":"Founder","company":"INVESTINSPAIN","sector":"Ondernemer","photo":{"url":"shared/people/gunther-de-vleeshouwer.webp","width":683,"height":1024},"bio":"Ik ben Gunther De Vleeshouwer founder van INVESTINSPAIN. Wij begeleiden klanten in alle facetten van hun leven in Zuid-Spanje.","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/gunther-de-vleeshouwer/"},
+{"slug":"christiaan-van-bignoot","name":"Christiaan Van Bignoot","sector":"Juwelen","photo":{"url":"shared/people/christiaan-van-bignoot.webp","width":720,"height":1079},"bio":"Samen met jou. De perfecte match om jou te begeleiden in de zoektocht naar het perfecte juweel. Hiervoor kom ik langs bij jou. Op afspraak.","source":"https://ondernemersvlaanderen.be/portretten/featured/christiaan-van-bignoot/"},
+{"slug":"tom-noyez","name":"Tom Noyez","company":"Noyez Performance","sector":"Ondernemer","photo":{"url":"shared/people/tom-noyez.webp","width":720,"height":1079},"bio":"Hoeveel heb jij in je professionele leven al verloren door niet of niet goed te onderhandelen?Veel ondernemers zijn ervan overtuigd dat ze…","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/tom-noyez/"},
+{"slug":"michele-thissen","name":"Michèle Thissen","role":"Oprichter","company":"A Woman's Empire","sector":"Ondernemer","photo":{"url":"shared/people/michele-thissen.webp","width":683,"height":1024},"bio":"Michèle Thissen is ondernemer, mentor en oprichter van A Woman’s Empire en House of Her.","source":"https://ondernemersvlaanderen.be/portretten/featured/michele-thissen/"},
+{"slug":"rob-simons","name":"Rob Simons","sector":"Ondernemer","photo":{"url":"shared/people/rob-simons.webp","width":683,"height":1024},"bio":"Toen ik als 16-jarige puber me een wat stoerder postuur wilde aanmeten en me dus aansloot bij één van de vele (en toen nog uitsluitend)…","source":"https://ondernemersvlaanderen.be/portretten/featured/rob-simons/"},
+{"slug":"natalie-de-nul","name":"Natalie De Nul","company":"VORM","sector":"Interieur","photo":{"url":"shared/people/natalie-de-nul.webp","width":683,"height":1024},"bio":"Ik ben Natalie De Nul, het gezicht achter VORM.","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/natalie-de-nul/"},
+{"slug":"neven-soldo","name":"Neven Soldo","company":"SOLDO CREPI","sector":"Isolatie","photo":{"url":"shared/people/neven-soldo.webp","width":683,"height":1024},"bio":"Bij SOLDO CREPI isoleren we uw woning en steken die vervolgens in een nieuw kleedje.","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/neven-soldo/"},
+{"slug":"karen-rigole","name":"Karen Rigole","role":"Zaakvoerder","company":"Home 4 You Gent","sector":"Vastgoed","province":"Oost-Vlaanderen","municipality":"Gent","photo":{"url":"shared/people/karen-rigole.webp","width":720,"height":1079},"bio":"Ik ben Karen Rigole, zaakvoerder van Home 4 You Gent, erkend vastgoedmakelaar en schatter-expert met meer dan tien jaar ervaring in de…","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/karen-rigole/"},
+{"slug":"david-verschueren","name":"David Verschueren","sector":"Ondernemer","photo":{"url":"shared/people/david-verschueren.webp","width":683,"height":1024},"bio":"Ik geloof dat je geen groot bedrijf hoeft te zijn om een grote impact te maken.","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/david-verschueren/"}],
 partners:[
-{slug:"voorbeeld-bank",name:"Voorbeeld Bank",tier:"club",person:"Eva Jacobs",portrait:{width:600,height:800},bio:"Financiële partner van de Business Club.",reportageUrl:"#reportage"},
-{slug:"voorbeeld-legal",name:"Voorbeeld Legal",tier:"partner",person:"Karel De Smet",portrait:{width:600,height:800},bio:"Juridisch advies voor ondernemers."},
-{slug:"voorbeeld-verzekering",name:"Voorbeeld Verzekeringen",tier:"club",person:"Nadia Peeters",portrait:{width:600,height:800},bio:"Zekerheid voor groeiende bedrijven.",podcastUrl:"#podcast"},
-{slug:"voorbeeld-ict",name:"Voorbeeld ICT",tier:"partner",person:"Pieter Goossens",portrait:{width:600,height:800},bio:"IT-oplossingen voor kmo's."}],
+{"slug":"niels-van-rijsselberghe","name":"SBB Accountants & Adviseurs","tier":"partner","person":"Niels Van Rijsselberghe","portrait":{"url":"shared/people/niels-van-rijsselberghe.webp","width":720,"height":1079},"bio":"Ik ben Niels Van Rijsselberghe - bruggenbouwer bij SBB Accountants & Adviseurs. Al meer dan 10 jaar werk ik met passie voor SBB.","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/niels-van-rijsselberghe/"},
+{"slug":"gunther-de-vleeshouwer","name":"INVESTINSPAIN","tier":"partner","person":"Gunther De Vleeshouwer","portrait":{"url":"shared/people/gunther-de-vleeshouwer.webp","width":683,"height":1024},"bio":"Ik ben Gunther De Vleeshouwer founder van INVESTINSPAIN. Wij begeleiden klanten in alle facetten van hun leven in Zuid-Spanje.","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/gunther-de-vleeshouwer/"},
+{"slug":"tom-noyez","name":"Noyez Performance","tier":"partner","person":"Tom Noyez","portrait":{"url":"shared/people/tom-noyez.webp","width":720,"height":1079},"bio":"Hoeveel heb jij in je professionele leven al verloren door niet of niet goed te onderhandelen?Veel ondernemers zijn ervan overtuigd dat ze…","source":"https://ondernemersvlaanderen.be/portretten/ondernemers/tom-noyez/"}],
 events:[
 {slug:"netwerkavond-2027",title:"Netwerkavond",startsAt:"2027-01-28T19:00:00",venue:"Voorbeeldlocatie",city:"Zottegem",description:"Een avond voor leden en partners.",ticketUrl:"#",status:"upcoming"},
 {slug:"business-club-lunch",title:"Business Club lunch",startsAt:"2027-02-18T12:00:00",venue:"Voorbeeldlocatie",city:"Gent",description:"Lunch voor Business Club-leden.",ticketUrl:"#",status:"upcoming"},
 {slug:"voorjaarsborrel",title:"Voorjaarsborrel",startsAt:"2027-03-25T18:30:00",venue:"Voorbeeldlocatie",city:"Brugge",description:"Netwerken met een glas in de hand.",ticketUrl:"#",status:"upcoming"},
 {slug:"zomerborrel-2026",title:"Zomerborrel",startsAt:"2026-06-12T18:00:00",venue:"Voorbeeldlocatie",city:"Gent",description:"Terugblik met foto's.",status:"past"},
 {slug:"najaarsdiner-2026",title:"Najaarsdiner",startsAt:"2026-10-09T19:00:00",venue:"Voorbeeldlocatie",city:"Leuven",description:"Terugblik op het najaarsdiner.",status:"past"}],
-testimonials:[{name:"Voorbeeld Naam",company:"Voorbeeld BV",quote:"Placeholdertekst — vervangen door echte getuigenis."},{name:"Voorbeeld Naam",company:"Voorbeeld NV",quote:"Placeholdertekst — tweede getuigenis volgt van de klant."}]};
+testimonials:[{name:"Getuigenis volgt",company:"",quote:"Placeholdertekst — vervangen door een echte getuigenis."},{name:"Getuigenis volgt",company:"",quote:"Placeholdertekst — tweede getuigenis volgt van de klant."}]};
 const CITY={Brugge:[78,86],Kortrijk:[128,212],Gent:[212,152],Zottegem:[232,206],Antwerpen:[268,62],Mechelen:[300,94],Leuven:[332,152],Hasselt:[410,132]};
 const MONTHS=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -458,22 +461,20 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
 const hue=n=>[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
 let D=FALLBACK;
-/* placeholder portret: SVG met originele verhouding */
-const PIC={GV:"assets/portraits/founder.svg"};let PICN=0;
-function pic(n){if(!PIC[n])PIC[n]=`assets/portraits/m${(PICN++%8)+1}.svg`;return PIC[n]}
-function ph(w,h,seed){return `<div class="ph" style="aspect-ratio:${w}/${h}" role="img" aria-label="Placeholder portret"><img src="${pic(seed)}" alt="" width="${w}" height="${h}" loading="lazy"></div>`}
+/* portret: altijd de echte foto (photo.url), originele verhouding (~2:3) */
+const src=u=>/^(https?:|\/|\.)/.test(u)?u:"../../"+u;
+function ph(o,alt,cls){const w=o.photo||o.portrait||o,u=w.url||`shared/people/${o.slug}.webp`;return `<div class="ph ${cls||""}" style="aspect-ratio:${w.width||2}/${w.height||3}"><img src="${esc(src(u))}" alt="${esc(alt||"")}" width="${w.width||720}" height="${w.height||1079}" loading="lazy"></div>`}
+const sub=m=>[m.role,m.company].filter(Boolean).join(" · ")||m.sector||"Ondernemer";
 function av(n){return `<span class="av" style="--g:hsl(${hue(n)%50+30},45%,60%)">${esc(ini(n))}</span>`}
 function fmt(d){const x=new Date(d);return {d:x.getDate(),m:MONTHS[x.getMonth()].slice(0,3),t:x.toLocaleTimeString("nl-BE",{hour:"2-digit",minute:"2-digit"}),y:x.getFullYear()}}
 
 /* hero deck */
-function deck(){const m=D.members,p=D.partners[0];
- $("#deck").innerHTML=`<button class="glass mini c0" data-m="${m[0].slug}">${ph(600,800,m[0].name)}<div><b>${esc(m[0].name)}</b><small>${esc(m[0].role)} · ${esc(m[0].municipality)}</small></div></button>
- <button class="glass mini c1" data-m="${m[1].slug}">${ph(800,600,m[1].name)}<div><b>${esc(m[1].name)}</b><small>${esc(m[1].company)} · ${esc(m[1].municipality)}</small></div></button>
- <div class="glass c3"><span class="live" aria-hidden="true"><i></i><i></i><i></i></span><span class="stack">${m.slice(0,4).map(x=>av(x.name)).join("")}</span><span style="font-size:.85rem;color:#c9c9c9">Het netwerk groeit · ${m.length}+ profielen in dit voorbeeld</span></div>`;}
+function deck(){const m=D.members;
+ $("#deck").innerHTML=m.slice(0,2).map((x,i)=>`<button class="glass mini c${i}" data-m="${x.slug}">${ph(x,x.name)}<div><b>${esc(x.name)}</b><small>${esc(sub(x))}</small></div></button>`).join("")+`<div class="glass c3"><span class="live" aria-hidden="true"><i></i><i></i><i></i></span><span class="stack">${m.slice(0,4).map(x=>av(x.name)).join("")}</span><span style="font-size:.85rem;color:#c9c9c9">Het netwerk groeit · ${m.length} profielen</span></div>`;}
 
 /* logos & quotes */
 function proof(){$("#logos").insertAdjacentHTML("beforeend",D.partners.map(p=>`<span>${esc(p.name)}</span>`).join(""));
- $("#quotes").innerHTML=D.testimonials.map(t=>`<figure class="glass quote rv"><p>“${esc(t.quote)}”</p><small>${esc(t.name)} · ${esc(t.company)}</small></figure>`).join("");}
+ $("#quotes").innerHTML=D.testimonials.map(t=>`<figure class="glass quote rv"><p>“${esc(t.quote)}”</p><small>${esc(t.name)}${t.company?" · "+esc(t.company):""}</small></figure>`).join("");}
 
 /* network */
 const F={prov:"",sec:""};
@@ -483,12 +484,12 @@ function setF(k,v){F[k]=F[k]===v?"":v;$$("#fprov .chip").forEach(b=>b.setAttribu
 function renderNet(){
  const list=D.members.filter(m=>(!F.prov||m.province===F.prov)&&(!F.sec||m.sector===F.sec));
  $("#count").textContent=list.length+(list.length==1?" profiel":" profielen");
- $("#cards").innerHTML=list.length?list.map((m,i)=>`<button class="glass mcard" style="animation-delay:${i*40}ms" data-m="${m.slug}" data-city="${esc(m.municipality)}">${ph(m.photo.width,m.photo.height,m.name)}<div class="meta"><b>${esc(m.name)}</b><small>${esc(m.role||"")}${m.company?" · "+esc(m.company):""}</small><small>${esc(m.municipality)}</small></div>${(m.reportageUrl||m.podcastUrl)?`<div class="ex">${m.reportageUrl?"<span>Reportage</span>":""}${m.podcastUrl?"<span>Podcast</span>":""}</div>`:""}</button>`).join(""):`<div class="empty">Geen profielen voor deze combinatie. <button class="chip" onclick="resetF()">Filters wissen</button></div>`;
+ $("#cards").innerHTML=list.length?list.map((m,i)=>`<button class="glass mcard" style="animation-delay:${i*40}ms" data-m="${m.slug}" data-city="${esc(m.municipality||"")}">${ph(m,m.name)}<div class="meta"><b>${esc(m.name)}</b><small>${esc(sub(m))}</small>${m.municipality?`<small>${esc(m.municipality)}</small>`:""}</div>${(m.reportageUrl||m.podcastUrl)?`<div class="ex">${m.reportageUrl?"<span>Reportage</span>":""}${m.podcastUrl?"<span>Podcast</span>":""}</div>`:""}</button>`).join(""):`<div class="empty">Geen profielen voor deze combinatie. <button class="chip" onclick="resetF()">Filters wissen</button></div>`;
  $$(".prov").forEach(p=>p.classList.toggle("on",p.dataset.p===F.prov));
- const ok=new Set(list.map(m=>m.municipality));$$(".dot").forEach(d=>d.classList.toggle("dim",!ok.has(d.dataset.c)));
+ const ok=new Set(list.map(m=>m.municipality).filter(Boolean));$$(".dot").forEach(d=>d.classList.toggle("dim",!ok.has(d.dataset.c)));
 }
 function resetF(){F.prov=F.sec="";setF("prov","");}
-function map(){const cities=[...new Set(D.members.map(m=>m.municipality))].filter(c=>CITY[c]);
+function map(){const cities=[...new Set(D.members.map(m=>m.municipality).filter(Boolean))].filter(c=>CITY[c]);
  $("#dots").innerHTML=cities.map(c=>`<g><circle class="pulse" cx="${CITY[c][0]}" cy="${CITY[c][1]}" r="4"/><circle class="hit" data-c="${c}" cx="${CITY[c][0]}" cy="${CITY[c][1]}" r="20"/><circle class="dot" tabindex="0" role="button" aria-label="${c}" data-c="${c}" cx="${CITY[c][0]}" cy="${CITY[c][1]}" r="6"/><text class="maplab" x="${CITY[c][0]+9}" y="${CITY[c][1]+3}">${c}</text></g>`).join("");
  $("#provs").addEventListener("click",e=>{const p=e.target.closest(".prov");if(p)setF("prov",p.dataset.p)});
  const hl=(c,on)=>$$(".mcard").forEach(k=>k.classList.toggle("hl",on&&k.dataset.city===c));
@@ -501,12 +502,12 @@ function map(){const cities=[...new Set(D.members.map(m=>m.municipality))].filte
 
 /* partners */
 function club(){const sorted=[...D.partners].sort((a,b)=>(b.tier==="club")-(a.tier==="club"));
- $("#pcards").innerHTML=sorted.map(p=>`<button class="glass pcard ${p.tier==="club"?"club-t":""} rv" data-p="${p.slug}">${ph(p.portrait.width,p.portrait.height,p.person)}<div class="body">${p.tier==="club"?'<span class="tag">Business Club</span>':'<span class="tag" style="background:rgba(255,255,255,.07);color:#bbb">Partner</span>'}<div class="lg" style="background:#0a0a0a;border:1px solid #333;display:grid;place-items:center;font-family:var(--ov-font-title);color:var(--ov-gold);font-size:.9rem;padding:4px;text-align:center">${esc(p.name)}</div><h3>${esc(p.person)}</h3><p>${esc(p.bio||"")}</p></div></button>`).join("");}
+ $("#pcards").innerHTML=sorted.map(p=>`<button class="glass pcard ${p.tier==="club"?"club-t":""} rv" data-p="${p.slug}">${ph(p,p.person)}<div class="body">${p.tier==="club"?'<span class="tag">Business Club</span>':'<span class="tag" style="background:rgba(255,255,255,.07);color:#bbb">Partner</span>'}<div class="lg" style="background:#0a0a0a;border:1px solid #333;display:grid;place-items:center;font-family:var(--ov-font-title);color:var(--ov-gold);font-size:.9rem;padding:4px;text-align:center">${esc(p.name)}</div><h3>${esc(p.person)}</h3><p>${esc(p.bio||"")}</p></div></button>`).join("");}
 
 /* modal */
 const dlg=$("#dlg");
-function openProfile(o,isP){const name=isP?o.person:o.name,w=(isP?o.portrait:o.photo);
- dlg.innerHTML=`<div class="mod"><button class="x" aria-label="Sluiten" onclick="dlg.close()">✕</button>${ph(w.width,w.height,name)}<div><p class="kick">${isP?(o.tier==="club"?"Business Club":"Partner"):esc(o.sector)}</p><h3>${esc(name)}</h3><small style="color:var(--ov-grey)">${isP?esc(o.name):esc((o.role||"")+(o.company?" · "+o.company:"")+" · "+o.municipality+", "+o.province)}</small><p>${esc(o.bio||"")}</p><div class="ext">${o.reportageUrl?`<a href="${esc(o.reportageUrl)}">Lees de reportage <span>→</span></a>`:""}${o.podcastUrl?`<a href="${esc(o.podcastUrl)}">Beluister de podcast <span>→</span></a>`:""}${!o.reportageUrl&&!o.podcastUrl?`<p class="note">Voor dit profiel is er nog geen reportage of podcast.</p>`:""}</div></div></div>`;
+function openProfile(o,isP){const name=isP?o.person:o.name;
+ dlg.innerHTML=`<div class="mod"><button class="x" aria-label="Sluiten" onclick="dlg.close()">✕</button>${ph(o,name)}<div><p class="kick">${isP?(o.tier==="club"?"Business Club":"Partner"):esc(o.sector)}</p><h3>${esc(name)}</h3><small style="color:var(--ov-grey)">${isP?esc(o.name):esc([sub(o),o.municipality&&o.province?o.municipality+", "+o.province:""].filter(Boolean).join(" · "))}</small><p>${esc(o.bio||"")}</p><div class="ext">${o.reportageUrl?`<a href="${esc(o.reportageUrl)}">Lees de reportage <span>→</span></a>`:""}${o.podcastUrl?`<a href="${esc(o.podcastUrl)}">Beluister de podcast <span>→</span></a>`:""}${o.source?`<a href="${esc(o.source)}" rel="noopener" target="_blank">Bekijk het portret op ondernemersvlaanderen.be <span>→</span></a>`:""}</div></div></div>`;
  dlg.showModal();}
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 document.addEventListener("click",e=>{
@@ -555,23 +556,21 @@ $$("form").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();
 function init(){
  const ev=D.events.filter(e=>e.status==="upcoming").sort((a,b)=>a.startsAt.localeCompare(b.startsAt))[0];cur=new Date(ev?ev.startsAt:Date.now());
  deck();proof();
- chips($("#fprov"),[...new Set(D.members.map(m=>m.province))].sort(),"prov");
- chips($("#fsec"),[...new Set(D.members.map(m=>m.sector))].sort(),"sec");
+ const pv=[...new Set(D.members.map(m=>m.province).filter(Boolean))].sort();
+ chips($("#fprov"),pv,"prov");$("#fprov").hidden=pv.length<2;
+ chips($("#fsec"),[...new Set(D.members.map(m=>m.sector).filter(Boolean))].sort(),"sec");
  map();renderNet();club();renderAgenda();setTab("apply");
- $$("[data-ph]").forEach(e=>e.outerHTML=ph(300,400,e.dataset.ph));
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
  $$(".rv").forEach(e=>io.observe(e));
 }
 if(/[?&]shot=1/.test(location.search))document.documentElement.classList.add('shot');
 async function boot(){
- if(/^https?:/.test(location.protocol)){try{
+ if(/^https?:/.test(location.protocol)&&!/[?&]noapi=1/.test(location.search)){try{
   const g=u=>fetch("/api/"+u).then(r=>r.ok?r.json():Promise.reject());
   const [m,p,e,t]=await Promise.all([g("members"),g("partners"),g("events"),g("testimonials")]);
   if(m.length&&p.length&&e.length){
    e.forEach(x=>{x.status=new Date(x.endsAt||x.startsAt)<new Date()?"past":"upcoming"});
    p.forEach(x=>{x.person=x.person||x.name;x.portrait=x.portrait||{width:600,height:800}});
-   m.forEach(x=>{if(x.photo&&x.photo.url)PIC[x.name]=x.photo.url});
-   p.forEach(x=>{if(x.portrait&&x.portrait.url)PIC[x.person]=x.portrait.url});
    D={members:m,partners:p,events:e,testimonials:t.length?t:FALLBACK.testimonials};
   }
  }catch(_){}}

@@ -3,6 +3,7 @@ export type Config = {
   production: boolean;
   dbPath: string;
   uploadDir: string;
+  frontendDir: string;
   corsOrigin: string;
   adminPasswordHash: string;
   adminEmail: string;
@@ -21,6 +22,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     production: env.NODE_ENV === 'production',
     dbPath: env.DB_PATH || './data/app.sqlite',
     uploadDir: env.UPLOAD_DIR || './uploads',
+    frontendDir: env.FRONTEND_DIR ?? '../frontend',
     corsOrigin: env.CORS_ORIGIN || '',
     adminPasswordHash: env.ADMIN_PASSWORD_HASH || '',
     adminEmail: env.ADMIN_EMAIL || '',

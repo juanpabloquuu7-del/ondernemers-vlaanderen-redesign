@@ -563,7 +563,21 @@ function init(){
  $$(".rv").forEach(e=>io.observe(e));
 }
 if(/[?&]shot=1/.test(location.search))document.documentElement.classList.add('shot');
-init();
+async function boot(){
+ if(/^https?:/.test(location.protocol)){try{
+  const g=u=>fetch("/api/"+u).then(r=>r.ok?r.json():Promise.reject());
+  const [m,p,e,t]=await Promise.all([g("members"),g("partners"),g("events"),g("testimonials")]);
+  if(m.length&&p.length&&e.length){
+   e.forEach(x=>{x.status=new Date(x.endsAt||x.startsAt)<new Date()?"past":"upcoming"});
+   p.forEach(x=>{x.person=x.person||x.name;x.portrait=x.portrait||{width:600,height:800}});
+   m.forEach(x=>{if(x.photo&&x.photo.url)PIC[x.name]=x.photo.url});
+   p.forEach(x=>{if(x.portrait&&x.portrait.url)PIC[x.person]=x.portrait.url});
+   D={members:m,partners:p,events:e,testimonials:t.length?t:FALLBACK.testimonials};
+  }
+ }catch(_){}}
+ init();
+}
+boot();
 </script>
 </body>
 </html>

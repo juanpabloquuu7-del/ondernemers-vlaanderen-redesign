@@ -4,7 +4,7 @@ import cors from '@fastify/cors';
 import multipart from '@fastify/multipart';
 import rateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Config } from './config.js';
 import { openDb, type DB } from './db.js';
@@ -30,6 +30,11 @@ export async function buildApp(cfg: Config, over: { db?: DB; mail?: Mail; fetch?
   await app.register(multipart, { limits: { fileSize: 10 * 1024 * 1024, files: 1 } });
   mkdirSync(resolve(cfg.uploadDir), { recursive: true });
   await app.register(fastifyStatic, { root: resolve(cfg.uploadDir), prefix: '/uploads/' });
+
+  // Mismo origen: el backend sirve el frontend (índice + propuestas) para que /api funcione sin CORS.
+  if (cfg.frontendDir && existsSync(resolve(cfg.frontendDir))) {
+    await app.register(fastifyStatic, { root: resolve(cfg.frontendDir), prefix: '/', decorateReply: false });
+  }
 
   await app.register(
     async (api) => {

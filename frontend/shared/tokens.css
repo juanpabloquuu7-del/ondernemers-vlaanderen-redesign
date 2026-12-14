@@ -1,0 +1,7 @@
+/* Marca del cliente — NO cambiar: Playfair Display + DM Sans, negro y dorado */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+:root{
+  --ov-black:#0a0a0a; --ov-ink:#141414; --ov-graphite:#292929; --ov-grey:#A1A1A1; --ov-white:#fff;
+  --ov-gold:#C3A350; --ov-gold-2:#C5A459; --ov-gold-deep:#7B6736;
+  --ov-font-title:'Playfair Display',Georgia,serif; --ov-font-text:'DM Sans',system-ui,sans-serif;
+}

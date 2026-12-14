@@ -1,0 +1,12 @@
+{"members":[
+ {"slug":"an-peeters","kind":"person","name":"An Peeters","role":"Interieurarchitect","sector":"Design","province":"Oost-Vlaanderen","municipality":"Gent","photo":{"url":"https://picsum.photos/seed/ov1/600/800","width":600,"height":800},"bio":"Ruimtes met karakter, gebouwd op vakmanschap."},
+ {"slug":"bart-claes","kind":"person","name":"Bart Claes","role":"Zaakvoerder","company":"Claes Metaalbouw","sector":"Industrie","province":"Antwerpen","municipality":"Mechelen","photo":{"url":"https://picsum.photos/seed/ov2/800/600","width":800,"height":600},"bio":"Derde generatie, eerste klas staal.","podcastUrl":"#"},
+ {"slug":"lien-maes","kind":"person","name":"Lien Maes","role":"Oprichter","company":"Maes Studio","sector":"Marketing","province":"Vlaams-Brabant","municipality":"Leuven","photo":{"url":"https://picsum.photos/seed/ov3/600/750","width":600,"height":750},"bio":"Merken die blijven hangen.","reportageUrl":"#"},
+ {"slug":"tom-vermeulen","kind":"person","name":"Tom Vermeulen","role":"Chef","company":"Brasserie Tom","sector":"Horeca","province":"West-Vlaanderen","municipality":"Brugge","photo":{"url":"https://picsum.photos/seed/ov4/700/700","width":700,"height":700},"bio":"Seizoenskeuken zonder omwegen."}],
+"partners":[
+ {"slug":"voorbeeld-bank","name":"Voorbeeld Bank","tier":"club","person":"Eva Jacobs","logo":{"url":"https://placehold.co/300x120/0a0a0a/C3A350?text=LOGO","width":300,"height":120},"portrait":{"url":"https://picsum.photos/seed/ovp1/600/800","width":600,"height":800},"bio":"Financiële partner van de Business Club."},
+ {"slug":"voorbeeld-legal","name":"Voorbeeld Legal","tier":"partner","person":"Karel De Smet","logo":{"url":"https://placehold.co/300x120/141414/C3A350?text=LOGO","width":300,"height":120},"portrait":{"url":"https://picsum.photos/seed/ovp2/600/800","width":600,"height":800},"bio":"Juridisch advies voor ondernemers."}],
+"events":[
+ {"slug":"netwerkavond-2027","title":"Netwerkavond","startsAt":"2027-01-28T19:00:00","venue":"Voorbeeldlocatie","city":"Zottegem","description":"Een avond voor leden en partners.","ticketUrl":"#","status":"upcoming"},
+ {"slug":"zomerborrel-2026","title":"Zomerborrel","startsAt":"2026-06-12T18:00:00","venue":"Voorbeeldlocatie","city":"Gent","description":"Terugblik met foto's.","status":"past"}],
+"testimonials":[{"name":"Voorbeeld Naam","company":"Voorbeeld BV","quote":"Placeholdertekst — vervangen door echte getuigenis."}]}

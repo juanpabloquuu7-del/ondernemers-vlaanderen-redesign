@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <title>Ondernemers Vlaanderen — Ondernemers met een gezicht</title>
 <meta name="description" content="Ondernemers Vlaanderen is het platform en netwerk dat Vlaamse ondernemers zichtbaar maakt: een artistiek portret, een online profiel, events en een Business Club.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../../shared/tokens.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -38,10 +39,10 @@ p{margin:0;text-wrap:pretty}
 
 /* nav: floating liquid-glass pill (Stillframe base) */
 .nav{position:fixed;z-index:50;top:max(14px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(1100px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(10,10,10,.55);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.12),0 0 0 1px rgba(195,163,80,.18)}
-.logo{font-family:var(--ov-font-title);font-size:1.05rem;text-decoration:none;white-space:nowrap}
+.logo{display:inline-flex;align-items:center;min-height:40px;font-family:var(--ov-font-title);font-size:1.05rem;text-decoration:none;white-space:nowrap}
 .logo b{color:var(--ov-gold);font-weight:400}
 .links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-.links a{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.8);padding:10px 0;transition:color .2s}
+.links a{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.8);padding:13px 4px;transition:color .2s}
 @media(hover:hover){.links a:hover{color:var(--ov-gold)}}
 .nav .btn{min-height:40px;padding:0 20px}
 @media(max-width:900px){.links{display:none}}
@@ -109,7 +110,7 @@ figcaption{margin-top:14px;font-size:.85rem;color:var(--ov-grey)}
 .m .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,10,10,.5));pointer-events:none}
 .m .tags{position:absolute;left:8px;bottom:8px;z-index:1;display:flex;gap:6px}
 .tag{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(10,10,10,.75);color:var(--ov-gold);border:1px solid rgba(195,163,80,.4)}
-.m h3{font-size:1.05rem;margin-top:12px}
+.m h3{font-size:1.05rem;margin-top:12px;overflow-wrap:anywhere}
 .m p{font-size:.82rem;color:var(--ov-grey);margin-top:2px;overflow-wrap:anywhere}
 @media(hover:hover){.m:hover img{transform:scale(1.04)}}
 .empty{color:var(--ov-grey);padding:24px 0}
@@ -123,7 +124,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
 @media(min-width:720px){.d-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 .d-grid img{width:100%;height:auto}
 .d-body{padding:clamp(22px,4vw,40px)}
-.d-body h3{font-size:2rem}
+.d-body h3{font-size:2rem;overflow-wrap:anywhere}.d-body .meta,.d-body .bio{overflow-wrap:anywhere}
 .d-body .meta{color:var(--ov-grey);margin-top:6px;font-size:.9rem}
 .d-body .bio{margin-top:20px}
 .extras{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -193,9 +194,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--ov-gold);outline:none
 /* footer */
 footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--ov-graphite);color:var(--ov-grey);font-size:.88rem}
 .f{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
-footer a{text-decoration:none}
+footer a{text-decoration:none}footer nav a,footer .logo{display:inline-block;padding:11px 4px}
 @media(hover:hover){footer a:hover{color:var(--ov-gold)}}
-.seal{margin-top:36px;padding-top:20px;border-top:1px solid var(--ov-graphite);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ov-gold-deep)}
+.legal{margin-top:28px;display:grid;gap:6px;font-size:.82rem}.legal p:target{color:var(--ov-gold)}
+.seal{margin-top:36px;padding-top:20px;border-top:1px solid var(--ov-graphite);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ov-grey)}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
@@ -223,7 +225,7 @@ footer a{text-decoration:none}
 <main id="top">
 <!-- 1. HERO -->
 <section class="hero" aria-labelledby="h1">
-  <video id="bg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <video id="bg" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap hero-in">
     <p class="eyebrow rv" style="--d:.05s">Het netwerk van Vlaamse ondernemers</p>
     <h1 id="h1" class="rv" style="--d:.15s">Ondernemers <em>met een gezicht.</em></h1>
@@ -335,11 +337,11 @@ footer a{text-decoration:none}
 <!-- FOUNDER -->
 <section class="founder" id="founder" aria-labelledby="founder-h">
   <div class="wrap split">
-    <img class="rv" src="assets/founder.jpg" width="600" height="800" alt="Portret van de oprichter (placeholder)" loading="lazy">
+    <img class="rv" src="assets/founder.svg" width="600" height="800" alt="Portret van de oprichter (placeholder)" loading="lazy">
     <div class="rv" style="--d:.12s">
       <p class="eyebrow">Founder</p>
-      <h2 id="founder-h">Gunter, <em>oprichter</em></h2>
-      <p class="lead">Placeholdertekst: hier komt het verhaal van de oprichter en waarom hij Vlaamse ondernemers een gezicht wil geven.</p>
+      <h2 id="founder-h">Gunter, <em>oprichter</em> <small class="gold" style="font:400 .9rem var(--ov-font-text)">[te bevestigen door klant]</small></h2>
+      <p class="lead">[te bevestigen door klant] Placeholdertekst: hier komt het verhaal van de oprichter en waarom hij Vlaamse ondernemers een gezicht wil geven.</p>
       <p class="note">Foto en tekst zijn voorlopig. Vervangen na akkoord van de klant.</p>
     </div>
   </div>
@@ -354,7 +356,7 @@ footer a{text-decoration:none}
       <label class="sr" for="nl-mail">E-mailadres</label>
       <input id="nl-mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="jouw@email.be" required>
       <button class="btn" type="submit">Inschrijven</button>
-      <label class="consent" style="flex:1 1 100%;margin:4px 0 0"><input type="checkbox" name="consent" required><span>Ik ga akkoord dat Ondernemers Vlaanderen mij de nieuwsbrief stuurt. Uitschrijven kan altijd (<a href="#">privacybeleid</a>).</span></label>
+      <label class="consent" style="flex:1 1 100%;margin:4px 0 0"><input type="checkbox" name="consent" required><span>Ik ga akkoord dat Ondernemers Vlaanderen mij de nieuwsbrief stuurt. Uitschrijven kan altijd (<a href="#privacy">privacybeleid</a>).</span></label>
       <input class="hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="status" role="status" aria-live="polite" style="flex:1 1 100%"></p>
     </form>
@@ -383,7 +385,7 @@ footer a{text-decoration:none}
         <div class="field"><label for="q3">Waarom wil je lid worden?</label><textarea id="q3" name="answers" required></textarea></div>
         <div class="field"><label for="q4">Wie wil je ontmoeten in het netwerk?</label><textarea id="q4" name="answers" required></textarea></div>
         <div class="field"><label for="q5">Iets wat we nog moeten weten?</label><textarea id="q5" name="answers"></textarea></div>
-        <label class="consent"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#">privacybeleid</a> en dat mijn gegevens worden bewaard voor deze aanvraag.</span></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#privacy">privacybeleid</a> en dat mijn gegevens worden bewaard voor deze aanvraag.</span></label>
         <input class="hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Verstuur aanvraag</button>
         <p class="status" role="status" aria-live="polite"></p>
@@ -394,7 +396,7 @@ footer a{text-decoration:none}
         <div class="row2"><div class="field"><label for="c3">E-mail</label><input id="c3" name="email" type="email" inputmode="email" autocomplete="email" required></div><div class="field"><label for="c4">GSM</label><input id="c4" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
         <div class="row2"><div class="field"><label for="c5">Bedrijf</label><input id="c5" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="c6">Waarover gaat het?</label><select id="c6" name="topic"><option value="join">Lid worden</option><option value="question">Vraag</option><option value="message">Bericht</option></select></div></div>
         <div class="field"><label for="c7">Bericht</label><textarea id="c7" name="message" required></textarea></div>
-        <label class="consent"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#">privacybeleid</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#privacy">privacybeleid</a>.</span></label>
         <input class="hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Verstuur bericht</button>
         <p class="status" role="status" aria-live="polite"></p>
@@ -409,15 +411,16 @@ footer a{text-decoration:none}
     <div class="f">
       <div><a class="logo" href="#top"><b>OV</b> Ondernemers Vlaanderen</a><p style="margin-top:10px">Vosken 1, 9620 Zottegem</p></div>
       <nav aria-label="Footer"><a href="#leden">Members</a> · <a href="#partners">Partners</a> · <a href="#agenda">Agenda</a> · <a href="#contact">Contact</a></nav>
-      <nav aria-label="Juridisch"><a href="#">Privacybeleid</a> · <a href="#">Cookiebeleid</a></nav>
+      <nav aria-label="Juridisch"><a href="#privacy">Privacybeleid</a> · <a href="#cookies">Cookiebeleid</a></nav>
     </div>
+    <div class="legal"><p id="privacy"><b>Privacybeleid:</b> tekst te bevestigen door klant.</p><p id="cookies"><b>Cookiebeleid:</b> tekst te bevestigen door klant.</p></div>
     <p class="seal">Ontwerp: Juan Pablo</p>
   </div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="d-name">
   <button class="close" type="button" aria-label="Sluiten" id="d-close">&times;</button>
-  <div class="d-grid"><img id="d-img" alt="" width="600" height="800"><div class="d-body"><h3 id="d-name"></h3><p class="meta" id="d-meta"></p><p class="bio" id="d-bio"></p><div class="extras" id="d-x"></div></div></div>
+  <div class="d-grid"><img id="d-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="600" height="800"><div class="d-body"><h3 id="d-name"></h3><p class="meta" id="d-meta"></p><p class="bio" id="d-bio"></p><div class="extras" id="d-x"></div></div></div>
 </dialog>
 
 <script>
@@ -427,17 +430,17 @@ footer a{text-decoration:none}
 var U=function(f,w,h){return{url:'assets/'+f,width:w,height:h}};
 var DATA={
 members:[
-{slug:'an-peeters',kind:'person',name:'An Peeters',role:'Interieurarchitect',sector:'Design',province:'Oost-Vlaanderen',municipality:'Gent',photo:U('m1.jpg',600,800),bio:'Ruimtes met karakter, gebouwd op vakmanschap.'},
-{slug:'bart-claes',kind:'person',name:'Bart Claes',role:'Zaakvoerder',company:'Claes Metaalbouw',sector:'Industrie',province:'Antwerpen',municipality:'Mechelen',photo:U('m2.jpg',800,600),bio:'Derde generatie, eerste klas staal.',podcastUrl:'#'},
-{slug:'lien-maes',kind:'person',name:'Lien Maes',role:'Oprichter',company:'Maes Studio',sector:'Marketing',province:'Vlaams-Brabant',municipality:'Leuven',photo:U('m3.jpg',600,750),bio:'Merken die blijven hangen.',reportageUrl:'#'},
-{slug:'tom-vermeulen',kind:'person',name:'Tom Vermeulen',role:'Chef',company:'Brasserie Tom',sector:'Horeca',province:'West-Vlaanderen',municipality:'Brugge',photo:U('m4.jpg',700,700),bio:'Seizoenskeuken zonder omwegen.'},
-{slug:'sara-wouters',kind:'person',name:'Sara Wouters',role:'Tandarts',sector:'Zorg',province:'Limburg',municipality:'Hasselt',photo:U('m5.jpg',600,800),bio:'Zorg met aandacht voor de mens achter de patiënt.'},
-{slug:'jonas-de-vos',kind:'person',name:'Jonas De Vos',role:'Zaakvoerder',company:'De Vos Bouwteam',sector:'Industrie',province:'Oost-Vlaanderen',municipality:'Zottegem',photo:U('m6.jpg',640,800),bio:'Bouwen met respect voor mens en materiaal.',reportageUrl:'#',podcastUrl:'#'},
-{slug:'eline-jacobs',kind:'person',name:'Eline Jacobs',role:'Fotograaf',company:'Atelier Eline',sector:'Design',province:'Antwerpen',municipality:'Antwerpen',photo:U('m7.jpg',800,600),bio:'Beelden die een verhaal vertellen.'},
-{slug:'wim-van-den-broeck',kind:'person',name:'Wim Van den Broeck',role:'Boekhouder',sector:'Zakelijke diensten',province:'Vlaams-Brabant',municipality:'Aarschot',photo:U('m8.jpg',600,900),bio:'Cijfers die ondernemers rust geven.'}],
+{slug:'an-peeters',kind:'person',name:'An Peeters',role:'Interieurarchitect',sector:'Design',province:'Oost-Vlaanderen',municipality:'Gent',photo:U('m1.svg',600,800),bio:'Ruimtes met karakter, gebouwd op vakmanschap.'},
+{slug:'bart-claes',kind:'person',name:'Bart Claes',role:'Zaakvoerder',company:'Claes Metaalbouw',sector:'Industrie',province:'Antwerpen',municipality:'Mechelen',photo:U('m2.svg',800,600),bio:'Derde generatie, eerste klas staal.',podcastUrl:'#'},
+{slug:'lien-maes',kind:'person',name:'Lien Maes',role:'Oprichter',company:'Maes Studio',sector:'Marketing',province:'Vlaams-Brabant',municipality:'Leuven',photo:U('m3.svg',600,750),bio:'Merken die blijven hangen.',reportageUrl:'#'},
+{slug:'tom-vermeulen',kind:'person',name:'Tom Vermeulen',role:'Chef',company:'Brasserie Tom',sector:'Horeca',province:'West-Vlaanderen',municipality:'Brugge',photo:U('m4.svg',700,700),bio:'Seizoenskeuken zonder omwegen.'},
+{slug:'sara-wouters',kind:'person',name:'Sara Wouters',role:'Tandarts',sector:'Zorg',province:'Limburg',municipality:'Hasselt',photo:U('m5.svg',600,800),bio:'Zorg met aandacht voor de mens achter de patiënt.'},
+{slug:'jonas-de-vos',kind:'person',name:'Jonas De Vos',role:'Zaakvoerder',company:'De Vos Bouwteam',sector:'Industrie',province:'Oost-Vlaanderen',municipality:'Zottegem',photo:U('m6.svg',640,800),bio:'Bouwen met respect voor mens en materiaal.',reportageUrl:'#',podcastUrl:'#'},
+{slug:'eline-jacobs',kind:'person',name:'Eline Jacobs',role:'Fotograaf',company:'Atelier Eline',sector:'Design',province:'Antwerpen',municipality:'Antwerpen',photo:U('m7.svg',800,600),bio:'Beelden die een verhaal vertellen.'},
+{slug:'wim-van-den-broeck',kind:'person',name:'Wim Van den Broeck',role:'Boekhouder',sector:'Zakelijke diensten',province:'Vlaams-Brabant',municipality:'Aarschot',photo:U('m8.svg',600,900),bio:'Cijfers die ondernemers rust geven.'}],
 partners:[
-{slug:'voorbeeld-bank',name:'Voorbeeld Bank',tier:'club',person:'Eva Jacobs',logo:U('logo1.svg',300,120),portrait:U('p1.jpg',600,800),bio:'Financiële partner van de Business Club.'},
-{slug:'voorbeeld-legal',name:'Voorbeeld Legal',tier:'partner',person:'Karel De Smet',logo:U('logo2.svg',300,120),portrait:U('p2.jpg',600,800),bio:'Juridisch advies voor ondernemers.'}],
+{slug:'voorbeeld-bank',name:'Voorbeeld Bank',tier:'club',person:'Eva Jacobs',logo:U('logo1.svg',300,120),portrait:U('p1.svg',600,800),bio:'Financiële partner van de Business Club.'},
+{slug:'voorbeeld-legal',name:'Voorbeeld Legal',tier:'partner',person:'Karel De Smet',logo:U('logo2.svg',300,120),portrait:U('p2.svg',600,800),bio:'Juridisch advies voor ondernemers.'}],
 logos:[1,2,3,4,5,6],
 events:[
 {slug:'netwerkavond-2027',title:'Netwerkavond',startsAt:'2027-01-28T19:00:00',venue:'Voorbeeldlocatie',city:'Zottegem',description:'Een avond voor leden en partners.',ticketUrl:'#',status:'upcoming'},
@@ -487,7 +490,7 @@ $('#members').addEventListener('click',function(e){
   var m=DATA.members.filter(function(x){return x.slug===b.dataset.slug})[0];if(!m)return;
   var i=$('#d-img');i.src=m.photo.url;i.width=m.photo.width;i.height=m.photo.height;i.alt='Portret van '+m.name;
   $('#d-name').textContent=m.name;
-  $('#d-meta').textContent=[m.role,m.company,m.municipality+', '+m.province].filter(Boolean).join(' · ');
+  $('#d-meta').textContent=[m.role,m.company,[m.municipality,m.province].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
   $('#d-bio').textContent=m.bio||'';
   $('#d-x').innerHTML=(m.reportageUrl?'<a class="btn" href="'+esc(m.reportageUrl)+'">Lees de reportage</a>':'')+(m.podcastUrl?'<a class="btn ghost" href="'+esc(m.podcastUrl)+'">Luister naar de podcast</a>':'')+(m.website?'<a class="btn ghost" href="'+esc(m.website)+'" rel="noopener">Website</a>':'');
   dlg.showModal();document.documentElement.style.overflow='hidden';
@@ -528,8 +531,8 @@ $$('form[data-endpoint]').forEach(function(f){
     if(f.dataset.kind==='apply')body.answers=$$('[name=answers]',f).map(function(t){return t.value.trim()});
     var btn=$('button[type=submit]',f);btn.disabled=true;set('Verzenden…');
     fetch(f.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){if(r.status===201||r.ok){f.reset();set('Bedankt! We hebben je bericht ontvangen.','ok')}else if(r.status===429)set('Te veel pogingen. Probeer later opnieuw.','err');else set('Controleer je gegevens en probeer opnieuw.','err')})
-      .catch(function(){set('Verzenden is niet gelukt (geen verbinding met de server). Probeer later opnieuw.','err')})
+      .then(function(r){if(r.status===201||r.ok){f.reset();set('Bedankt! We hebben je bericht ontvangen.','ok')}else if(r.status===429)set('Te veel pogingen. Probeer later opnieuw.','err');else if(r.status===404||r.status>=500)set('Demo: er is nog geen server gekoppeld, je bericht is niet verzonden.','err');else set('Controleer je gegevens en probeer opnieuw.','err')})
+      .catch(function(){set('Demo: geen verbinding met de server, je bericht is niet verzonden.','err')})
       .then(function(){btn.disabled=false});
   });
 });
@@ -543,7 +546,8 @@ if('IntersectionObserver' in window&&!reduce){
 
 /* video de fondo: solo si no hay reduced-motion ni ahorro de datos */
 var v=$('#bg'),c=navigator.connection||{};
-if(!reduce&&!c.saveData){v.src='assets/hero-bg.mp4';v.addEventListener('canplay',function(){v.classList.add('on');v.play().catch(function(){})},{once:true});v.load()}
+if(reduce||c.saveData)v.classList.add('on');
+else{v.src='assets/hero-bg.mp4';v.addEventListener('canplay',function(){v.classList.add('on');v.play().catch(function(){})},{once:true});v.load()}
 
 renderMembers();renderEv();tryApi();
 })();

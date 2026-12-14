@@ -4,338 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
-<title>Ondernemers Vlaanderen — Ondernemers met een gezicht</title>
-<meta name="description" content="Ondernemers Vlaanderen is het platform en netwerk dat Vlaamse ondernemers zichtbaar maakt: een artistiek portret, een online profiel, events en een Business Club.">
+<title>Ondernemers Vlaanderen — Het premium ondernemersplatform</title>
+<meta name="description" content="Ondernemers Vlaanderen brengt ondernemers, ondernemingen, podcasts en events samen op één premium platform. Geef een gezicht, uitstraling of stem aan je bedrijf!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ov-black);color:var(--ov-white);font:400 1rem/1.65 var(--ov-font-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ov-gold);outline-offset:3px;border-radius:4px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{width:min(1180px,100% - 2*clamp(20px,5vw,48px));margin-inline:auto}
-section{padding-block:clamp(36px,5vw,72px)}
-h1,h2,h3{font-family:var(--ov-font-title);font-weight:400;margin:0;text-wrap:balance}
-h2{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.01em}
-h2 em,h1 em{font-style:italic;color:var(--ov-gold)}
-h3{font-size:1.35rem;line-height:1.25}
-p{margin:0;text-wrap:pretty}
-.eyebrow{display:flex;align-items:center;gap:12px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ov-gold);margin-bottom:20px}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--ov-gold)}
-.lead{color:var(--ov-grey);font-size:clamp(1.02rem,1.4vw,1.2rem);max-width:60ch;margin-top:20px}
-.head{max-width:760px;margin-bottom:clamp(36px,5vw,64px)}
-.gold{color:var(--ov-gold)}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--ov-gold);background:var(--ov-gold);color:#0a0a0a;font-weight:500;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .2s,color .2s,border-color .2s,box-shadow .25s}
-.btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--ov-white);border-color:rgba(255,255,255,.35)}
-@media(hover:hover){.btn:hover{background:#d4b566;box-shadow:0 0 32px rgba(195,163,80,.3)}.btn.ghost:hover{background:rgba(255,255,255,.08);border-color:var(--ov-white);box-shadow:none}}
-
-/* nav: floating liquid-glass pill (Stillframe base) */
-.nav{position:fixed;z-index:50;top:max(14px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(1100px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(10,10,10,.55);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.12),0 0 0 1px rgba(195,163,80,.18)}
-.logo{display:inline-flex;align-items:center;min-height:40px;font-family:var(--ov-font-title);font-size:1.05rem;text-decoration:none;white-space:nowrap}
-.logo b{color:var(--ov-gold);font-weight:400}
-.links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-.links a{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.8);padding:13px 4px;transition:color .2s}
-@media(hover:hover){.links a:hover{color:var(--ov-gold)}}
-.nav .btn{min-height:40px;padding:0 20px}
-@media(max-width:900px){.links{display:none}}
-@media(max-width:420px){.logo span{display:none}}
-
-/* hero */
-.hero{position:relative;min-height:100svh;padding:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:radial-gradient(120% 70% at 50% 110%,#3a2e12 0,#0a0a0a 60%)}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.4s ease}
-.hero video.on{opacity:.75}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.7) 0,rgba(10,10,10,.2) 35%,rgba(10,10,10,.85) 100%)}
-.hero-in{padding-top:150px;padding-bottom:clamp(28px,5vw,56px)}
-.hero h1{font-size:clamp(2.7rem,8.2vw,6.6rem);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
-.hero .what{font-size:clamp(1.05rem,1.7vw,1.35rem);max-width:56ch;margin-top:26px;color:rgba(255,255,255,.88)}
-.hero .what b{font-weight:500;color:var(--ov-gold)}
-.pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
-.pillars li{padding:7px 16px;border:1px solid rgba(195,163,80,.45);border-radius:999px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ov-gold-2);background:rgba(10,10,10,.4)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.strip{display:flex;gap:12px;align-items:flex-end;margin-top:clamp(36px,6vw,64px);overflow:hidden}
-.strip img{height:clamp(96px,14vw,168px);width:auto;border-radius:6px;filter:grayscale(.2);outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
-.strip img:nth-child(n+5){display:none}
-@media(min-width:700px){.strip img:nth-child(n+5){display:block}}
-.scroll{position:absolute;right:clamp(20px,5vw,48px);bottom:clamp(28px,5vw,56px);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ov-grey);writing-mode:vertical-rl;display:none}
-@media(min-width:1000px){.scroll{display:block}}
-
-/* proof */
-.proof{padding-block:56px;border-block:1px solid var(--ov-graphite);background:var(--ov-ink)}
-.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center;list-style:none;margin:28px 0 0;padding:0}
-.logos img{width:100%;border-radius:6px;opacity:.8;transition:opacity .2s}
-@media(hover:hover){.logos img:hover{opacity:1}}
-.proof .cap{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ov-grey)}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:48px}
-figure{margin:0}
-blockquote{margin:0;font-family:var(--ov-font-title);font-style:italic;font-size:1.3rem;line-height:1.4}
-blockquote::before{content:"\201C";display:block;color:var(--ov-gold);font-size:3rem;line-height:.6;margin-bottom:8px}
-figcaption{margin-top:14px;font-size:.85rem;color:var(--ov-grey)}
-.q{padding:28px;border:1px solid var(--ov-graphite);border-radius:14px}
-
-/* problem / solution */
-.split{display:grid;gap:clamp(32px,6vw,88px);grid-template-columns:1fr}
-@media(min-width:860px){.split{grid-template-columns:1fr 1fr;align-items:start}}
-.problem{background:var(--ov-black)}
-.problem ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
-.problem li{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--ov-graphite);color:var(--ov-grey)}
-.problem li:last-child{border-bottom:1px solid var(--ov-graphite)}
-.problem li span{color:var(--ov-gold);font-family:var(--ov-font-title);min-width:2ch}
-.solution{background:var(--ov-ink)}
-.cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:48px}
-@media(min-width:560px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1100px){.cards{grid-template-columns:repeat(4,1fr)}}
-.card{padding:28px;border:1px solid var(--ov-graphite);border-radius:14px;background:var(--ov-black);transition:border-color .25s,transform .25s cubic-bezier(.22,1,.36,1)}
-.card svg{width:28px;height:28px;stroke:var(--ov-gold);fill:none;stroke-width:1.5;margin-bottom:18px}
-.card p{color:var(--ov-grey);font-size:.95rem;margin-top:10px}
-@media(hover:hover){.card:hover{border-color:var(--ov-gold);transform:translateY(-3px)}}
-
-/* members */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.chip{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--ov-graphite);background:transparent;cursor:pointer;font-size:.8rem;touch-action:manipulation;transition:background-color .2s,border-color .2s,color .2s,transform .16s}
-.chip:active{transform:scale(.96)}
-.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ov-gold);border-color:var(--ov-gold);color:#0a0a0a}
-@media(hover:hover){.chip:hover:not([aria-pressed=true]):not([aria-selected=true]){border-color:var(--ov-gold)}}
-.members{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,24px) clamp(12px,2vw,20px);align-items:start;list-style:none;margin:0;padding:0}
-@media(min-width:640px){.members{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:960px){.members{grid-template-columns:repeat(4,1fr)}}
-.m{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;touch-action:manipulation}
-.m .ph{position:relative;overflow:hidden;border-radius:8px;background:var(--ov-graphite)}
-.m img{width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1),filter .4s;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
-.m .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,10,10,.5));pointer-events:none}
-.m .tags{position:absolute;left:8px;bottom:8px;z-index:1;display:flex;gap:6px}
-.tag{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(10,10,10,.75);color:var(--ov-gold);border:1px solid rgba(195,163,80,.4)}
-.m h3{font-size:1.05rem;margin-top:12px;overflow-wrap:anywhere}
-.m p{font-size:.82rem;color:var(--ov-grey);margin-top:2px;overflow-wrap:anywhere}
-@media(hover:hover){.m:hover img{transform:scale(1.04)}}
-.empty{color:var(--ov-grey);padding:24px 0}
-
-/* dialog */
-dialog{border:1px solid var(--ov-gold-deep);border-radius:18px;padding:0;background:var(--ov-ink);color:var(--ov-white);width:min(880px,100% - 24px);max-height:calc(100svh - 24px);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-dialog[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
-.d-grid{display:grid;grid-template-columns:1fr}
-@media(min-width:720px){.d-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
-.d-grid img{width:100%;height:auto}
-.d-body{padding:clamp(22px,4vw,40px)}
-.d-body h3{font-size:2rem;overflow-wrap:anywhere}.d-body .meta,.d-body .bio{overflow-wrap:anywhere}
-.d-body .meta{color:var(--ov-grey);margin-top:6px;font-size:.9rem}
-.d-body .bio{margin-top:20px}
-.extras{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.close{position:sticky;top:10px;float:right;margin:10px 10px 0 0;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,10,.7);cursor:pointer;font-size:1.3rem;line-height:1;touch-action:manipulation}
-
-/* partners */
-.partners{background:var(--ov-ink)}
-.pgrid{display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:720px){.pgrid{grid-template-columns:1fr 1fr}.pgrid>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}}
-@media(min-width:1100px){.pgrid{grid-template-columns:repeat(3,1fr)}.pgrid>:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}}
-.pc{display:grid;grid-template-columns:minmax(0,40%) 1fr;border:1px solid var(--ov-graphite);border-radius:14px;overflow:hidden;background:var(--ov-black)}
-.pc .pic{align-self:start}
-.pc img.por{width:100%}
-.pc .t{padding:22px;display:flex;flex-direction:column;gap:12px}
-.pc .t img{width:150px;border-radius:4px}
-.pc.club{border-color:var(--ov-gold-deep);box-shadow:inset 0 0 0 1px rgba(195,163,80,.15)}
-.pc .t p{color:var(--ov-grey);font-size:.92rem}
-.pc .who{font-family:var(--ov-font-title);font-size:1.15rem}
-.soon{margin-top:28px;color:var(--ov-grey);max-width:60ch;border-left:2px solid var(--ov-gold);padding-left:18px}
-@media(max-width:480px){.pc{grid-template-columns:1fr}}
-
-/* events */
-.tabs{display:flex;gap:8px;margin-bottom:28px}
-.ev{list-style:none;margin:0;padding:0;border-top:1px solid var(--ov-graphite)}
-.ev li{display:grid;grid-template-columns:84px 1fr auto;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--ov-graphite)}
-.date{font-family:var(--ov-font-title);text-align:center;line-height:1;border:1px solid var(--ov-gold-deep);border-radius:10px;padding:12px 6px}
-.date b{display:block;font-size:2rem;font-weight:400;color:var(--ov-gold);font-variant-numeric:tabular-nums}
-.date span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-family:var(--ov-font-text);color:var(--ov-grey)}
-.ev h3{font-size:1.5rem}
-.ev .where{color:var(--ov-grey);font-size:.9rem;margin-top:4px}
-.ev .desc{font-size:.95rem;margin-top:8px;color:rgba(255,255,255,.8)}
-@media(max-width:640px){.ev li{grid-template-columns:68px 1fr}.ev li .btn{grid-column:1/-1}}
-
-/* results / difference */
-.results{background:var(--ov-ink)}
-.diff{display:grid;gap:0;margin-top:56px;grid-template-columns:1fr}
-@media(min-width:760px){.diff{grid-template-columns:repeat(3,1fr)}}
-.diff div{padding:28px 28px 28px 0;border-top:1px solid var(--ov-gold-deep)}
-.diff h3{color:var(--ov-gold)}
-.diff p{color:var(--ov-grey);margin-top:10px;font-size:.95rem}
-
-/* founder */
-.founder .split{align-items:center}
-.founder img{width:min(380px,100%);border-radius:10px;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
-.founder p+p{margin-top:16px}
-.note{font-size:.78rem;color:var(--ov-grey);margin-top:20px}
-
-/* newsletter + forms */
-.news{background:linear-gradient(180deg,var(--ov-ink),var(--ov-black));border-block:1px solid var(--ov-graphite)}
-.inline{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:560px}
-.inline input[type=email]{flex:1 1 240px}
-.field{display:grid;gap:6px;margin-bottom:16px}
-.field label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ov-grey)}
-input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:10px;border:1px solid var(--ov-graphite);background:var(--ov-black);font-size:16px;transition:border-color .2s}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--ov-gold);outline:none;box-shadow:0 0 0 3px rgba(195,163,80,.2)}
-.row2{display:grid;gap:0 16px;grid-template-columns:1fr}
-@media(min-width:620px){.row2{grid-template-columns:1fr 1fr}}
-.consent{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;color:var(--ov-grey);margin:6px 0 20px}
-.consent input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ov-gold);flex:none}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.status{min-height:1.5em;margin-top:14px;font-size:.9rem}
-.status.ok{color:var(--ov-gold)}.status.err{color:#ff9d8a}
-.panel{padding:clamp(22px,4vw,40px);border:1px solid var(--ov-graphite);border-radius:18px;background:var(--ov-ink)}
-.panel[hidden]{display:none}
-.cta-sec{text-align:left}
-@media(min-width:860px){.cta-sec .split>:first-child{position:sticky;top:110px}}
-.contact-info{color:var(--ov-grey);margin-top:28px;font-size:.95rem}
-
-/* footer */
-footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--ov-graphite);color:var(--ov-grey);font-size:.88rem}
-.f{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
-footer a{text-decoration:none}footer nav a,footer .logo{display:inline-block;padding:11px 4px}
-@media(hover:hover){footer a:hover{color:var(--ov-gold)}}
-.legal{margin-top:28px;display:grid;gap:6px;font-size:.82rem}.legal p:target{color:var(--ov-gold)}
-.seal{margin-top:36px;padding-top:20px;border-top:1px solid var(--ov-graphite);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ov-grey)}
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-.js .hero .rv{animation:fade 1s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s);opacity:1;transform:none;transition:none}
-@keyframes fade{from{opacity:0;transform:translateY(24px)}}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .js .rv,.js .hero .rv{opacity:1;transform:none;transition:none;animation:none}
- dialog[open]{animation:none}
- .m img,.card,.btn,.chip{transition:none}
-}
-</style>
 </head>
 <body>
 
-<header class="nav" role="banner">
-  <a class="logo" href="#top" aria-label="Ondernemers Vlaanderen, naar boven"><b>OV</b> <span>Ondernemers Vlaanderen</span></a>
-  <nav aria-label="Hoofdmenu"><ul class="links">
-    <li><a href="#concept">Concept</a></li><li><a href="#leden">Members</a></li><li><a href="#partners">Partners</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#founder">Founder</a></li><li><a href="#contact">Contact</a></li>
+<header class="nav" role="banner" id="nav">
+  <a class="logo" href="#top" aria-label="Ondernemers Vlaanderen, naar het begin"><b>OV</b> <span>Ondernemers Vlaanderen</span></a>
+  <nav aria-label="Hoofdmenu"><ul class="links" id="links">
+    <li><a href="#/ondernemers" data-k="ondernemers">Ondernemers</a></li>
+    <li><a href="#/ondernemingen" data-k="ondernemingen">Ondernemingen</a></li>
+    <li><a href="#concept" data-k="concept">Concept</a></li>
+    <li><a href="#/agenda" data-k="agenda">Agenda</a></li>
+    <li><a href="#partners" data-k="partners">Partners</a></li>
+    <li><a href="#founder" data-k="founder">Founder</a></li>
+    <li><a href="#contact" data-k="contact">Contact</a></li>
   </ul></nav>
-  <a class="btn" href="#word-lid">Word lid</a>
+  <div class="nav-r"><a class="btn" href="#word-lid">Word lid</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button></div>
 </header>
 
 <main id="top">
-<!-- 1. HERO -->
+
+<!-- ============ HOME ============ -->
+<div class="view" id="v-home" data-view="home">
 <section class="hero" aria-labelledby="h1">
-  <video id="bg" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-media" data-par><video id="bg" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1"></video></div>
   <div class="wrap hero-in">
-    <p class="eyebrow rv" style="--d:.05s">Het netwerk van Vlaamse ondernemers</p>
-    <h1 id="h1" class="rv" style="--d:.15s">Ondernemers <em>met een gezicht.</em></h1>
-    <p class="what rv" style="--d:.3s"><b>Ondernemers Vlaanderen</b> is een platform en community voor ondernemers in Vlaanderen. Elk lid krijgt een artistiek portret en een eigen online profiel, en wordt deel van een netwerk met events en partners.</p>
-    <ul class="pillars rv" style="--d:.4s"><li>Portret</li><li>Profiel</li><li>Netwerk</li></ul>
-    <div class="cta-row rv" style="--d:.5s"><a class="btn" href="#word-lid">Word lid</a><a class="btn ghost" href="#leden">Ontmoet de leden</a></div>
-    <div class="strip rv" style="--d:.65s" id="strip" aria-hidden="true"></div>
+    <p class="eyebrow rise" style="--d:.05s">Premium portret- en netwerkplatform</p>
+    <h1 id="h1"><span class="l"><span class="w" style="--i:0">Het</span> <span class="w" style="--i:1">premium</span></span><span class="l"><em><span class="w" style="--i:2">ondernemersplatform.</span></em></span></h1>
+    <p class="tagline rise" style="--d:.55s">Geef een gezicht, uitstraling of stem aan je bedrijf!</p>
+    <p class="what rise" style="--d:.65s"><b>Ondernemers Vlaanderen</b> brengt ondernemers, ondernemingen, podcasts en events samen op één premium platform: een artistiek portret, een online profiel en een netwerk van Vlaamse ondernemers.</p>
+    <div class="cta-row rise" style="--d:.75s"><a class="btn arrow" href="#word-lid">Word lid</a><a class="btn ghost arrow" href="#/ondernemers">Ontmoet de ondernemers</a></div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
   </div>
   <span class="scroll" aria-hidden="true">Scroll</span>
 </section>
 
-<!-- 2. PRUEBA SOCIAL -->
-<section class="proof" aria-labelledby="proof-h">
+<section class="stats" aria-label="Het platform in cijfers"><div class="wrap"><ul>
+  <li><b class="num" id="n-ond" data-to="0">0</b><span>Ondernemers</span></li>
+  <li><b class="num" id="n-ev" data-to="0">0</b><span>Events in 2026</span></li>
+  <li><b class="num" id="n-par" data-to="3">0</b><span>Partners</span></li>
+</ul></div></section>
+
+<section aria-labelledby="ontd-h">
   <div class="wrap">
-    <p class="cap rv" id="proof-h">Onze partners</p>
-    <ul class="logos rv" id="logos"></ul>
+    <div class="head row rv">
+      <div><p class="eyebrow">Ondernemers</p><h2 id="ontd-h">Ontdek <em>Vlaamse ondernemers</em></h2></div>
+      <a class="btn ghost arrow" href="#/ondernemers">Bekijk alle ondernemers</a>
+    </div>
+    <ul class="grid" id="g-feat"></ul>
+  </div>
+</section>
+
+<section aria-labelledby="ontdb-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="head row rv">
+      <div><p class="eyebrow">Ondernemingen</p><h2 id="ontdb-h">Ontdek <em>Vlaamse ondernemingen</em></h2></div>
+      <a class="btn ghost arrow" href="#/ondernemingen">Bekijk alle ondernemingen</a>
+    </div>
+    <ul class="grid c3 c" id="g-bed"></ul>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="solution" id="concept" aria-labelledby="concept-h">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Het concept</p>
+      <h2 id="concept-h">Jouw zichtbaarheid <em>in enkele stappen</em></h2>
+      <p class="lead">Ondernemers Vlaanderen brengt je verhaal in beeld en brengt je in contact met de juiste mensen.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv"><p class="n">01</p><h3>Artistiek portret</h3><p>Een artistiek portret in je werkoutfit, met een object uit jouw vak. In de photostudio The Spot in Zottegem, of op jouw eigen locatie.</p></article>
+      <article class="card rv" style="--d:.07s"><p class="n">02</p><h3>Online profiel</h3><p>Een permanent online profiel, vindbaar op provincie, gemeente en sector.</p></article>
+      <article class="card rv" style="--d:.14s"><p class="n">03</p><h3>Social media</h3><p>Jouw portret en verhaal worden jaarlijks gepubliceerd op onze sociale media.</p></article>
+      <article class="card rv" style="--d:.21s"><p class="n">04</p><h3>Netwerk &amp; events</h3><p>Netwerkevents en ontmoetingen met andere ondernemers en partners, het hele jaar door.</p></article>
+    </div>
+
+    <h3 class="sec-t rv">Tarieven</h3>
+    <div class="prices">
+      <article class="price main rv"><span class="tag" style="align-self:flex-start">Lid</span><p class="amt">€350</p><small>per jaar, excl. btw</small>
+        <ul><li>Artistiek portret</li><li>Online profiel</li><li>Social media</li><li>Uitnodigingen voor events</li></ul></article>
+      <article class="price rv" style="--d:.08s"><span class="tag" style="align-self:flex-start">Extra</span><p class="amt">+€500</p><small>eenmalig</small><p class="p"><b>Bedrijfsreportage</b></p><p class="p" style="margin-top:6px">Een reportage over jouw bedrijf, bovenop je lidmaatschap.</p></article>
+      <article class="price rv" style="--d:.16s"><span class="tag" style="align-self:flex-start">Extra</span><p class="amt">+€500</p><small>eenmalig</small><p class="p"><b>Podcast</b></p><p class="p" style="margin-top:6px">Geef je verhaal een stem met een podcast-opname.</p></article>
+    </div>
+    <article class="price rv" style="margin-top:16px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:end"><div><span class="tag">Ondernemingen</span><p class="amt">€1.000 <small style="font-size:.9rem;font-family:var(--ov-font-text)">excl. btw</small></p></div><p class="p" style="max-width:48ch;margin:0">Bedrijfsreportage, inclusief 1 jaar zichtbaarheid op het platform.</p></div></article>
+    <p class="fine rv">Je betaalt niets bij je aanvraag. Het lidmaatschap is jaarlijks verlengbaar; stoppen kan met een mailtje, ten laatste 1 maand voor de verlenging.</p>
+
+    <div class="split" style="margin-top:clamp(48px,6vw,80px)">
+      <div class="who rv"><h3 class="sec-t" style="margin-top:0">Voor wie?</h3><p>Voor iedereen met een btw-nummer of een eigen onderneming: handelaars, kmo's, vrije beroepen en zelfstandigen.</p></div>
+      <div class="rv" style="--d:.1s"><h3 class="sec-t" style="margin-top:0">Zo werkt het</h3>
+        <ol class="steps">
+          <li><div><b>Vertel je verhaal</b><span>Beantwoord 5 korte vragen.</span></div></li>
+          <li><div><b>Kennismaking</b><span>We bellen je op en plannen de sessie in.</span></div></li>
+          <li><div><b>Fotosessie</b><span>Je artistiek portret, in de studio of op locatie.</span></div></li>
+          <li><div><b>Profiel online</b><span>Je profiel staat online en je wordt deel van het netwerk.</span></div></li>
+        </ol></div>
+    </div>
+
+    <h3 class="sec-t rv">Veelgestelde vragen</h3>
+    <div class="faq rv" id="faq"></div>
+  </div>
+</section>
+
+<!-- AGENDA KORT -->
+<section aria-labelledby="ag-h">
+  <div class="wrap">
+    <div class="head row rv">
+      <div><p class="eyebrow">Agenda</p><h2 id="ag-h">Ontmoet <em>elkaar</em></h2></div>
+      <a class="btn ghost arrow" href="#/agenda">Volledige agenda</a>
+    </div>
+    <div class="next" id="h-next"></div>
+    <ul class="evs" id="h-past" style="margin-top:clamp(24px,3vw,36px)"></ul>
+  </div>
+</section>
+
+<!-- UIT DE PROFIELEN -->
+<section class="solution" aria-labelledby="quo-h" style="padding-block:clamp(48px,6vw,80px)">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Uit de profielen</p><h2 id="quo-h">In <em>eigen woorden</em></h2></div>
     <div class="quotes" id="quotes"></div>
   </div>
 </section>
 
-<!-- 3. PROBLEMA -->
-<section class="problem" id="probleem">
-  <div class="wrap split">
-    <div class="rv">
-      <p class="eyebrow">Het probleem</p>
-      <h2>Goed werk, <em>onzichtbare</em> ondernemer.</h2>
-    </div>
-    <div class="rv" style="--d:.12s">
-      <p class="lead" style="margin-top:0">Vlaanderen zit vol vakmensen en zaakvoerders die hun beste werk achter de schermen doen. Wie je bent, kom je zelden over via een standaard website of een LinkedIn-profiel.</p>
-      <ul>
-        <li><span>01</span>Weinig zichtbaarheid: je verhaal en je gezicht blijven onderbelicht.</li>
-        <li><span>02</span>Een netwerk dat bij toeval ontstaat in plaats van met opzet.</li>
-        <li><span>03</span>Foto's en teksten die elke ondernemer hetzelfde doen lijken.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 4-5. SOLUCION + QUE INCLUYE -->
-<section class="solution" id="concept">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Het concept</p>
-      <h2>Een portret, een profiel, <em>een netwerk.</em></h2>
-      <p class="lead">Ondernemers Vlaanderen brengt je verhaal in beeld en brengt je in contact met de juiste mensen. Wat zit erin:</p>
-    </div>
-    <div class="cards">
-      <article class="card rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3>Artistiek portret</h3><p>Een fotoportret met karakter, gemaakt voor jou en je onderneming.</p></article>
-      <article class="card rv" style="--d:.08s"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg><h3>Online profiel</h3><p>Een eigen pagina met je verhaal, sector en regio, vindbaar voor de hele community.</p></article>
-      <article class="card rv" style="--d:.16s"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-4M8.3 13l7.4 4"/></svg><h3>Netwerk &amp; events</h3><p>Netwerkavonden en ontmoetingen met leden en partners, het hele jaar door.</p></article>
-      <article class="card rv" style="--d:.24s"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Reportage of podcast</h3><p>Wil je meer? Je profiel kan worden uitgebreid met een reportage en/of podcast.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- 6a. MEMBERS -->
-<section id="leden" aria-labelledby="leden-h">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Members</p>
-      <h2 id="leden-h">De gezichten achter <em>Vlaamse ondernemingen</em></h2>
-      <p class="lead">Klik op een portret voor het volledige profiel, met reportage of podcast waar beschikbaar.</p>
-    </div>
-    <div class="filters rv" id="filters" role="group" aria-label="Filter op sector"></div>
-    <ul class="members" id="members"></ul>
-  </div>
-</section>
-
-<!-- 6b. PARTNERS -->
+<!-- PARTNERS -->
 <section class="partners" id="partners" aria-labelledby="partners-h">
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow">Partners &amp; Business Club</p>
       <h2 id="partners-h">Bedrijven die het netwerk <em>dragen</em></h2>
-      <p class="lead">Partners en Business Club-leden tonen hun logo én het gezicht van de ondernemer erachter.</p>
+      <p class="lead">Partners en Business Club-leden tonen hun naam én het gezicht van de ondernemer erachter.</p>
     </div>
     <div class="pgrid" id="pgrid"></div>
     <p class="soon rv">Vanaf 2027 krijgt de Business Club meer plaats en zichtbaarheid. Interesse? <a class="gold" href="#contact">Neem contact op</a>.</p>
-  </div>
-</section>
-
-<!-- 6c. EVENTS -->
-<section id="agenda" aria-labelledby="agenda-h">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Events</p>
-      <h2 id="agenda-h">Agenda: <em>ontmoet elkaar</em></h2>
-    </div>
-    <div class="tabs rv" role="tablist" aria-label="Events"><button class="chip" role="tab" aria-selected="true" data-w="upcoming">Komende</button><button class="chip" role="tab" aria-selected="false" data-w="past">Afgelopen</button></div>
-    <ul class="ev" id="ev" role="tabpanel"></ul>
-  </div>
-</section>
-
-<!-- 7-8. RESULTADOS + DIFERENTE -->
-<section class="results" aria-labelledby="res-h">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Resultaten &amp; verschil</p>
-      <h2 id="res-h">Wat het je oplevert, en <em>waarom anders</em></h2>
-    </div>
-    <div class="diff">
-      <div class="rv"><h3>Zichtbaarheid</h3><p>Een portret en profiel dat je verhaal vertelt, op een plek waar ondernemers elkaar vinden.</p></div>
-      <div class="rv" style="--d:.1s"><h3>Contacten</h3><p>Leden, partners en events op één plaats: de juiste gesprekken beginnen sneller.</p></div>
-      <div class="rv" style="--d:.2s"><h3>Meer dan een directory</h3><p>Premium fotografie, een echte community en profielen die kunnen groeien met reportage of podcast.</p></div>
-    </div>
   </div>
 </section>
 
@@ -356,7 +161,7 @@ footer a{text-decoration:none}footer nav a,footer .logo{display:inline-block;pad
 <section class="news" id="nieuwsbrief" aria-labelledby="news-h">
   <div class="wrap">
     <p class="eyebrow rv">Nieuwsbrief</p>
-    <h2 id="news-h" class="rv">Blijf op de hoogte van <em>events en nieuwe leden</em></h2>
+    <h2 id="news-h" class="rv">Blijf op de hoogte van <em>events en nieuwe ondernemers</em></h2>
     <form class="inline rv" data-endpoint="/api/newsletter/subscribe" data-kind="news" novalidate>
       <label class="sr" for="nl-mail">E-mailadres</label>
       <input id="nl-mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="jouw@email.be" required>
@@ -368,37 +173,38 @@ footer a{text-decoration:none}footer nav a,footer .logo{display:inline-block;pad
   </div>
 </section>
 
-<!-- 9. CTA: WORD LID / CONTACT -->
+<!-- WORD LID / CONTACT -->
 <section class="cta-sec" id="word-lid" aria-labelledby="cta-h">
   <div class="wrap split">
     <div class="rv">
       <p class="eyebrow">Doe mee</p>
       <h2 id="cta-h">Klaar voor <em>jouw portret?</em></h2>
-      <p class="lead">Solliciteer als lid, of stel gewoon een vraag. We komen snel bij je terug.</p>
+      <p class="lead">Word lid, of stel gewoon een vraag. We bellen je op voor een kennismaking. Je betaalt niets bij je aanvraag.</p>
       <p class="contact-info" id="contact">Ondernemers Vlaanderen<br>Vosken 1, 9620 Zottegem</p>
     </div>
     <div class="rv" style="--d:.12s">
       <div class="tabs" role="tablist" aria-label="Formulier"><button class="chip" role="tab" aria-selected="true" data-f="apply">Word lid</button><button class="chip" role="tab" aria-selected="false" data-f="contact">Contact</button></div>
 
       <form class="panel" id="f-apply" data-endpoint="/api/apply" data-kind="apply" novalidate>
-        <div class="row2"><div class="field"><label for="a1">Voornaam</label><input id="a1" name="firstName" type="text" autocomplete="given-name" required></div><div class="field"><label for="a2">Achternaam</label><input id="a2" name="lastName" type="text" autocomplete="family-name" required></div></div>
-        <div class="row2"><div class="field"><label for="a3">Bedrijf</label><input id="a3" name="company" type="text" autocomplete="organization" required></div><div class="field"><label for="a4">BTW-nummer</label><input id="a4" name="vat" type="text" placeholder="BE0123.456.789" required></div></div>
-        <div class="row2"><div class="field"><label for="a5">E-mail</label><input id="a5" name="email" type="email" inputmode="email" autocomplete="email" required></div><div class="field"><label for="a6">Telefoon</label><input id="a6" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+        <div class="row2"><div class="field"><label for="a1">Voornaam</label><input id="a1" name="firstName" type="text" autocomplete="given-name" required></div><div class="field"><label for="a2">Naam</label><input id="a2" name="lastName" type="text" autocomplete="family-name" required></div></div>
+        <div class="row2"><div class="field"><label for="a3">Bedrijf</label><input id="a3" name="company" type="text" autocomplete="organization" required></div><div class="field"><label for="a4">Btw-nummer</label><input id="a4" name="vat" type="text" placeholder="BE0123.456.789" required></div></div>
+        <div class="row2"><div class="field"><label for="a5">E-mailadres</label><input id="a5" name="email" type="email" inputmode="email" autocomplete="email" required></div><div class="field"><label for="a6">GSM / Telefoon</label><input id="a6" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
         <div class="field"><label for="a7">Website of LinkedIn</label><input id="a7" name="website" type="url" inputmode="url" placeholder="https://"></div>
-        <div class="field"><label for="q1">Wie ben je en wat doet je onderneming?</label><textarea id="q1" name="answers" required></textarea></div>
-        <div class="field"><label for="q2">Wat maakt jouw verhaal bijzonder?</label><textarea id="q2" name="answers" required></textarea></div>
-        <div class="field"><label for="q3">Waarom wil je lid worden?</label><textarea id="q3" name="answers" required></textarea></div>
-        <div class="field"><label for="q4">Wie wil je ontmoeten in het netwerk?</label><textarea id="q4" name="answers" required></textarea></div>
-        <div class="field"><label for="q5">Iets wat we nog moeten weten?</label><textarea id="q5" name="answers"></textarea></div>
+        <p class="q-t">Vertel je verhaal in 5 korte vragen</p>
+        <div class="field"><label for="q1">1. Wie ben je?</label><textarea id="q1" name="answers" required></textarea></div>
+        <div class="field"><label for="q2">2. Wat doet jouw bedrijf?</label><textarea id="q2" name="answers" required></textarea></div>
+        <div class="field"><label for="q3">3. Wat heeft je ertoe gebracht om te ondernemen?</label><textarea id="q3" name="answers" required></textarea></div>
+        <div class="field"><label for="q4">4. Waarin onderscheidt jouw bedrijf zich?</label><textarea id="q4" name="answers" required></textarea></div>
+        <div class="field"><label for="q5">5. Waar wil je met je bedrijf naartoe?</label><textarea id="q5" name="answers" required></textarea></div>
         <label class="consent"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#privacy">privacybeleid</a> en dat mijn gegevens worden bewaard voor deze aanvraag.</span></label>
         <input class="hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">Verstuur aanvraag</button>
+        <button class="btn arrow" type="submit">Verstuur mijn aanvraag</button>
         <p class="status" role="status" aria-live="polite"></p>
       </form>
 
       <form class="panel" id="f-contact" data-endpoint="/api/contact" data-kind="contact" hidden novalidate>
-        <div class="row2"><div class="field"><label for="c1">Voornaam</label><input id="c1" name="firstName" type="text" autocomplete="given-name" required></div><div class="field"><label for="c2">Achternaam</label><input id="c2" name="lastName" type="text" autocomplete="family-name" required></div></div>
-        <div class="row2"><div class="field"><label for="c3">E-mail</label><input id="c3" name="email" type="email" inputmode="email" autocomplete="email" required></div><div class="field"><label for="c4">GSM</label><input id="c4" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+        <div class="row2"><div class="field"><label for="c1">Voornaam</label><input id="c1" name="firstName" type="text" autocomplete="given-name" required></div><div class="field"><label for="c2">Naam</label><input id="c2" name="lastName" type="text" autocomplete="family-name" required></div></div>
+        <div class="row2"><div class="field"><label for="c3">E-mailadres</label><input id="c3" name="email" type="email" inputmode="email" autocomplete="email" required></div><div class="field"><label for="c4">GSM</label><input id="c4" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
         <div class="row2"><div class="field"><label for="c5">Bedrijf</label><input id="c5" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="c6">Waarover gaat het?</label><select id="c6" name="topic"><option value="join">Lid worden</option><option value="question">Vraag</option><option value="message">Bericht</option></select></div></div>
         <div class="field"><label for="c7">Bericht</label><textarea id="c7" name="message" required></textarea></div>
         <label class="consent"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#privacy">privacybeleid</a>.</span></label>
@@ -409,13 +215,46 @@ footer a{text-decoration:none}footer nav a,footer .logo{display:inline-block;pad
     </div>
   </div>
 </section>
+</div>
+
+<!-- ============ LISTA ONDERNEMERS / ONDERNEMINGEN ============ -->
+<div class="view" id="v-list" data-view="list" hidden>
+  <section class="view-top" aria-labelledby="l-h"><div class="wrap">
+    <div class="head"><p class="eyebrow" id="l-eb">Ondernemers</p><h1 id="l-h" tabindex="-1" style="font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05">Ontdek Vlaamse <em id="l-em">ondernemers</em></h1><p class="lead" id="l-lead"></p></div>
+    <form class="filters" id="filters" role="search" autocomplete="off" onsubmit="return false">
+      <div class="field"><label for="f-q" id="f-ql">Zoek een ondernemer</label><input id="f-q" type="search" placeholder="Naam, beroep of gemeente" enterkeyhint="search"></div>
+      <div class="field"><label for="f-p">Provincie</label><select id="f-p"><option value="">Alle provincies</option></select></div>
+      <div class="field"><label for="f-g">Gemeente</label><select id="f-g" disabled><option value="">Alle gemeenten</option></select></div>
+      <div class="field"><label for="f-s">Sector</label><select id="f-s"><option value="">Alle sectoren</option></select></div>
+    </form>
+    <div class="fbar"><p class="count" id="count" role="status" aria-live="polite"></p><button class="clear" id="clear" type="button" hidden>Filters wissen</button></div>
+    <ul class="grid" id="grid"></ul>
+    <div class="more"><button class="btn ghost" id="more" type="button" hidden>Meer laden</button></div>
+  </div></section>
+</div>
+
+<!-- ============ AGENDA ============ -->
+<div class="view" id="v-agenda" data-view="agenda" hidden>
+  <section class="view-top"><div class="wrap">
+    <div class="head"><p class="eyebrow">Agenda</p><h1 id="ag-t" tabindex="-1" style="font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05">Ontmoet <em>elkaar</em></h1></div>
+    <h2 class="sec-t" style="margin-top:0">Komende events</h2>
+    <div class="next" id="a-next"></div>
+    <h2 class="sec-t">Afgelopen events</h2>
+    <ul class="evs" id="a-past"></ul>
+  </div></section>
+</div>
+
+<!-- ============ FICHA ============ -->
+<div class="view" id="v-detail" data-view="detail" hidden>
+  <section class="view-top"><div class="wrap" id="detail"></div></section>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f">
       <div><a class="logo" href="#top"><b>OV</b> Ondernemers Vlaanderen</a><p style="margin-top:10px">Vosken 1, 9620 Zottegem</p></div>
-      <nav aria-label="Footer"><a href="#leden">Members</a> · <a href="#partners">Partners</a> · <a href="#agenda">Agenda</a> · <a href="#contact">Contact</a></nav>
+      <nav aria-label="Footer"><a href="#/ondernemers">Ondernemers</a> · <a href="#/ondernemingen">Ondernemingen</a> · <a href="#concept">Concept</a> · <a href="#/agenda">Agenda</a> · <a href="#partners">Partners</a> · <a href="#contact">Contact</a></nav>
       <nav aria-label="Juridisch"><a href="#privacy">Privacybeleid</a> · <a href="#cookies">Cookiebeleid</a></nav>
     </div>
     <div class="legal"><p id="privacy"><b>Privacybeleid:</b> tekst te bevestigen door klant.</p><p id="cookies"><b>Cookiebeleid:</b> tekst te bevestigen door klant.</p></div>
@@ -423,148 +262,14 @@ footer a{text-decoration:none}footer nav a,footer .logo{display:inline-block;pad
   </div>
 </footer>
 
-<dialog id="dlg" aria-labelledby="d-name">
-  <button class="close" type="button" aria-label="Sluiten" id="d-close">&times;</button>
-  <div class="d-grid"><img id="d-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="600" height="800"><div class="d-body"><h3 id="d-name"></h3><p class="meta" id="d-meta"></p><p class="bio" id="d-bio"></p><div class="extras" id="d-x"></div></div></div>
-</dialog>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotogalerij" aria-hidden="true">
+  <div class="lb-stage" id="lb-s"></div>
+  <button class="lb-x" id="lb-x" type="button" aria-label="Sluiten">&times;</button>
+  <button class="lb-p" id="lb-p" type="button" aria-label="Vorige foto">&#8592;</button>
+  <button class="lb-n" id="lb-n" type="button" aria-label="Volgende foto">&#8594;</button>
+  <p class="lb-c" id="lb-c" aria-live="polite"></p>
+</div>
 
-<script>
-(function(){
-'use strict';
-/* Datos embebidos (mismo contrato que docs/api.md). En http se intenta /api primero. */
-var U=function(f,w,h){return{url:'assets/'+f,width:w,height:h}};
-var DATA={
-members:[
-{slug:'ine-beyen',kind:'person',name:'Ine Beyen',sector:'Ondernemer',province:'Vlaanderen',photo:{url:'../../shared/people/ine-beyen.webp',width:720,height:1079},bio:'Mijn verleden als profrenster heeft mij gebracht tot waar ik vandaag sta.'},
-{slug:'niels-van-rijsselberghe',kind:'person',name:'Niels Van Rijsselberghe',company:'SBB Accountants & Adviseurs',sector:'Financieel',province:'Vlaanderen',photo:{url:'../../shared/people/niels-van-rijsselberghe.webp',width:720,height:1079},bio:'Ik ben Niels Van Rijsselberghe - bruggenbouwer bij SBB Accountants & Adviseurs. Al meer dan 10 jaar werk ik met passie voor SBB.'},
-{slug:'laura-calleeuw',kind:'person',name:'Laura Calleeuw',role:'Interieurarchitect',sector:'Interieur',province:'Vlaanderen',photo:{url:'../../shared/people/laura-calleeuw.webp',width:683,height:1024},bio:'Laura Calleeuw is een Belgische interieurarchitect die ruimtes ontwerpt vanuit één heldere overtuiging: een sterk interieur zie je niet…'},
-{slug:'gunther-de-vleeshouwer',kind:'person',name:'Gunther De Vleeshouwer',role:'Founder',company:'INVESTINSPAIN',sector:'Ondernemer',province:'Vlaanderen',photo:{url:'../../shared/people/gunther-de-vleeshouwer.webp',width:683,height:1024},bio:'Ik ben Gunther De Vleeshouwer founder van INVESTINSPAIN. Wij begeleiden klanten in alle facetten van hun leven in Zuid-Spanje.'},
-{slug:'christiaan-van-bignoot',kind:'person',name:'Christiaan Van Bignoot',sector:'Ondernemer',province:'Vlaanderen',photo:{url:'../../shared/people/christiaan-van-bignoot.webp',width:720,height:1079},bio:'Samen met jou. De perfecte match om jou te begeleiden in de zoektocht naar het perfecte juweel. Hiervoor kom ik langs bij jou. Op afspraak.'},
-{slug:'tom-noyez',kind:'person',name:'Tom Noyez',company:'Noyez Performance',sector:'Ondernemer',province:'Vlaanderen',photo:{url:'../../shared/people/tom-noyez.webp',width:720,height:1079},bio:'Hoeveel heb jij in je professionele leven al verloren door niet of niet goed te onderhandelen?'},
-{slug:'michele-thissen',kind:'person',name:'Michèle Thissen',role:'Oprichter',company:'A Woman’s Empire',sector:'Ondernemer',province:'Vlaanderen',photo:{url:'../../shared/people/michele-thissen.webp',width:683,height:1024},bio:'Michèle Thissen is ondernemer, mentor en oprichter van A Woman’s Empire en House of Her.'},
-{slug:'rob-simons',kind:'person',name:'Rob Simons',sector:'Ondernemer',province:'Vlaanderen',photo:{url:'../../shared/people/rob-simons.webp',width:683,height:1024},bio:'Toen ik als 16-jarige puber me een wat stoerder postuur wilde aanmeten en me dus aansloot bij één van de vele (en toen nog uitsluitend)…'},
-{slug:'natalie-de-nul',kind:'person',name:'Natalie De Nul',company:'VORM',sector:'Interieur',province:'Vlaanderen',photo:{url:'../../shared/people/natalie-de-nul.webp',width:683,height:1024},bio:'Ik ben Natalie De Nul, het gezicht achter VORM.'},
-{slug:'neven-soldo',kind:'person',name:'Neven Soldo',company:'SOLDO CREPI',sector:'Bouw',province:'Vlaanderen',photo:{url:'../../shared/people/neven-soldo.webp',width:683,height:1024},bio:'Bij SOLDO CREPI isoleren we uw woning en steken die vervolgens in een nieuw kleedje.'},
-{slug:'karen-rigole',kind:'person',name:'Karen Rigole',role:'Zaakvoerder',company:'Home 4 You Gent',sector:'Vastgoed',province:'Oost-Vlaanderen',municipality:'Gent',photo:{url:'../../shared/people/karen-rigole.webp',width:720,height:1079},bio:'Ik ben Karen Rigole, zaakvoerder van Home 4 You Gent, erkend vastgoedmakelaar en schatter-expert met meer dan tien jaar ervaring in de…'},
-{slug:'david-verschueren',kind:'person',name:'David Verschueren',sector:'Ondernemer',province:'Vlaanderen',photo:{url:'../../shared/people/david-verschueren.webp',width:683,height:1024},bio:'Ik geloof dat je geen groot bedrijf hoeft te zijn om een grote impact te maken.'}],
-partners:[
-{slug:'niels-van-rijsselberghe',name:'SBB Accountants & Adviseurs',tier:'club',person:'Niels Van Rijsselberghe',logo:U('logo1.svg',300,120),portrait:{url:'../../shared/people/niels-van-rijsselberghe.webp',width:720,height:1079},bio:'Ik ben Niels Van Rijsselberghe - bruggenbouwer bij SBB Accountants & Adviseurs. Al meer dan 10 jaar werk ik met passie voor SBB.'},
-{slug:'gunther-de-vleeshouwer',name:'INVESTINSPAIN',tier:'club',person:'Gunther De Vleeshouwer',logo:U('logo2.svg',300,120),portrait:{url:'../../shared/people/gunther-de-vleeshouwer.webp',width:683,height:1024},bio:'Ik ben Gunther De Vleeshouwer founder van INVESTINSPAIN. Wij begeleiden klanten in alle facetten van hun leven in Zuid-Spanje.'},
-{slug:'tom-noyez',name:'Noyez Performance',tier:'partner',person:'Tom Noyez',logo:U('logo3.svg',300,120),portrait:{url:'../../shared/people/tom-noyez.webp',width:720,height:1079},bio:'Hoeveel heb jij in je professionele leven al verloren door niet of niet goed te onderhandelen?'}],
-logos:[1,2,3],
-events:[
-{slug:'netwerkavond-2027',title:'Netwerkavond',startsAt:'2027-01-28T19:00:00',venue:'Voorbeeldlocatie',city:'Zottegem',description:'Een avond voor leden en partners.',ticketUrl:'#',status:'upcoming'},
-{slug:'zomerborrel-2026',title:'Zomerborrel',startsAt:'2026-06-12T18:00:00',venue:'Voorbeeldlocatie',city:'Gent',description:'Terugblik met foto’s.',status:'past'}],
-testimonials:[
-{name:'Voorbeeld Naam',company:'Voorbeeld BV',quote:'Placeholdertekst: vervangen door een echte getuigenis.'},
-{name:'Voorbeeld Naam 2',company:'Voorbeeld NV',quote:'Placeholdertekst: tweede getuigenis, nog te vervangen.'}]
-};
-var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var img=function(i,alt,extra){return '<img src="'+esc(i.url)+'" width="'+i.width+'" height="'+i.height+'" alt="'+esc(alt)+'" loading="lazy" decoding="async"'+(extra||'')+'>'};
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* intento de API real (solo http/https); si falla se queda el mock embebido */
-function tryApi(){
-  if(!/^https?:/.test(location.protocol)||/[?&]noapi=1/.test(location.search))return;
-  function g(u){return fetch('/api/'+u).then(function(r){return r.ok?r.json():Promise.reject()}).catch(function(){return null})}
-  g('members').then(function(m){if(Array.isArray(m)&&m.length){DATA.members=m;renderMembers();$('#strip').innerHTML=m.slice(0,6).map(function(x){return img(x.photo,'',' style="aspect-ratio:'+x.photo.width+'/'+x.photo.height+'"').replace(' loading="lazy"','')}).join('')}});
-  g('partners').then(function(p){if(Array.isArray(p)&&p.length){DATA.partners=p;renderPartners()}});
-  g('events').then(function(e){if(Array.isArray(e)&&e.length){e.forEach(function(x){x.status=new Date(x.endsAt||x.startsAt)<new Date()?'past':'upcoming'});DATA.events=e;renderEv()}});
-  g('testimonials').then(function(t){if(Array.isArray(t)&&t.length){DATA.testimonials=t;renderQuotes()}});
-}
-
-/* hero strip */
-$('#strip').innerHTML=DATA.members.slice(0,6).map(function(m){return img(m.photo,'',' style="aspect-ratio:'+m.photo.width+'/'+m.photo.height+'"').replace(' loading="lazy"','')}).join('');
-
-/* proof */
-$('#logos').innerHTML=DATA.logos.map(function(n){return '<li>'+img({url:'assets/logo'+n+'.svg',width:300,height:120},'Partnerlogo (placeholder)')+'</li>'}).join('');
-function renderQuotes(){$('#quotes').innerHTML=DATA.testimonials.map(function(t,i){return '<figure class="q rv" style="--d:'+i*.1+'s"><blockquote>'+esc(t.quote)+'</blockquote><figcaption>'+esc(t.name)+', '+esc(t.company)+'</figcaption></figure>'}).join('');}renderQuotes();
-
-/* members */
-var sector='';
-function renderFilters(){
-  var s=[''].concat(DATA.members.map(function(m){return m.sector}).filter(function(v,i,a){return a.indexOf(v)===i}));
-  $('#filters').innerHTML=s.map(function(v){return '<button class="chip" type="button" aria-pressed="'+(v===sector)+'" data-s="'+esc(v)+'">'+(v||'Alle')+'</button>'}).join('');
-}
-function renderMembers(){
-  renderFilters();
-  var l=DATA.members.filter(function(m){return !sector||m.sector===sector});
-  $('#members').innerHTML=l.length?l.map(function(m){
-    var sub=[m.role,m.company].filter(Boolean).join(', ');
-    return '<li><button class="m" type="button" data-slug="'+esc(m.slug)+'" aria-label="Open profiel van '+esc(m.name)+'"><div class="ph">'+img(m.photo,'Portret van '+m.name,' style="aspect-ratio:'+m.photo.width+'/'+m.photo.height+'"')+'<div class="tags">'+(m.reportageUrl?'<span class="tag">Reportage</span>':'')+(m.podcastUrl?'<span class="tag">Podcast</span>':'')+'</div></div><h3>'+esc(m.name)+'</h3><p>'+esc(sub)+'</p></button></li>';
-  }).join(''):'<li class="empty">Geen leden in deze sector.</li>';
-}
-$('#filters').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;sector=b.dataset.s;renderMembers()});
-
-/* dialog */
-var dlg=$('#dlg');
-$('#members').addEventListener('click',function(e){
-  var b=e.target.closest('[data-slug]');if(!b)return;
-  var m=DATA.members.filter(function(x){return x.slug===b.dataset.slug})[0];if(!m)return;
-  var i=$('#d-img');i.src=m.photo.url;i.width=m.photo.width;i.height=m.photo.height;i.alt='Portret van '+m.name;
-  $('#d-name').textContent=m.name;
-  $('#d-meta').textContent=[m.role,m.company,[m.municipality,m.province].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
-  $('#d-bio').textContent=m.bio||'';
-  $('#d-x').innerHTML=(m.reportageUrl?'<a class="btn" href="'+esc(m.reportageUrl)+'">Lees de reportage</a>':'')+(m.podcastUrl?'<a class="btn ghost" href="'+esc(m.podcastUrl)+'">Luister naar de podcast</a>':'')+(m.website?'<a class="btn ghost" href="'+esc(m.website)+'" rel="noopener">Website</a>':'');
-  dlg.showModal();document.documentElement.style.overflow='hidden';
-});
-function closeDlg(){dlg.close()}
-dlg.addEventListener('close',function(){document.documentElement.style.overflow=''});
-$('#d-close').addEventListener('click',closeDlg);
-dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg()});
-
-/* partners */
-function renderPartners(){$('#pgrid').innerHTML=DATA.partners.map(function(p,i){return '<article class="pc rv'+(p.tier==='club'?' club':'')+'" style="--d:'+i*.1+'s"><div class="pic">'+(p.portrait?img(p.portrait,'Portret van '+p.person,' class="por"'):'')+'</div><div class="t">'+img(p.logo,'Logo '+p.name)+(p.tier==='club'?'<span class="tag" style="align-self:flex-start">Business Club</span>':'')+'<p class="who">'+esc(p.person||'')+'</p><p>'+esc(p.bio||'')+'</p></div></article>'}).join('');}renderPartners();
-
-/* events */
-var when='upcoming',MN=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-function renderEv(){
-  var l=DATA.events.filter(function(e){return e.status===when});
-  $('#ev').innerHTML=l.length?l.map(function(e){var d=new Date(e.startsAt);
-    return '<li><div class="date"><b>'+d.getDate()+'</b><span>'+MN[d.getMonth()]+' '+d.getFullYear()+'</span></div><div><h3>'+esc(e.title)+'</h3><p class="where">'+esc(e.venue)+', '+esc(e.city)+' · '+String(d.getHours()).padStart(2,'0')+'u'+String(d.getMinutes()).padStart(2,'0')+'</p><p class="desc">'+esc(e.description)+'</p></div>'+(e.ticketUrl?'<a class="btn" href="'+esc(e.ticketUrl)+'" target="_blank" rel="noopener">Inschrijven</a>':'')+'</li>';
-  }).join(''):'<li class="empty" style="display:block;border:0">Geen events.</li>';
-}
-$$('[data-w]').forEach(function(b){b.addEventListener('click',function(){when=b.dataset.w;$$('[data-w]').forEach(function(x){x.setAttribute('aria-selected',x===b)});renderEv()})});
-
-/* form tabs */
-$$('[data-f]').forEach(function(b){b.addEventListener('click',function(){$$('[data-f]').forEach(function(x){x.setAttribute('aria-selected',x===b)});$('#f-apply').hidden=b.dataset.f!=='apply';$('#f-contact').hidden=b.dataset.f!=='contact'})});
-
-/* forms -> POST contrato docs/api.md */
-$$('form[data-endpoint]').forEach(function(f){
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var st=$('.status',f),fd=new FormData(f);
-    var set=function(t,c){st.textContent=t;st.className='status '+(c||'')};
-    if(fd.get('website_hp'))return set('Bedankt!','ok');
-    var bad=$$('[required]',f).filter(function(i){return i.type==='checkbox'?!i.checked:!i.value.trim()})[0];
-    if(bad){bad.focus();return set(bad.type==='checkbox'?'Bevestig de toestemming om verder te gaan.':'Vul alle verplichte velden in.','err')}
-    var em=$('input[type=email]',f);if(em&&!/^\S+@\S+\.\S+$/.test(em.value)){em.focus();return set('Dit e-mailadres lijkt niet te kloppen.','err')}
-    var body={};fd.forEach(function(v,k){if(k==='website_hp'||k==='answers')return;body[k]=v});
-    body.consent=true;
-    if(f.dataset.kind==='apply')body.answers=$$('[name=answers]',f).map(function(t){return t.value.trim()});
-    var btn=$('button[type=submit]',f);btn.disabled=true;set('Verzenden…');
-    fetch(f.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){if(r.status===201||r.ok){f.reset();set('Bedankt! We hebben je bericht ontvangen.','ok')}else if(r.status===429)set('Te veel pogingen. Probeer later opnieuw.','err');else if(r.status===404||r.status>=500)set('Demo: er is nog geen server gekoppeld, je bericht is niet verzonden.','err');else set('Controleer je gegevens en probeer opnieuw.','err')})
-      .catch(function(){set('Demo: geen verbinding met de server, je bericht is niet verzonden.','err')})
-      .then(function(){btn.disabled=false});
-  });
-});
-
-/* reveal */
-var rv=$$('.rv');
-if('IntersectionObserver' in window&&!reduce){
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-  rv.forEach(function(el){if(!el.closest('.hero'))io.observe(el)});
-}else rv.forEach(function(el){el.classList.add('in')});
-
-/* video de fondo: solo si no hay reduced-motion ni ahorro de datos */
-var v=$('#bg'),c=navigator.connection||{};
-if(reduce||c.saveData)v.classList.add('on');
-else{v.src='assets/hero-bg.mp4';v.addEventListener('canplay',function(){v.classList.add('on');v.play().catch(function(){})},{once:true});v.load()}
-
-renderMembers();renderEv();tryApi();
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

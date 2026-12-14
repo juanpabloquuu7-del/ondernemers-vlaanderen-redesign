@@ -27,6 +27,9 @@ const href=p=>`#/${p.kind}/${p.slug}`;
 function photo(p,full,eager){const f=p.photo[full?"full":"thumb"],[w,h]=dim(f,p.kind==="onderneming"?[480,320]:[480,720]);
  return `<div class="ph" data-vt="${p.slug}" style="aspect-ratio:${w}/${h}"><img src="${src(f)}" alt="${esc(p.kind==="onderneming"?p.name:"Portret van "+p.name)}" width="${w}" height="${h}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async"></div>`}
 function card(p,i){return `<a class="card rv" href="${href(p)}" data-vt-host data-slug="${p.slug}" data-mun="${p.municipalitySlug}" style="--d:${(i%4)*70}ms">${photo(p)}<div class="meta"><b>${esc(p.name)}</b><small>${esc(p.subtitle)}</small>${loc(p)?`<small class="loc">${esc(loc(p))}</small>`:""}</div></a>`}
+const choose=()=>`<a class="glass opt gold rv" href="#/word-lid"><span class="kick">Member</span><h3>Word member</h3><p>Artistiek portret, online ondernemersprofiel en netwerk &amp; events. €350 per jaar, excl. btw.</p><span class="go">Aanvragen <i class="ar">→</i></span></a><a class="glass opt rv" href="#/word-partner" style="--d:70ms"><span class="kick">Partner · Business Club</span><h3>Word partner</h3><p>Jouw bedrijf én het gezicht erachter, samen in de kijker met een eigen partnerprofiel.</p><span class="go">Aanvragen <i class="ar">→</i></span></a>`;
+const PODCAST={"lies-van-hoof":{t:"Perfect skin by Lies — in gesprek",d:"Over huid, mindset en ondernemen met aandacht. Voorbeeld van de podcastmodule op een ondernemersprofiel.",len:"32 min"}};
+const COMPOF={};const hostOf=u=>{try{return new URL(cleanUrl(u)).hostname.replace(/^www\./,"")}catch{return""}};
 const PILLARS=[["01","Artistiek portret","In je werkoutfit, met een object uit je vak. In studio The Spot in Zottegem of op jouw locatie."],["02","Online profiel","Permanent online en vindbaar per provincie, gemeente en sector."],["03","Social media","Een publicatie per jaar op onze social media."],["04","Netwerk & events","Netwerkevents waar je andere ondernemers ontmoet."]];
 const pillars=()=>PILLARS.map((p,i)=>`<article class="glass pillar rv" style="--d:${i*70}ms"><span class="n">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join("");
 function evCard(e,i=0){const [w,h]=[3,2];return `<a class="evc rv" href="#/event/${e.slug}" data-vt-host data-ek="${e.date}" style="--d:${(i%2)*70}ms"><div class="ph" data-vt="e-${e.slug}" style="aspect-ratio:${w}/${h}"><img src="${src(e.cover)}" alt="" width="900" height="600" loading="lazy" decoding="async"></div><div class="body"><time datetime="${e.date}">${DTF.format(pd(e.date))}</time><h3>${esc(e.title)}</h3><p>${esc(e.place)}</p><small>${e.photoCount?e.photoCount+" foto's":""}${e.photoCount&&e.video?" · ":""}${e.video?"aftermovie":""}</small></div></a>`}
@@ -171,24 +174,27 @@ function renderDetail(r){const v=$("#v-detail");
   <div class="evhero"><div class="ph" data-vt="e-${e.slug}" style="aspect-ratio:${cw}/${ch}"><img src="${src(e.cover)}" alt="" width="${cw}" height="${ch}" fetchpriority="high" decoding="async"></div></div>
   ${e.video?`<div class="vidbox"><h2 class="h3x">Bekijk de aftermovie</h2><video controls preload="none" playsinline poster="${src(e.cover)}" src="${esc(e.video)}"></video></div>`:""}
   ${detailGal.length?galHtml(detailGal):""}${navPN(D.events,i,x=>({h:"#/event/"+x.slug,t:x.title}))}</div>`;return e.title}
- const p=BY[r.slug],isC=p.kind==="onderneming",d=isC?dirC:dirO,res=d.filtered(),ord=res.some(x=>x.slug===p.slug)?res:d.list,i=ord.indexOf(p),web=cleanUrl(p.website);
- detailGal=(p.gallery||[]).map((s,k)=>({src:s,alt:`${p.name} — foto ${k+1}`}));
- const lh=isC?"#/ondernemingen":"#/ondernemers";
- v.innerHTML=`<div class="wrap detail"><a class="back" href="${lh}" data-back="${isC?"ondernemingen":"ondernemers"}">← Terug naar het overzicht</a><div class="dgrid ${isC?"co2":""}">${photo(p,true,true)}<div class="dtxt"><p class="kick">${esc(p.sector)}</p><h1 tabindex="-1">${esc(p.name)}</h1><p class="sub">// ${esc(p.subtitle)}</p>
+ const p=BY[r.slug],res=dirO.filtered(),ord=res.some(x=>x.slug===p.slug)?res:dirO.list,i=ord.indexOf(p),web=cleanUrl(p.website),C=COMPOF[p.slug],POD=PODCAST[p.slug],isP=PARTNERS.includes(p);
+ detailGal=((C?C.gallery:p.gallery)||[]).map((s,k)=>({src:s,alt:`${(C||p).name} — foto ${k+1}`}));
+ v.innerHTML=`<div class="wrap detail"><a class="back" href="#/${isP?"partners":"ondernemers"}" data-back="${isP?"partners":"ondernemers"}">← Terug naar het overzicht</a><div class="dgrid">${photo(p,true,true)}<div class="dtxt">${isP?'<p class="badge">Partner · Business Club</p>':""}<p class="kick">${esc(p.sector)}</p><h1 tabindex="-1">${esc(p.name)}</h1><p class="sub">// ${esc(p.subtitle)}</p>
  <div class="pills"><button class="pill" data-f="sec" data-v="${p.sectorSlug}">${esc(p.sector)}</button>${p.province?`<button class="pill plain" data-f="prov" data-v="${p.provinceSlug}">${esc(p.province)}</button>`:""}${p.municipality?`<button class="pill plain" data-f="mun" data-v="${p.municipalitySlug}">${esc(p.municipality)}</button>`:""}</div>
- <div class="bio">${p.bio.map(t=>`<p>${esc(t)}</p>`).join("")}</div><div class="dbtns">${web?`<a class="btn gold mag" href="${esc(web)}" target="_blank" rel="noopener">Bezoek de website <i class="ar">↗</i></a>`:""}<a class="btn mag" href="#/word-lid">Word lid <i class="ar">→</i></a></div></div></div>
- ${detailGal.length?galHtml(detailGal):""}${navPN(ord,i,x=>({h:href(x),t:x.name}))}</div>`;return p.name}
+ <div class="bio">${p.bio.map(t=>`<p>${esc(t)}</p>`).join("")}</div><div class="dbtns">${web?`<a class="btn gold mag" href="${esc(web)}" target="_blank" rel="noopener">Bezoek de website <i class="ar">↗</i></a>`:""}<a class="btn mag" href="#/${isP?"word-partner":"word-lid"}">Word ${isP?"partner":"member"} <i class="ar">→</i></a></div>
+ ${C||POD?`<nav class="ptabs" aria-label="Op dit profiel">${C?'<a href="#reportage" data-sc>Reportage</a>':""}${POD?'<a href="#podcast" data-sc>Podcast</a>':""}</nav>`:""}</div></div>
+ ${C?`<section class="ext rv" id="reportage"><div class="head"><div><p class="kick">Reportage · Onderneming</p><h2>${esc(C.name)}</h2><p class="sub">// ${esc(C.subtitle)}</p></div>${hostOf(C.website)?`<a class="btn mag" href="${esc(cleanUrl(C.website))}" target="_blank" rel="noopener">${esc(hostOf(C.website))} <i class="ar">↗</i></a>`:""}</div><div class="extg">${photo(C,true)}<div class="bio">${C.bio.map(t=>`<p>${esc(t)}</p>`).join("")}</div></div>${detailGal.length?galHtml(detailGal):""}</section>`:detailGal.length?galHtml(detailGal):""}
+ ${POD?`<section class="ext rv" id="podcast"><div class="head"><div><p class="kick">Podcast</p><h2>${esc(POD.t)}</h2></div></div><div class="pod glass"><button class="playb" type="button" aria-label="Afspelen (voorbeeld)" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><div><p>${esc(POD.d)}</p><div class="wave" aria-hidden="true">${Array.from({length:42},(_,n)=>`<i style="--h:${20+Math.abs(Math.sin(n*1.7)*60)|0}%"></i>`).join("")}</div><small>${POD.len} · voorbeeldweergave</small></div></div></section>`:""}
+ ${navPN(ord,i,x=>({h:href(x),t:x.name}))}</div>`;return p.name}
 $("#v-detail").addEventListener("click",e=>{const g=e.target.closest("[data-gi]");if(g)lbOpen(detailGal,+g.dataset.gi,g);
- const f=e.target.closest("[data-f]");if(f){const k=f.dataset.f,slug=cur.slug,p=BY[slug],d=p.kind==="onderneming"?dirC:dirO;d.set({q:"",prov:"",mun:"",sec:"",[k]:f.dataset.v});navigate(p.kind==="onderneming"?"#/ondernemingen":"#/ondernemers")}});
+ const s=e.target.closest("[data-sc]");if(s){e.preventDefault();$(s.getAttribute("href")).scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});return}
+ const f=e.target.closest("[data-f]");if(f){const k=f.dataset.f;dirO.set({q:"",prov:"",mun:"",sec:"",[k]:f.dataset.v});navigate("#/ondernemers")}});
 
 /* ---------- router con View Transitions ---------- */
-const TITLES={home:"Ondernemers Vlaanderen — het premium ondernemersplatform",ondernemers:"Ondernemers",ondernemingen:"Ondernemingen",agenda:"Agenda",concept:"Concept",partners:"Partners · Business Club",founder:"Founder",contact:"Contact",privacy:"Privacybeleid"};
-const NAVOF={ondernemers:"ondernemers",ondernemingen:"ondernemingen",agenda:"agenda",concept:"concept",partners:"partners",founder:"founder",contact:"contact"};
-const SEC={"":"home",ondernemers:"ondernemers",ondernemingen:"ondernemingen",concept:"concept",agenda:"agenda",partners:"partners",founder:"founder",contact:"contact","word-lid":"contact",privacy:"privacy"};
+const TITLES={home:"Ondernemers Vlaanderen — het premium ondernemersplatform",ondernemers:"Members",agenda:"Agenda",concept:"Concept",partners:"Business Club",founder:"Founder",contact:"Contact",privacy:"Privacybeleid"};
+const NAVOF={ondernemers:"ondernemers",agenda:"agenda",concept:"concept",partners:"partners",founder:"founder",contact:"contact"};
+const SEC={"":"home",ondernemers:"ondernemers",concept:"concept",agenda:"agenda",partners:"partners",founder:"founder",contact:"contact","word-lid":"contact","word-partner":"contact",privacy:"privacy"};
 function parse(h){const a=h.replace(/^#\/?/,"").split("/").filter(Boolean).map(decodeURIComponent);
- if(a[0]==="ondernemer"||a[0]==="onderneming"){const p=BY[a[1]];if(p&&p.kind===a[0])return{view:"detail",kind:a[0],slug:a[1]}}
+ if(a[0]==="ondernemer"){const p=BY[a[1]];if(p&&p.kind===a[0])return{view:"detail",kind:a[0],slug:a[1]}}
  else if(a[0]==="event"){if(EVBY[a[1]])return{view:"detail",kind:"event",slug:a[1]}}
- else if(a[0] in SEC||!a.length)return{view:SEC[a[0]||""],tab:a[0]==="contact"?"contact":"apply"};
+ else if(a[0] in SEC||!a.length)return{view:SEC[a[0]||""],tab:a[0]==="contact"?"contact":a[0]==="word-partner"?"partner":"apply"};
  return{view:"home"}}
 let idx=0,cur={view:null,key:null},trail=[],scrollMem={},lastHost=null,heroSeen=false;
 const key=r=>r.view==="detail"?r.kind+"/"+r.slug:r.view+(r.view==="contact"?":"+r.tab:"");
@@ -217,12 +223,12 @@ function route(hash,{pop=false,initial=false}={}){
   if(r.view==="detail")nw=$("#v-detail [data-vt]");else if(vtSlug)nw=visibleVT($("#v-"+r.view),`[data-vt="${vtSlug}"]`);
   if(nw&&oldEl&&nw!==oldEl)nw.style.viewTransitionName="vt-photo";
   observe($("#v-"+r.view));
-  setNav(r);$("#hd").classList.remove("hide");closeMenu();deckCtl();
+  setNav(r);$("#hd").classList.remove("hide");closeMenu();
   const h1=$(`#v-${r.view} h1`);h1?.focus({preventScroll:true});
   if(!document.startViewTransition||reduced()){const v=$("#v-"+r.view);v.classList.remove("enter");void v.offsetWidth;if(!reduced())v.classList.add("enter")}};
  lastHost=null;
  if(!initial&&document.startViewTransition&&!reduced()&&document.visibilityState==="visible"){let ran=false;const run=()=>{if(!ran){ran=true;upd()}};const t=document.startViewTransition(run);setTimeout(run,450);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{if(nw)nw.style.viewTransitionName="";if(oldEl)oldEl.style.viewTransitionName=""})}else upd()}
-function setTitle(r){document.title=(r.tab==="contact"?"Contact":"Word lid")+" — Ondernemers Vlaanderen"}
+function setTitle(r){document.title=(r.tab==="contact"?"Contact":r.tab==="partner"?"Word partner":"Word member")+" — Ondernemers Vlaanderen"}
 function navigate(h,{replace=false}={}){if(h===location.hash||(h==="#/"&&!location.hash)){scrollTo({top:0,behavior:reduced()?"auto":"smooth"});return}
  if(replace)history.replaceState({i:idx},"",h);else history.pushState({i:++idx},"",h);route(h)}
 addEventListener("popstate",e=>{idx=e.state?.i??0;route(location.hash,{pop:true})});
@@ -236,7 +242,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.open){if(!$("#m
 
 /* ---------- cabecera ---------- */
 const hd=$("#hd"),nav=$("#nav"),ind=$("#ind");
-function setNav(r){const n=r.view==="detail"?(r.kind==="ondernemer"?"ondernemers":r.kind==="onderneming"?"ondernemingen":"agenda"):NAVOF[r.view];
+function setNav(r){const n=r.view==="detail"?(r.kind==="ondernemer"?(PARTNERS.includes(BY[r.slug])?"partners":"ondernemers"):"agenda"):NAVOF[r.view];
  $$("#links a").forEach(a=>{const on=a.dataset.nav===n;on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(on){ind.style.opacity=1;ind.style.transform=`translateX(${a.offsetLeft+14}px) scaleX(${(a.offsetWidth-28)/100})`}});if(!n)ind.style.opacity=0}
 function closeMenu(){$("#menu").hidden=true;$("#burger").setAttribute("aria-expanded","false")}
 $("#burger").onclick=()=>{const o=$("#menu").hidden;$("#menu").hidden=!o;$("#burger").setAttribute("aria-expanded",String(o))};
@@ -244,31 +250,15 @@ let lastY=0,tick=false;
 function scrollTask(){tick=false;const y=scrollY,dy=y-lastY;
  if(!$("#menu").hidden||hd.contains(document.activeElement)){hd.classList.remove("hide")}else if(y>140&&dy>6)hd.classList.add("hide");else if(dy<-6||y<140)hd.classList.remove("hide");
  nav.classList.toggle("compact",y>40);lastY=y;
- if(mqWide.matches&&mqFine.matches&&!reduced()&&cur.view==="home")$(".deck-wrap").style.transform=`translate3d(0,${Math.min(24,y*.05).toFixed(1)}px,0)`;
  return false}
 addEventListener("scroll",()=>{if(!tick){tick=true;addTask(scrollTask)}},{passive:true});
 addEventListener("resize",()=>setNav(cur));
 
-/* ---------- baraja del hero ---------- */
-let deck={n:0,act:0,last:0,hover:false,seen:true,run:false};
-function buildDeck(){const ps=PEOPLE.filter(p=>!p.featured).slice(0,4);deck.n=ps.length;
- $("#deck").innerHTML=ps.map((p,i)=>`<a class="dk glass" href="${href(p)}" data-vt-host data-pos="${i}" data-i="${i}">${photo(p,false,i===0).replace('loading="lazy"','')}<span class="meta"><b>${esc(p.name)}</b><small>${esc(p.subtitle)}</small></span></a>`).join("");
- const d=$("#deck");
- d.addEventListener("click",e=>{const c=e.target.closest(".dk");if(c&&c.dataset.pos!=="0"){e.preventDefault();e.stopPropagation();setDeck(+c.dataset.i)}},true);
- d.addEventListener("mouseenter",()=>{deck.hover=true});d.addEventListener("mouseleave",()=>{deck.hover=false;deckCtl()});
- d.addEventListener("focusin",()=>{deck.hover=true});d.addEventListener("focusout",()=>{deck.hover=false;deckCtl()});
- new IntersectionObserver(es=>{deck.seen=es[0].isIntersecting;deckCtl()}).observe($("#hero"))}
-function setDeck(a){deck.act=a;deck.last=0;$$(".dk").forEach((c,i)=>c.dataset.pos=(i-a+deck.n)%deck.n)}
-function deckTask(t){if(cur.view!=="home"||!deck.seen||deck.hover||document.hidden||reduced()){deck.run=false;return false}
- if(!deck.last)deck.last=t;if(t-deck.last>4800){deck.last=t;setDeck((deck.act+1)%deck.n)}}
-function deckCtl(){if(!deck.run&&cur.view==="home"&&deck.seen&&!reduced()&&deck.n>1){deck.run=true;deck.last=0;addTask(deckTask)}}
-document.addEventListener("visibilitychange",deckCtl);
-
-/* ---------- contadores ---------- */
-function counters(){const items=[[PEOPLE.length,"Ondernemers"],[D.events.length+D.upcoming.length,"Events in 2026"],[PARTNERS.length,"Partners"]];
- $("#counters").innerHTML=items.map(i=>`<div class="glass ctr"><b data-to="${i[0]}">${i[0]}</b><span>${i[1]}</span></div>`).join("");
- const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);const el=x.target,to=+el.dataset.to;if(reduced())return;el.textContent="0";let t0=0;addTask(t=>{if(!t0)t0=t;const p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(to*(p===1?1:1-Math.pow(2,-10*p)));return p<1})}),{threshold:.6});
- $$("[data-to]").forEach(e=>cio.observe(e))}
+/* ---------- vídeo del hero ---------- */
+function heroVideo(){const v=$("#bg"),c=navigator.connection||{};if(reduced()||c.saveData||/2g/.test(c.effectiveType||""))return;
+ v.src="assets/hero-bg.mp4";v.addEventListener("canplay",()=>{v.classList.add("on");play()},{once:true});v.load();
+ let see=true;const play=()=>{if(see&&cur.view==="home"&&!document.hidden)v.play().catch(()=>{});else v.pause()};
+ new IntersectionObserver(es=>{see=es[0].isIntersecting;play()}).observe($("#hero"));document.addEventListener("visibilitychange",play);addEventListener("hashchange",play)}
 
 /* ---------- botones magnéticos ---------- */
 document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!mqFine.matches||reduced())return;const b=e.target.closest?.(".mag");if(!b)return;const r=b.getBoundingClientRect(),c=v=>Math.max(-6,Math.min(6,v));b.style.setProperty("--mx",c((e.clientX-r.left-r.width/2)*.12)+"px");b.style.setProperty("--my",c((e.clientY-r.top-r.height/2)*.18)+"px")});
@@ -276,15 +266,15 @@ document.addEventListener("pointerout",e=>{const b=e.target.closest?.(".mag");if
 
 /* ---------- formularios ---------- */
 const API=/^https?:/.test(location.protocol)&&!/[?&]noapi=1/.test(location.search);
-function setTab(t){$$(".seg[aria-label=Formulier] button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));const a=t==="apply";$$("#cf .ap").forEach(x=>x.hidden=!a);$$("#cf .co").forEach(x=>x.hidden=a);$("#cfbtn").firstChild.textContent=a?"Verstuur mijn aanvraag ":"Verstuur bericht ";$("#cf").dataset.ep=a?"apply":"contact";$("#ctitle").innerHTML=a?"Word <em>lid</em>":"Neem <em>contact</em> op"}
-$(".seg[aria-label=Formulier]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h=b.dataset.t==="apply"?"#/word-lid":"#/contact";history.replaceState({i:idx},"",h);route(h)});
+function setTab(t){$$(".seg[aria-label=Formulier] button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));const a=t!=="contact";$$("#cf .ap").forEach(x=>x.hidden=!a);$$("#cf .co").forEach(x=>x.hidden=a);$("#cfbtn").firstChild.textContent=a?"Verstuur mijn aanvraag ":"Verstuur bericht ";$("#cf").dataset.ep=a?"apply":"contact";$("#cf").dataset.m=t==="partner"?"partner":"member";$("#v-contact .vhead .kick").textContent=t==="contact"?"Contact":"Aanvraag";$("#ctitle").innerHTML=t==="contact"?"Neem <em>contact</em> op":t==="partner"?"Word <em>partner</em>":"Word <em>member</em>"}
+$(".seg[aria-label=Formulier]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h={apply:"#/word-lid",partner:"#/word-partner",contact:"#/contact"}[b.dataset.t];history.replaceState({i:idx},"",h);route(h)});
 $$("form").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();
  const msg=$(".msg",f),fd=Object.fromEntries(new FormData(f));msg.className="msg";
  if(fd.website_hp)return;
  if(!/^\S+@\S+\.\S+$/.test(f.email.value.trim())||!f.consent.checked||(f.firstName&&!f.firstName.value.trim())){msg.classList.add("err");msg.textContent="Vul de verplichte velden (naam, geldig e-mailadres) in en geef je toestemming.";return}
  const ep=f.dataset.ep;let body={email:fd.email,consent:true};
  if(ep==="contact")body={...body,firstName:fd.firstName,lastName:fd.lastName,phone:fd.phone,company:fd.company,topic:fd.topic,message:fd.message};
- if(ep==="apply")body={...body,firstName:fd.firstName,lastName:fd.lastName,company:fd.company,vat:fd.vat,phone:fd.phone,website:fd.website,answers:[1,2,3,4,5].map(i=>fd["a"+i]||"")};
+ if(ep==="apply")body={...body,firstName:fd.firstName,lastName:fd.lastName,company:fd.company,vat:fd.vat,phone:fd.phone,website:fd.website,membership:f.dataset.m||"member",answers:[1,2,3,4,5].map(i=>fd["a"+i]||"")};
  if(!API){msg.classList.add("err");msg.textContent="Demo-modus: de backend is hier niet bereikbaar, er is niets verzonden.";return}
  msg.textContent="Bezig…";
  try{const r=await fetch("/api/"+ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
@@ -304,20 +294,18 @@ async function boot(){
  catch{$("#v-home").innerHTML='<div class="wrap vhead"><h1>Gegevens niet beschikbaar</h1><p class="lead">De ondernemersgegevens konden niet geladen worden. Open deze pagina via een webserver.</p></div>';return}
  PEOPLE=D.people.filter(p=>p.kind==="ondernemer");COMP=D.people.filter(p=>p.kind==="onderneming");D.people.forEach(p=>BY[p.slug]=p);D.events.forEach(e=>EVBY[e.slug]=e);
  ALLEV=[...D.upcoming.map(e=>({...e,up:true})),...D.events.map(e=>({...e,up:false}))];
- PARTNERS=["niels-van-rijsselberghe","gunther-de-vleeshouwer","tom-noyez"].map(s=>BY[s]).filter(Boolean);
+ PARTNERS=["gunther-de-vleeshouwer","rob-simons","tom-noyez","niels-van-rijsselberghe","anja-de-mil","tanja-de-loore","dimitri-maes","saskia-monseur"].map(s=>BY[s]).filter(Boolean);
  history.scrollRestoration="manual";history.replaceState({i:0},"",location.href);trail[0]=location.hash;
- buildDeck();counters();
- const order=["christiaan-van-bignoot","michele-thissen","rob-simons"],feat=[...order.map(s=>BY[s]),...D.people.filter(p=>p.featured&&p.kind==="ondernemer"&&!order.includes(p.slug))].slice(0,4);
- $("#hfeat").innerHTML=feat.map(card).join("");$("#hcomp").innerHTML=COMP.map(card).join("");
+ COMP.forEach(c=>{const p=PEOPLE.find(x=>hostOf(x.website)&&hostOf(x.website)===hostOf(c.website));if(p)COMPOF[p.slug]=c});
+ $("#hchoose").innerHTML=choose().replace(/ rv/g,"");$("#hchoose2").innerHTML=$("#cchoose").innerHTML=choose();heroVideo();
+ const feat=[...PEOPLE.filter(p=>p.featured),...PEOPLE].filter((p,i,a)=>!PARTNERS.includes(p)&&a.indexOf(p)===i).slice(0,8);
+ $("#hfeat").innerHTML=feat.map(card).join("");$("#hfounder").innerHTML=$("#v-founder .founder").outerHTML;
  $("#hpillars").innerHTML=$("#cpillars").innerHTML=pillars();
- const qs=[];for(const p of PEOPLE){if(qs.length>=3)break;const s=firstSentence(p.bio[0]||"");if(p.featured||PEOPLE.indexOf(p)<12)if(s.length>45&&s.length<150&&!/^ik ben /i.test(s)&&!s.includes(p.name.split(" ")[0]))qs.push([s,p])}
- $("#quotes").innerHTML=qs.map(([s,p],i)=>`<figure class="glass quote rv" style="--d:${i*70}ms"><p>“${esc(s.replace(/[.!]$/,""))}”</p><a href="${href(p)}" data-vt-host>— ${esc(p.name)}, ${esc(p.subtitle)}</a></figure>`).join("");
- const pc=PARTNERS.map((p,i)=>`<a class="glass pcard rv" href="${href(p)}" data-vt-host style="--d:${i*70}ms">${photo(p)}<div class="body"><span class="co">${esc(p.subtitle)}</span><h3>${esc(p.name)}</h3><p>${esc(firstSentence(p.bio[0]||""))}</p></div></a>`).join("");
+ const pc=PARTNERS.map((p,i)=>`<a class="glass pcard rv" href="${href(p)}" data-vt-host style="--d:${(i%3)*70}ms">${photo(p)}<div class="body"><span class="co">${esc(p.subtitle)}</span><h3>${esc(p.name)}</h3><p>${esc(firstSentence(p.bio[0]||""))}</p></div></a>`).join("")+`<a class="glass pcard cta rv" href="#/word-partner"><div class="body"><span class="co">Business Club</span><h3>Jouw bedrijf hier?</h3><p>Word partner en toon je bedrijf én je gezicht op het platform.</p><span class="btn gold">Word partner <i class="ar">→</i></span></div></a>`;
  $("#pcards").innerHTML=pc;$("#hpartners").innerHTML=pc;
  $("#faq").innerHTML=D.faq.map(f=>`<details class="solid rv"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
  let mv;
  dirO=Directory("ondernemer",$("#dir-o-filters"),$("#dir-o"),{onChange:(res,S)=>mv&&mv.sync(res,S),onHover:k=>mv&&mv.hot(k)});
- dirC=Directory("onderneming",$("#dir-c").appendChild(document.createElement("div")),$("#dir-c").appendChild(document.createElement("div")),{row:true});
  mv=MapView($("#mapbox"),$("#map"),$("#tip"),dirO);mv.build();
  buildAgenda();setTab("apply");
  $$(".view").forEach(v=>observe(v));

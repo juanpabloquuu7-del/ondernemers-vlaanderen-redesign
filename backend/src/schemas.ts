@@ -94,6 +94,7 @@ export const ApplyIn = z.object({
   email,
   phone,
   website: z.string().trim().max(300).default(''),
+  membership: z.enum(['member', 'partner']).default('member'),
   answers: z.array(z.string().trim().min(1).max(2000)).length(5),
   consent,
 });

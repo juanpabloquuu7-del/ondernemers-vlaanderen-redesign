@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ondernemers Vlaanderen — het premium ondernemersplatform</title>
-<meta name="description" content="Het premium ondernemersplatform. Geef een gezicht, uitstraling of stem aan je bedrijf! Ondernemers, ondernemingen, podcasts en events op één platform.">
+<meta name="description" content="Het premium ondernemersplatform. Geef een gezicht, uitstraling of stem aan je bedrijf! Members, partners, podcasts en events op één platform.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="stylesheet" href="../../shared/tokens.css">
 <link rel="stylesheet" href="style.css">
@@ -19,14 +19,14 @@
  <nav class="nav glass" id="nav" aria-label="Hoofdmenu">
   <a class="logo" href="#/">Ondernemers <b>Vlaanderen</b></a>
   <div class="links" id="links">
-   <a href="#/ondernemers" data-nav="ondernemers">Ondernemers</a><a href="#/ondernemingen" data-nav="ondernemingen">Ondernemingen</a><a href="#/concept" data-nav="concept">Concept</a><a href="#/agenda" data-nav="agenda">Agenda</a><a href="#/partners" data-nav="partners">Partners</a><a href="#/founder" data-nav="founder">Founder</a><a href="#/contact" data-nav="contact">Contact</a>
+   <a href="#/ondernemers" data-nav="ondernemers">Members</a><a href="#/partners" data-nav="partners">Business Club</a><a href="#/agenda" data-nav="agenda">Agenda</a><a href="#/concept" data-nav="concept">Concept</a><a href="#/founder" data-nav="founder">Founder</a><a href="#/contact" data-nav="contact">Contact</a>
    <i class="ind" id="ind" aria-hidden="true"></i>
   </div>
-  <a class="btn gold mag" href="#/word-lid">Word lid</a>
+  <a class="btn gold mag" href="#/word-lid">Word member</a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
  </nav>
  <div class="menu glass" id="menu" hidden>
-  <a href="#/ondernemers">Ondernemers</a><a href="#/ondernemingen">Ondernemingen</a><a href="#/concept">Concept</a><a href="#/agenda">Agenda</a><a href="#/partners">Partners</a><a href="#/founder">Founder</a><a href="#/contact">Contact</a>
+  <a href="#/ondernemers">Members</a><a href="#/partners">Business Club</a><a href="#/agenda">Agenda</a><a href="#/concept">Concept</a><a href="#/founder">Founder</a><a href="#/contact">Contact</a><a href="#/word-lid">Word member</a><a href="#/word-partner">Word partner</a>
  </div>
 </header>
 
@@ -35,58 +35,55 @@
 <!-- HOME -->
 <section class="view" data-view="home" id="v-home">
  <div class="hero" id="hero">
-  <div class="wrap hero-grid">
-   <div class="hero-txt">
-    <p class="kick h-step" style="--s:0">Premium platform voor Vlaamse ondernemers</p>
-    <h1 id="h1home" tabindex="-1"><span class="line" data-words="Het premium ondernemersplatform."></span><em class="line" data-words="Geef een gezicht, uitstraling of stem aan je bedrijf!"></em></h1>
-    <p class="lead h-step" style="--s:5">Ondernemers Vlaanderen brengt ondernemers, ondernemingen, podcasts en events samen op één premium platform.</p>
-    <div class="ctas h-step" style="--s:6"><a class="btn gold mag" href="#/word-lid">Word lid <i class="ar">→</i></a><a class="btn mag" href="#/ondernemers">Ontdek de ondernemers <i class="ar">→</i></a></div>
-    <div class="def h-step" style="--s:7"><span>Artistiek portret</span><span>Online profiel</span><span>Netwerk &amp; events</span></div>
-   </div>
-   <div class="deck-wrap h-media"><div class="deck" id="deck" aria-label="Enkele ondernemers van het platform"></div></div>
+  <div class="hero-media" aria-hidden="true"><video id="bg" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" tabindex="-1"></video></div>
+  <div class="wrap hero-in">
+   <p class="kick h-step" style="--s:0">Premium platform voor Vlaamse ondernemers</p>
+   <h1 id="h1home" tabindex="-1"><span class="line" data-words="Het premium ondernemersplatform."></span><em class="line" data-words="Geef een gezicht, uitstraling of stem aan je bedrijf!"></em></h1>
+   <p class="lead h-step" style="--s:5">Ondernemers Vlaanderen is het online platform waar Vlaamse ondernemers zichtbaar worden: met een artistiek portret, een eigen ondernemersprofiel en een netwerk van events.</p>
+   <p class="pick h-step" style="--s:6">Kies hoe je erbij wilt horen</p>
+   <div class="choice h-step" style="--s:7" id="hchoose"></div>
   </div>
-  <div class="wrap counters h-step" style="--s:8" id="counters"></div>
  </div>
 
  <section class="sec">
   <div class="wrap">
-   <div class="head rv"><div><p class="kick">Concept</p><h2>Jouw zichtbaarheid in <em>enkele stappen</em></h2></div></div>
-   <div class="pillars" id="hpillars"></div>
-  </div>
- </section>
-
- <section class="sec">
-  <div class="wrap">
-   <div class="head rv"><div><p class="kick">Ondernemers</p><h2>Ontdek Vlaamse <em>ondernemers</em></h2></div><a class="btn mag" href="#/ondernemers">Bekijk alle ondernemers <i class="ar">→</i></a></div>
+   <div class="head rv"><div><p class="kick">1 · Members</p><h2>Ontdek onze <em>members</em></h2></div><a class="btn mag" href="#/ondernemers">Bekijk alle members <i class="ar">→</i></a></div>
    <div class="cards c4" id="hfeat"></div>
   </div>
  </section>
 
  <section class="sec">
   <div class="wrap">
-   <div class="head rv"><div><p class="kick">Ondernemingen</p><h2>Ontdek Vlaamse <em>ondernemingen</em></h2></div><a class="btn mag" href="#/ondernemingen">Bekijk alle ondernemingen <i class="ar">→</i></a></div>
-   <div class="cards c3 wide" id="hcomp"></div>
+   <div class="head rv"><div><p class="kick">2 · Business Club</p><h2>Ontdek onze <em>business club</em></h2></div><a class="btn mag" href="#/partners">Alle partners <i class="ar">→</i></a></div>
+   <div class="pcards" id="hpartners"></div>
   </div>
  </section>
 
  <section class="sec">
   <div class="wrap">
-   <div class="head rv"><div><p class="kick">Agenda</p><h2>Binnenkort en <em>terugblik</em></h2></div><a class="btn mag" href="#/agenda">Bekijk de agenda <i class="ar">→</i></a></div>
+   <div class="head rv"><div><p class="kick">3 · Events &amp; agenda</p><h2>Binnenkort en <em>terugblik</em></h2></div><a class="btn mag" href="#/agenda">Bekijk de agenda <i class="ar">→</i></a></div>
    <div class="hagenda" id="hagenda"></div>
   </div>
  </section>
 
  <section class="sec">
   <div class="wrap">
-   <div class="head rv"><div><p class="kick">Uit de profielen</p><h2>Ondernemers in <em>eigen woorden</em></h2></div></div>
-   <div class="quotes" id="quotes"></div>
+   <div class="head rv"><div><p class="kick">4 · Concept</p><h2>Jouw zichtbaarheid in <em>enkele stappen</em></h2></div><a class="btn mag" href="#/concept">Het volledige concept <i class="ar">→</i></a></div>
+   <div class="pillars" id="hpillars"></div>
   </div>
  </section>
 
  <section class="sec">
   <div class="wrap">
-   <div class="head rv"><div><p class="kick">Partners</p><h2>De <em>Business Club</em></h2></div><a class="btn mag" href="#/partners">Alle partners <i class="ar">→</i></a></div>
-   <div class="pcards" id="hpartners"></div>
+   <div class="head rv"><div><p class="kick">5 · Founder</p><h2>De man achter <em>het platform</em></h2></div><a class="btn mag" href="#/founder">Meer over de founder <i class="ar">→</i></a></div>
+   <div id="hfounder"></div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <div class="wrap">
+   <div class="head rv"><div><p class="kick">Doe mee</p><h2>Laat je <em>zien</em>.</h2></div></div>
+   <div class="choice" id="hchoose2"></div>
   </div>
  </section>
 </section>
@@ -103,14 +100,6 @@
    </div>
   </div>
   <div id="dir-o"></div>
- </div>
-</section>
-
-<!-- ONDERNEMINGEN -->
-<section class="view" data-view="ondernemingen" id="v-ondernemingen" hidden>
- <div class="wrap">
-  <header class="vhead"><p class="kick">Ondernemingen</p><h1 tabindex="-1" class="vt">Vlaamse <em>ondernemingen</em></h1><p class="lead">Bedrijfsreportages van ondernemingen die zichtbaar zijn op het platform.</p></header>
-  <div id="dir-c"></div>
  </div>
 </section>
 
@@ -157,7 +146,7 @@
 
   <h2 class="h2x rv">Veelgestelde vragen</h2>
   <div class="faq" id="faq"></div>
-  <p class="cta-row rv"><a class="btn gold mag" href="#/word-lid">Word lid <i class="ar">→</i></a></p>
+  <div class="choice" id="cchoose" style="margin-top:32px"></div>
  </div>
 </section>
 
@@ -183,9 +172,9 @@
 <!-- CONTACT / WORD LID -->
 <section class="view" data-view="contact" id="v-contact" hidden>
  <div class="wrap">
-  <header class="vhead"><p class="kick">Contact</p><h1 tabindex="-1" class="vt" id="ctitle">Word <em>lid</em></h1><p class="lead">Je betaalt niets bij het aanvragen. We bellen je voor een kennismaking.</p></header>
+  <header class="vhead"><p class="kick">Contact</p><h1 tabindex="-1" class="vt" id="ctitle">Word <em>member</em></h1><p class="lead">Je betaalt niets bij het aanvragen. We bellen je voor een kennismaking.</p></header>
   <div class="panel glass formpanel">
-   <div class="seg" role="group" aria-label="Formulier"><button aria-pressed="true" data-t="apply">Word lid</button><button aria-pressed="false" data-t="contact">Contact</button></div>
+   <div class="seg" role="group" aria-label="Formulier"><button aria-pressed="true" data-t="apply">Word member</button><button aria-pressed="false" data-t="partner">Word partner</button><button aria-pressed="false" data-t="contact">Contact</button></div>
    <form id="cf" novalidate>
     <div class="row2"><label class="f">Voornaam<input name="firstName" autocomplete="given-name" required></label><label class="f">Naam<input name="lastName" autocomplete="family-name" required></label></div>
     <div class="row2"><label class="f">Bedrijf<input name="company" autocomplete="organization"></label><label class="f ap">Btw-nummer<input name="vat" placeholder="BE0123456789"></label></div>

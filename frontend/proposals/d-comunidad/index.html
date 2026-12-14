@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ondernemers Vlaanderen — het netwerk van Vlaamse ondernemers</title>
+<meta name="description" content="Ondernemers Vlaanderen is de besloten community van Vlaamse ondernemers: artistiek portret, online profiel en netwerkevents.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<style>
+/* Reserve voor als tokens.css niet laadt (zelfde waarden) */
+:root{--ov-black:#0a0a0a;--ov-ink:#141414;--ov-graphite:#292929;--ov-grey:#A1A1A1;--ov-white:#fff;--ov-gold:#C3A350;--ov-gold-deep:#7B6736;--ov-font-title:'Playfair Display',Georgia,serif;--ov-font-text:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ov-black);color:var(--ov-white);font-family:var(--ov-font-text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ov-gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--ov-font-title);font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,5rem)}h2{font-size:clamp(2rem,4.2vw,3.3rem)}h3{font-size:1.35rem}
+em{font-style:italic;color:var(--ov-gold)}
+.wrap{width:min(1200px,100% - 2*clamp(18px,4vw,40px));margin-inline:auto}
+section{padding-block:clamp(64px,9vw,120px);position:relative}
+.kick{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ov-gold);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:22px;height:1px;background:var(--ov-gold)}
+.lead{color:var(--ov-grey);max-width:58ch;font-size:1.05rem;margin-top:16px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+/* glass */
+.glass{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border-radius:28px;box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 20px 50px -24px rgba(0,0,0,.8)}
+.solid{background:var(--ov-ink);border:1px solid var(--ov-graphite);border-radius:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:100px;border:1px solid rgba(255,255,255,.18);background:transparent;text-decoration:none;font-weight:500;font-size:.95rem;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--ov-gold);border-color:var(--ov-gold);color:#0a0a0a}
+@media(hover:hover){.btn:hover{border-color:var(--ov-gold);color:var(--ov-gold)}.btn.gold:hover{background:#d4b663;color:#0a0a0a}}
+/* ambient background */
+.aura{position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 50vh at 85% -5%,rgba(195,163,80,.16),transparent 70%),radial-gradient(50vw 50vh at -5% 40%,rgba(123,103,54,.14),transparent 70%),var(--ov-black)}
+/* nav */
+header{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
+.nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 22px;border-radius:100px;width:min(1200px,100% - 28px);margin-inline:auto;background:rgba(10,10,10,.6)}
+.logo{font-family:var(--ov-font-title);font-size:1.1rem;text-decoration:none;white-space:nowrap}.logo b{color:var(--ov-gold);font-weight:400}
+.links{display:flex;gap:4px}
+.links a{padding:8px 14px;border-radius:100px;text-decoration:none;font-size:.88rem;color:var(--ov-grey);transition:color .2s,background .2s}
+@media(hover:hover){.links a:hover{color:#fff;background:rgba(255,255,255,.07)}}
+.nav .btn{min-height:42px;padding:0 20px;font-size:.88rem}
+/* hero */
+.hero{padding-top:clamp(120px,16vw,180px);padding-bottom:clamp(48px,7vw,90px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1 em{display:block}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.def{margin-top:28px;display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--ov-grey);font-size:.85rem}
+.def span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ov-gold);margin-right:8px;vertical-align:middle}
+/* live deck */
+.deck{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.deck .glass{padding:14px;border-radius:24px}
+.deck .c1{margin-top:36px}.deck .c3{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:100px}
+.mini{text-align:left;display:flex;flex-direction:column;gap:12px;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.mini:hover{transform:translateY(-4px)}}
+.mini .ph{border-radius:16px}
+.mini b{font-family:var(--ov-font-title);font-weight:400;font-size:1.05rem;display:block}.mini small{color:var(--ov-grey);font-size:.78rem}
+.live{display:inline-flex;gap:3px;align-items:center;height:12px}
+.live i{width:2px;background:var(--ov-gold);border-radius:2px;animation:wave 1s ease-in-out infinite;height:4px}
+.live i:nth-child(2){animation-delay:.2s}.live i:nth-child(3){animation-delay:.4s}
+@keyframes wave{50%{height:11px}}
+.stack{display:flex}.stack .av{margin-left:-10px;border:2px solid var(--ov-ink)}.stack .av:first-child{margin-left:0}
+.av{width:32px;height:32px;border-radius:50%;background:var(--g,#444);display:grid;place-items:center;font-size:.7rem;font-weight:700;color:#0a0a0a;flex:none}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(195,163,80,.14);color:var(--ov-gold)}
+/* placeholder photo */
+.ph{position:relative;width:100%;overflow:hidden;background:linear-gradient(160deg,#2a2a2a,#141414)}
+.ph svg{width:100%;height:100%}
+.ph::after{content:"Placeholder";position:absolute;left:8px;bottom:8px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+/* proof */
+.proof{padding-block:36px;border-block:1px solid rgba(255,255,255,.07)}
+.logos{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logos span{font-family:var(--ov-font-title);font-size:1.15rem;color:#6d6d6d;padding:10px 18px;border:1px dashed #333;border-radius:100px}
+.logos small{width:100%;color:var(--ov-grey);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:40px}
+.quote{padding:28px}.quote p{font-family:var(--ov-font-title);font-style:italic;font-size:1.25rem;line-height:1.4}.quote small{display:block;margin-top:16px;color:var(--ov-grey)}
+.note{font-size:.72rem;color:#777;margin-top:10px}
+/* problem/solution */
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ps>div{padding:clamp(26px,4vw,48px)}
+.ps h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:14px}.ps p{color:var(--ov-grey)}
+.ps .sol{background:linear-gradient(160deg,rgba(195,163,80,.14),rgba(195,163,80,.03));border-color:rgba(195,163,80,.35)}
+/* include */
+.inc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.inc .glass{padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s}
+.inc .n{font-family:var(--ov-font-title);color:var(--ov-gold);font-size:2.2rem;line-height:1}
+.inc p{color:var(--ov-grey);font-size:.92rem}
+@media(hover:hover){.inc .glass:hover{transform:translateY(-5px);border-color:rgba(195,163,80,.5)}}
+/* network */
+.net{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;align-items:start}
+.mapbox{padding:22px;position:sticky;top:90px}
+.mapbox svg{width:100%;height:auto}
+.prov{fill:#181818;stroke:#3a3a3a;stroke-width:1.2;cursor:pointer;transition:fill .25s}
+.prov:hover,.prov.on{fill:rgba(195,163,80,.22);stroke:var(--ov-gold)}
+.dot{fill:var(--ov-gold);cursor:pointer;transition:r .2s}.dot.dim{opacity:.18}
+.dot.hot{fill:#fff}
+.pulse{fill:none;stroke:var(--ov-gold);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(3.4);opacity:0}}
+.maplab{font-size:9px;fill:#8a8a8a;pointer-events:none;letter-spacing:.06em;text-transform:uppercase}
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:100px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);font-size:.85rem;transition:all .2s}
+.chip[aria-pressed=true]{background:var(--ov-gold);border-color:var(--ov-gold);color:#0a0a0a;font-weight:500}
+@media(hover:hover){.chip:not([aria-pressed=true]):hover{border-color:var(--ov-gold)}}
+.chips label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ov-grey);align-self:center;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;align-items:start}
+.mcard{text-align:left;padding:10px;border-radius:22px;display:flex;flex-direction:column;gap:10px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s;animation:in .5s cubic-bezier(.22,1,.36,1) both}
+.mcard .ph{border-radius:14px}
+.mcard b{font-family:var(--ov-font-title);font-weight:400;font-size:1.02rem;display:block;line-height:1.2}
+.mcard small{color:var(--ov-grey);font-size:.78rem;display:block}
+.mcard .meta{padding:0 4px 4px}
+.mcard .ex{display:flex;gap:6px;padding:0 4px 4px}
+.mcard .ex span{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ov-gold);border:1px solid rgba(195,163,80,.4);border-radius:100px;padding:1px 8px}
+.mcard.hl{border-color:var(--ov-gold);transform:translateY(-4px)}
+@media(hover:hover){.mcard:hover{transform:translateY(-5px);border-color:rgba(195,163,80,.55)}}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.empty{grid-column:1/-1;color:var(--ov-grey);padding:32px;text-align:center;border:1px dashed #333;border-radius:22px}
+.count{color:var(--ov-grey);font-size:.85rem;margin-bottom:14px}
+/* club */
+.club{background:linear-gradient(180deg,transparent,rgba(195,163,80,.07) 30%,rgba(195,163,80,.07) 70%,transparent)}
+.club-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:44px}
+.club h2{font-size:clamp(2.4rem,5.4vw,4.4rem)}
+.perks{display:grid;gap:8px;list-style:none;padding:0}.perks li{display:flex;gap:12px;color:var(--ov-grey)}.perks li::before{content:"◆";color:var(--ov-gold);font-size:.6rem;margin-top:.55em}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.pcard{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:16px;border-radius:30px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s;text-align:left;width:100%}
+.pcard.club-t{border-color:rgba(195,163,80,.6);background:linear-gradient(150deg,rgba(195,163,80,.18),rgba(255,255,255,.03))}
+.pcard .ph{border-radius:20px}
+.pcard .body .tag{align-self:flex-start}
+.pcard .body{display:flex;flex-direction:column;gap:10px;padding:6px 6px 6px 0}
+.pcard .lg{width:140px;max-width:100%;border-radius:10px;overflow:hidden;min-height:56px}
+.pcard h3{font-size:1.5rem}.pcard p{color:var(--ov-grey);font-size:.9rem}
+@media(hover:hover){.pcard:hover{transform:translateY(-5px)}}
+/* agenda */
+.agenda{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.cal{padding:24px}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.calh h3{text-transform:capitalize}
+.calh div{display:flex;gap:6px}
+.sq{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:transparent;transition:all .2s}
+@media(hover:hover){.sq:hover{border-color:var(--ov-gold);color:var(--ov-gold)}}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid7 .dn{font-size:.68rem;color:var(--ov-grey);letter-spacing:.1em;text-transform:uppercase;padding-bottom:6px}
+.day{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:.9rem;position:relative;color:#8a8a8a;background:transparent;border:0}
+.day.ev{color:#fff;background:rgba(255,255,255,.05);font-weight:500}
+.day.ev::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--ov-gold)}
+.day.ev.past::after{background:#666}
+.day.sel{background:var(--ov-gold);color:#0a0a0a}.day.sel::after{background:#0a0a0a}
+@media(hover:hover){.day.ev:hover{background:rgba(195,163,80,.25)}}
+.seg{display:inline-flex;padding:4px;border-radius:100px;background:rgba(255,255,255,.06);margin-bottom:16px}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:100px;background:transparent;font-size:.85rem;transition:all .25s}
+.seg button[aria-pressed=true]{background:#fff;color:#0a0a0a}
+.evlist{display:flex;flex-direction:column;gap:12px}
+.ev-i{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:14px 18px;border-radius:24px;transition:border-color .3s}
+.ev-i.sel{border-color:var(--ov-gold)}
+.dt{text-align:center;border-right:1px solid rgba(255,255,255,.1);padding-right:14px}
+.dt b{font-family:var(--ov-font-title);font-size:1.9rem;font-weight:400;display:block;line-height:1}.dt small{text-transform:uppercase;letter-spacing:.14em;font-size:.65rem;color:var(--ov-gold)}
+.ev-i h3{font-size:1.15rem}.ev-i p{color:var(--ov-grey);font-size:.85rem}
+.ev-i .btn{min-height:40px;padding:0 18px;font-size:.82rem}
+/* roles + results */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.role{padding:30px;display:flex;flex-direction:column;gap:12px}
+.role p{color:var(--ov-grey);font-size:.93rem}.role a{margin-top:auto;color:var(--ov-gold);text-underline-offset:4px;padding-top:8px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.why ul{list-style:none;padding:0;display:grid;gap:14px}
+.why li{padding:18px 22px;border-radius:20px;display:grid;gap:2px}.why li b{font-weight:500}.why li span{color:var(--ov-grey);font-size:.9rem}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.res div{padding:24px;border-radius:24px}.res b{font-family:var(--ov-font-title);font-weight:400;font-size:1.4rem;color:var(--ov-gold);display:block;margin-bottom:6px}.res span{color:var(--ov-grey);font-size:.9rem}
+/* concept/founder */
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cf>div{padding:clamp(26px,4vw,44px)}
+.cf p{color:var(--ov-grey);margin-top:14px}
+.founder{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center}
+.founder .ph{border-radius:20px}
+/* forms */
+.forms{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:start}
+.panel{padding:clamp(24px,3.4vw,40px)}
+form{display:grid;gap:14px;margin-top:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.f{display:grid;gap:6px;font-size:.78rem;color:var(--ov-grey);letter-spacing:.04em}
+input,select,textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1px solid #333;background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:16px;transition:border-color .2s,background .2s}
+textarea{min-height:110px;resize:vertical}
+select option{background:#141414}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ov-gold);background:rgba(195,163,80,.06)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--ov-grey)}.chk input{width:20px;min-height:20px;height:20px;margin-top:2px;accent-color:var(--ov-gold)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.msg{min-height:1.4em;font-size:.85rem;color:var(--ov-gold)}.msg.err{color:#ff8a7a}
+.apply-extra{display:none;gap:14px}.apply-extra.show{display:grid}
+/* modal */
+dialog{border:1px solid rgba(195,163,80,.4);background:#101010;color:#fff;border-radius:30px;padding:0;width:min(760px,100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(10px)}}
+.mod{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:28px;padding:24px;position:relative}
+.mod .ph{border-radius:20px}
+.mod .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #333;background:#181818;z-index:2}
+.mod h3{font-size:2rem;margin:8px 0 4px}.mod p{color:var(--ov-grey);margin-top:12px}
+.ext{display:grid;gap:10px;margin-top:20px}
+.ext a{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:18px;text-decoration:none;border:1px solid #333;transition:border-color .2s}
+@media(hover:hover){.ext a:hover{border-color:var(--ov-gold)}}
+/* footer */
+footer{border-top:1px solid rgba(255,255,255,.08);padding-block:44px 56px;color:var(--ov-grey);font-size:.85rem}
+.fgrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.seal{font-size:.72rem;letter-spacing:.12em;color:#666;margin-top:26px}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:980px){
+ .hero-grid,.ps,.club-top,.agenda,.why,.cf,.forms,.net{grid-template-columns:1fr}
+ .inc{grid-template-columns:repeat(2,1fr)}.roles,.res{grid-template-columns:1fr}
+ .mapbox{position:static;max-width:420px}
+ .links{display:none}
+}
+@media(max-width:560px){
+ .nav{padding-left:16px}.nav .btn{padding:0 14px}
+ .inc{grid-template-columns:1fr}.row2{grid-template-columns:1fr}
+ .pcard{grid-template-columns:110px 1fr}.pcard .lg{width:100px}
+ .cards{grid-template-columns:repeat(2,1fr);gap:10px}
+ .ev-i{grid-template-columns:52px 1fr}.ev-i .btn{grid-column:1/-1}
+ .mod{grid-template-columns:1fr}.mod .ph{max-width:200px}
+ .deck{grid-template-columns:1fr 1fr}
+ .logos{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+
+<header>
+ <nav class="nav glass" aria-label="Hoofdmenu">
+  <a class="logo" href="#top">Ondernemers <b>Vlaanderen</b></a>
+  <div class="links">
+   <a href="#netwerk">Netwerk</a><a href="#club">Business Club</a><a href="#agenda">Agenda</a><a href="#concept">Concept</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn gold" href="#contact" data-tab="apply">Word lid</a>
+ </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="kick">Besloten community</p>
+   <h1>Het netwerk van Vlaamse ondernemers, <em>met een gezicht.</em></h1>
+   <p class="lead">Ondernemers Vlaanderen brengt ondernemers samen in één community: elk lid krijgt een artistiek portret, een eigen online profiel en toegang tot netwerkevents en de Business Club.</p>
+   <div class="ctas"><a class="btn gold" href="#contact" data-tab="apply">Word lid</a><a class="btn" href="#netwerk">Ontdek het netwerk</a></div>
+   <div class="def"><span>Portret + profiel</span><span>Events in heel Vlaanderen</span><span>Business Club</span></div>
+  </div>
+  <div class="deck" id="deck" aria-label="Een blik op het netwerk"></div>
+ </div>
+</section>
+
+<div class="proof">
+ <div class="wrap logos" id="logos"><small>Partners van de community</small></div>
+</div>
+
+<section id="proof2" style="padding-block:clamp(48px,6vw,80px) 0">
+ <div class="wrap">
+  <p class="kick">Wat leden zeggen</p>
+  <div class="quotes" id="quotes"></div>
+  <p class="note">Placeholdertekst — te vervangen door echte getuigenissen. Geen cijfers ingevuld zolang ze niet bevestigd zijn.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="ps">
+   <div class="solid rv"><p class="kick">Het probleem</p><h2>Goede ondernemers blijven te vaak onzichtbaar.</h2><p>Vakmanschap en ondernemerschap verdienen een gezicht. Zonder een sterk beeld en een netwerk blijft de weg naar de juiste mensen toevallig.</p></div>
+   <div class="solid sol rv"><p class="kick">De oplossing</p><h2>Eén plek: portret, profiel, netwerk en events.</h2><p>Een artistiek portret, een profiel dat jullie verhaal vertelt, en een community die elkaar echt ontmoet — online en op locatie.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><div><p class="kick">Wat zit erin</p><h2>Alles om gezien te worden.</h2></div></div>
+  <div class="inc">
+   <div class="glass rv"><span class="n">01</span><h3>Artistiek portret</h3><p>Een professionele fotoshoot met een tijdloos, herkenbaar resultaat.</p></div>
+   <div class="glass rv"><span class="n">02</span><h3>Online profiel</h3><p>Jouw verhaal, sector en regio, vindbaar per provincie, gemeente en sector.</p></div>
+   <div class="glass rv"><span class="n">03</span><h3>Social &amp; verhaal</h3><p>Optioneel een reportage of podcast die aan je profiel hangt.</p></div>
+   <div class="glass rv"><span class="n">04</span><h3>Networking</h3><p>Events en de Business Club om de juiste mensen te ontmoeten.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="netwerk">
+ <div class="wrap">
+  <div class="head"><div><p class="kick">Members</p><h2>Ontmoet het <em>netwerk</em>.</h2><p class="lead">Filter op provincie of sector, of tik een punt op de kaart. Open een profiel voor het volledige verhaal.</p></div></div>
+  <div class="net">
+   <div class="mapbox glass">
+    <svg viewBox="0 0 480 300" role="group" aria-label="Schematische kaart van Vlaanderen" id="map">
+     <g id="provs">
+      <polygon class="prov" data-p="West-Vlaanderen" points="20,90 70,50 150,70 190,110 195,200 170,265 100,270 50,230 30,160"/>
+      <polygon class="prov" data-p="Oost-Vlaanderen" points="190,110 260,90 300,120 310,200 280,250 200,265 170,265 195,200"/>
+      <polygon class="prov" data-p="Antwerpen" points="150,70 215,28 335,32 365,75 300,120 260,90 190,110"/>
+      <polygon class="prov" data-p="Vlaams-Brabant" points="300,120 365,75 390,140 360,200 310,200"/>
+      <polygon class="prov" data-p="Limburg" points="365,75 440,50 470,120 440,210 360,200 390,140"/>
+     </g>
+     <g id="dots"></g>
+    </svg>
+    <p class="note" style="text-align:center">Schematisch, niet op schaal.</p>
+   </div>
+   <div>
+    <div class="filters">
+     <div class="chips" id="fprov" role="group" aria-label="Provincie"><label>Provincie</label></div>
+     <div class="chips" id="fsec" role="group" aria-label="Sector"><label>Sector</label></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="cards" id="cards"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="club" class="club">
+ <div class="wrap">
+  <div class="club-top">
+   <div><p class="kick">Partners · Business Club</p><h2>De <em>Business Club</em>: waar bedrijven en gezichten samenkomen.</h2></div>
+   <div><p class="lead" style="margin:0 0 18px">Partners tonen hun bedrijf én de ondernemer erachter: logo en portret, met een eigen plek in het netwerk. Vanaf 2027 krijgt de Business Club nog meer ruimte.</p>
+    <ul class="perks"><li>Logo én portret van de ondernemer</li><li>Prominente plek op het platform en op events</li><li>Optioneel reportage of podcast op je profiel</li></ul></div>
+  </div>
+  <div class="pcards" id="pcards"></div>
+ </div>
+</section>
+
+<section id="agenda">
+ <div class="wrap">
+  <div class="head"><div><p class="kick">Events</p><h2>De <em>agenda</em>.</h2></div></div>
+  <div class="agenda">
+   <div class="cal glass" id="cal">
+    <div class="calh"><h3 id="calt"></h3><div><button class="sq" id="prev" aria-label="Vorige maand">←</button><button class="sq" id="next" aria-label="Volgende maand">→</button></div></div>
+    <div class="grid7" id="g7"></div>
+   </div>
+   <div>
+    <div class="seg" role="group" aria-label="Events"><button aria-pressed="true" data-w="upcoming">Komend</button><button aria-pressed="false" data-w="past">Afgelopen</button></div>
+    <div class="evlist" id="evlist" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="head"><div><p class="kick">Per rol</p><h2>Wat het jou oplevert.</h2></div></div>
+  <div class="roles">
+   <div class="solid role rv"><h3>Members</h3><p>Een portret en profiel om gevonden te worden, en een netwerk dat open deuren heeft.</p><a href="#netwerk">Bekijk members</a></div>
+   <div class="solid role rv"><h3>Partners</h3><p>Zichtbaar met logo en gezicht in de Business Club, dicht bij de juiste ondernemers.</p><a href="#club">Bekijk Business Club</a></div>
+   <div class="solid role rv"><h3>Events</h3><p>Netwerkavonden en terugblikken. Inschrijven doe je via een externe link.</p><a href="#agenda">Bekijk agenda</a></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap why">
+  <div><p class="kick">Waarom anders</p><h2>Geen ledenlijst, maar een <em>gezicht</em> per ondernemer.</h2>
+   <div class="res"><div class="glass"><b>Zichtbaarheid</b><span>Een profiel dat je werk toont.</span></div><div class="glass"><b>Contacten</b><span>Het netwerk, per regio en sector.</span></div><div class="glass"><b>Events</b><span>Ontmoetingen die blijven hangen.</span></div></div>
+  </div>
+  <ul>
+   <li class="solid"><b>Premium fotografie</b><span>Een artistiek portret in plaats van een standaard pasfoto.</span></li>
+   <li class="solid"><b>Echte community</b><span>Leden, partners en events in één netwerk.</span></li>
+   <li class="solid"><b>Verhaal op maat</b><span>Breid je profiel uit met een reportage of podcast.</span></li>
+  </ul>
+ </div>
+</section>
+
+<section id="concept" style="padding-top:0">
+ <div class="wrap cf">
+  <div class="solid"><p class="kick">Concept</p><h2>Portret, profiel, netwerk.</h2><p>Elk lid krijgt een artistiek portret dat jaren meegaat, een online profiel en een plek in een community die elkaar versterkt. Concepttekst is een voorstel en wordt met de klant afgestemd.</p></div>
+  <div class="solid"><p class="kick">Founder</p>
+   <div class="founder"><div class="ph" style="aspect-ratio:3/4" data-ph="GV"></div><div><h3>Gunter</h3><p style="margin:6px 0 0">Oprichter van Ondernemers Vlaanderen. Bio en portret volgen van de klant.</p></div></div></div>
+ </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+ <div class="wrap forms">
+  <div class="panel glass">
+   <p class="kick">Nieuwsbrief</p><h2 style="font-size:2rem">Blijf op de hoogte.</h2>
+   <p class="lead" style="margin-top:10px">Nieuwe members, events en verhalen uit het netwerk.</p>
+   <form data-ep="newsletter/subscribe" novalidate>
+    <label class="f">E-mail<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+    <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="chk"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#">privacybeleid</a>.</span></label>
+    <button class="btn gold" type="submit">Inschrijven</button><p class="msg" role="status"></p>
+   </form>
+  </div>
+  <div class="panel glass">
+   <div class="seg" role="group" aria-label="Formulier"><button aria-pressed="false" data-t="contact">Contact</button><button aria-pressed="true" data-t="apply">Word lid</button></div>
+   <form id="cf" novalidate>
+    <div class="row2"><label class="f">Voornaam<input name="firstName" autocomplete="given-name" required></label><label class="f">Achternaam<input name="lastName" autocomplete="family-name" required></label></div>
+    <div class="row2"><label class="f">E-mail<input name="email" type="email" autocomplete="email" inputmode="email" required></label><label class="f">GSM<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label></div>
+    <label class="f">Bedrijf<input name="company" autocomplete="organization"></label>
+    <div class="contact-only"><label class="f">Reden<select name="topic"><option value="question">Vraag</option><option value="join">Lid worden</option><option value="message">Bericht</option></select></label></div>
+    <label class="f contact-only">Bericht<textarea name="message"></textarea></label>
+    <div class="apply-extra" id="ax">
+     <div class="row2"><label class="f">BTW-nummer<input name="vat" placeholder="BE0123456789"></label><label class="f">Website of LinkedIn<input name="website" inputmode="url"></label></div>
+     <label class="f">1. Wat doe je als ondernemer?<textarea name="a1" style="min-height:70px"></textarea></label>
+     <label class="f">2. Waarom wil je lid worden?<textarea name="a2" style="min-height:70px"></textarea></label>
+     <label class="f">3. Wie wil je ontmoeten?<textarea name="a3" style="min-height:70px"></textarea></label>
+     <label class="f">4. Wat kan jij het netwerk bieden?<textarea name="a4" style="min-height:70px"></textarea></label>
+     <label class="f">5. Nog iets dat we moeten weten?<textarea name="a5" style="min-height:70px"></textarea></label>
+    </div>
+    <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="chk"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#">privacybeleid</a>.</span></label>
+    <button class="btn gold" type="submit" id="cfbtn">Verstuur aanvraag</button><p class="msg" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid"><div><div class="logo">Ondernemers <b>Vlaanderen</b></div><p style="margin-top:8px">Vosken 1, 9620 Zottegem</p></div><div><p><a href="#">Privacybeleid</a> · <a href="#">Cookiebeleid</a></p><p style="margin-top:6px">Placeholder-inhoud: geen echte foto's of getuigenissen.</p></div></div>
+  <p class="seal">Ontwerp: Juan Pablo</p>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-label="Profiel"></dialog>
+
+<script>
+/* Data: zelfde vorm als docs/api.md, uitgebreid voor deze propose. Embedded (uitgebreide kopie van shared/mock.json), werkt via file://. */
+const FALLBACK={members:[
+{slug:"an-peeters",name:"An Peeters",role:"Interieurarchitect",sector:"Design",province:"Oost-Vlaanderen",municipality:"Gent",photo:{width:600,height:800},bio:"Ruimtes met karakter, gebouwd op vakmanschap."},
+{slug:"bart-claes",name:"Bart Claes",role:"Zaakvoerder",company:"Claes Metaalbouw",sector:"Industrie",province:"Antwerpen",municipality:"Mechelen",photo:{width:800,height:600},bio:"Derde generatie, eerste klas staal.",podcastUrl:"#"},
+{slug:"lien-maes",name:"Lien Maes",role:"Oprichter",company:"Maes Studio",sector:"Marketing",province:"Vlaams-Brabant",municipality:"Leuven",photo:{width:600,height:750},bio:"Merken die blijven hangen.",reportageUrl:"#"},
+{slug:"tom-vermeulen",name:"Tom Vermeulen",role:"Chef",company:"Brasserie Tom",sector:"Horeca",province:"West-Vlaanderen",municipality:"Brugge",photo:{width:700,height:700},bio:"Seizoenskeuken zonder omwegen."},
+{slug:"sara-willems",name:"Sara Willems",role:"Tandarts",sector:"Zorg",province:"Limburg",municipality:"Hasselt",photo:{width:600,height:800},bio:"Zorg met tijd en aandacht.",reportageUrl:"#"},
+{slug:"joris-dc",name:"Joris De Clercq",role:"Zaakvoerder",company:"DC Bouw",sector:"Bouw",province:"Oost-Vlaanderen",municipality:"Zottegem",photo:{width:640,height:800},bio:"Bouwen met respect voor de streek."},
+{slug:"eline-h",name:"Eline Hermans",role:"Eigenaar",company:"Atelier Eline",sector:"Design",province:"West-Vlaanderen",municipality:"Kortrijk",photo:{width:800,height:600},bio:"Handgemaakt, met oog voor detail."},
+{slug:"wout-v",name:"Wout Verhaegen",role:"Adviseur",company:"Verhaegen Advies",sector:"Marketing",province:"Antwerpen",municipality:"Antwerpen",photo:{width:600,height:750},bio:"Strategie die uitvoerbaar blijft.",podcastUrl:"#"}],
+partners:[
+{slug:"voorbeeld-bank",name:"Voorbeeld Bank",tier:"club",person:"Eva Jacobs",portrait:{width:600,height:800},bio:"Financiële partner van de Business Club.",reportageUrl:"#"},
+{slug:"voorbeeld-legal",name:"Voorbeeld Legal",tier:"partner",person:"Karel De Smet",portrait:{width:600,height:800},bio:"Juridisch advies voor ondernemers."},
+{slug:"voorbeeld-verzekering",name:"Voorbeeld Verzekeringen",tier:"club",person:"Nadia Peeters",portrait:{width:600,height:800},bio:"Zekerheid voor groeiende bedrijven.",podcastUrl:"#"},
+{slug:"voorbeeld-ict",name:"Voorbeeld ICT",tier:"partner",person:"Pieter Goossens",portrait:{width:600,height:800},bio:"IT-oplossingen voor kmo's."}],
+events:[
+{slug:"netwerkavond-2027",title:"Netwerkavond",startsAt:"2027-01-28T19:00:00",venue:"Voorbeeldlocatie",city:"Zottegem",description:"Een avond voor leden en partners.",ticketUrl:"#",status:"upcoming"},
+{slug:"business-club-lunch",title:"Business Club lunch",startsAt:"2027-02-18T12:00:00",venue:"Voorbeeldlocatie",city:"Gent",description:"Lunch voor Business Club-leden.",ticketUrl:"#",status:"upcoming"},
+{slug:"voorjaarsborrel",title:"Voorjaarsborrel",startsAt:"2027-03-25T18:30:00",venue:"Voorbeeldlocatie",city:"Brugge",description:"Netwerken met een glas in de hand.",ticketUrl:"#",status:"upcoming"},
+{slug:"zomerborrel-2026",title:"Zomerborrel",startsAt:"2026-06-12T18:00:00",venue:"Voorbeeldlocatie",city:"Gent",description:"Terugblik met foto's.",status:"past"},
+{slug:"najaarsdiner-2026",title:"Najaarsdiner",startsAt:"2026-10-09T19:00:00",venue:"Voorbeeldlocatie",city:"Leuven",description:"Terugblik op het najaarsdiner.",status:"past"}],
+testimonials:[{name:"Voorbeeld Naam",company:"Voorbeeld BV",quote:"Placeholdertekst — vervangen door echte getuigenis."},{name:"Voorbeeld Naam",company:"Voorbeeld NV",quote:"Placeholdertekst — tweede getuigenis volgt van de klant."}]};
+const CITY={Brugge:[78,86],Kortrijk:[128,212],Gent:[212,152],Zottegem:[232,206],Antwerpen:[268,62],Mechelen:[300,94],Leuven:[332,152],Hasselt:[410,132]};
+const MONTHS=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+const hue=n=>[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
+let D=FALLBACK;
+/* placeholder portret: SVG met originele verhouding */
+function ph(w,h,seed){const hh=(hue(seed)%40)+30;return `<div class="ph" style="aspect-ratio:${w}/${h}" role="img" aria-label="Placeholder portret"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${hue(seed)}${w}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hh},22%,24%)"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g${hue(seed)}${w})"/><circle cx="${w/2}" cy="${h*.38}" r="${Math.min(w,h)*.17}" fill="rgba(195,163,80,.55)"/><path d="M${w*.18} ${h} Q${w/2} ${h*.5} ${w*.82} ${h} Z" fill="rgba(195,163,80,.35)"/></svg></div>`}
+function av(n){return `<span class="av" style="--g:hsl(${hue(n)%50+30},45%,60%)">${esc(ini(n))}</span>`}
+function fmt(d){const x=new Date(d);return {d:x.getDate(),m:MONTHS[x.getMonth()].slice(0,3),t:x.toLocaleTimeString("nl-BE",{hour:"2-digit",minute:"2-digit"}),y:x.getFullYear()}}
+
+/* hero deck */
+function deck(){const m=D.members,p=D.partners[0];
+ $("#deck").innerHTML=`<button class="glass mini c0" data-m="${m[0].slug}">${ph(600,800,m[0].name)}<div><b>${esc(m[0].name)}</b><small>${esc(m[0].role)} · ${esc(m[0].municipality)}</small></div></button>
+ <button class="glass mini c1" data-m="${m[1].slug}">${ph(800,600,m[1].name)}<div><b>${esc(m[1].name)}</b><small>${esc(m[1].company)} · ${esc(m[1].municipality)}</small></div></button>
+ <div class="glass c3"><span class="live" aria-hidden="true"><i></i><i></i><i></i></span><span class="stack">${m.slice(0,4).map(x=>av(x.name)).join("")}</span><span style="font-size:.85rem;color:#c9c9c9">Het netwerk groeit · ${m.length}+ profielen in dit voorbeeld</span></div>`;}
+
+/* logos & quotes */
+function proof(){$("#logos").insertAdjacentHTML("beforeend",D.partners.map(p=>`<span>${esc(p.name)}</span>`).join(""));
+ $("#quotes").innerHTML=D.testimonials.map(t=>`<figure class="glass quote rv"><p>“${esc(t.quote)}”</p><small>${esc(t.name)} · ${esc(t.company)}</small></figure>`).join("");}
+
+/* network */
+const F={prov:"",sec:""};
+function chips(el,vals,key){el.insertAdjacentHTML("beforeend",["Alle",...vals].map((v,i)=>`<button class="chip" aria-pressed="${i==0}" data-v="${i?esc(v):""}">${esc(v)}</button>`).join(""));
+ el.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)setF(key,b.dataset.v)})}
+function setF(k,v){F[k]=F[k]===v?"":v;$$("#fprov .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===F.prov));$$("#fsec .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===F.sec));renderNet()}
+function renderNet(){
+ const list=D.members.filter(m=>(!F.prov||m.province===F.prov)&&(!F.sec||m.sector===F.sec));
+ $("#count").textContent=list.length+(list.length==1?" profiel":" profielen");
+ $("#cards").innerHTML=list.length?list.map((m,i)=>`<button class="glass mcard" style="animation-delay:${i*40}ms" data-m="${m.slug}" data-city="${esc(m.municipality)}">${ph(m.photo.width,m.photo.height,m.name)}<div class="meta"><b>${esc(m.name)}</b><small>${esc(m.role||"")}${m.company?" · "+esc(m.company):""}</small><small>${esc(m.municipality)}</small></div>${(m.reportageUrl||m.podcastUrl)?`<div class="ex">${m.reportageUrl?"<span>Reportage</span>":""}${m.podcastUrl?"<span>Podcast</span>":""}</div>`:""}</button>`).join(""):`<div class="empty">Geen profielen voor deze combinatie. <button class="chip" onclick="resetF()">Filters wissen</button></div>`;
+ $$(".prov").forEach(p=>p.classList.toggle("on",p.dataset.p===F.prov));
+ const ok=new Set(list.map(m=>m.municipality));$$(".dot").forEach(d=>d.classList.toggle("dim",!ok.has(d.dataset.c)));
+}
+function resetF(){F.prov=F.sec="";setF("prov","");}
+function map(){const cities=[...new Set(D.members.map(m=>m.municipality))].filter(c=>CITY[c]);
+ $("#dots").innerHTML=cities.map(c=>`<g><circle class="pulse" cx="${CITY[c][0]}" cy="${CITY[c][1]}" r="4"/><circle class="dot" tabindex="0" role="button" aria-label="${c}" data-c="${c}" cx="${CITY[c][0]}" cy="${CITY[c][1]}" r="5"/><text class="maplab" x="${CITY[c][0]+9}" y="${CITY[c][1]+3}">${c}</text></g>`).join("");
+ $("#provs").addEventListener("click",e=>{const p=e.target.closest(".prov");if(p)setF("prov",p.dataset.p)});
+ const hl=(c,on)=>$$(".mcard").forEach(k=>k.classList.toggle("hl",on&&k.dataset.city===c));
+ $("#dots").addEventListener("mouseover",e=>{const d=e.target.closest(".dot");if(d){hl(d.dataset.c,true);d.classList.add("hot")}});
+ $("#dots").addEventListener("mouseout",e=>{const d=e.target.closest(".dot");if(d){hl(d.dataset.c,false);d.classList.remove("hot")}});
+ const pick=d=>{const c=d.dataset.c,m=D.members.find(x=>x.municipality===c);if(m)setF("prov",m.province)};
+ $("#dots").addEventListener("click",e=>{const d=e.target.closest(".dot");if(d)pick(d)});
+ $("#dots").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("dot")){e.preventDefault();pick(e.target)}});
+}
+
+/* partners */
+function club(){const sorted=[...D.partners].sort((a,b)=>(b.tier==="club")-(a.tier==="club"));
+ $("#pcards").innerHTML=sorted.map(p=>`<button class="glass pcard ${p.tier==="club"?"club-t":""} rv" data-p="${p.slug}">${ph(p.portrait.width,p.portrait.height,p.person)}<div class="body">${p.tier==="club"?'<span class="tag">Business Club</span>':'<span class="tag" style="background:rgba(255,255,255,.07);color:#bbb">Partner</span>'}<div class="lg" style="background:#0a0a0a;border:1px solid #333;display:grid;place-items:center;font-family:var(--ov-font-title);color:var(--ov-gold);font-size:.9rem;padding:4px;text-align:center">${esc(p.name)}</div><h3>${esc(p.person)}</h3><p>${esc(p.bio||"")}</p></div></button>`).join("");}
+
+/* modal */
+const dlg=$("#dlg");
+function openProfile(o,isP){const name=isP?o.person:o.name,w=(isP?o.portrait:o.photo);
+ dlg.innerHTML=`<div class="mod"><button class="x" aria-label="Sluiten" onclick="dlg.close()">✕</button>${ph(w.width,w.height,name)}<div><p class="kick">${isP?(o.tier==="club"?"Business Club":"Partner"):esc(o.sector)}</p><h3>${esc(name)}</h3><small style="color:var(--ov-grey)">${isP?esc(o.name):esc((o.role||"")+(o.company?" · "+o.company:"")+" · "+o.municipality+", "+o.province)}</small><p>${esc(o.bio||"")}</p><div class="ext">${o.reportageUrl?`<a href="${esc(o.reportageUrl)}">Lees de reportage <span>→</span></a>`:""}${o.podcastUrl?`<a href="${esc(o.podcastUrl)}">Beluister de podcast <span>→</span></a>`:""}${!o.reportageUrl&&!o.podcastUrl?`<p class="note">Voor dit profiel is er nog geen reportage of podcast.</p>`:""}</div></div></div>`;
+ dlg.showModal();}
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener("click",e=>{
+ const m=e.target.closest("[data-m]");if(m&&m.dataset.m){const o=D.members.find(x=>x.slug===m.dataset.m);if(o)openProfile(o,false)}
+ const p=e.target.closest("[data-p]");if(p&&p.classList.contains("pcard")){openProfile(D.partners.find(x=>x.slug===p.dataset.p),true)}
+ const t=e.target.closest("a[data-tab]");if(t)setTab(t.dataset.tab);});
+
+/* agenda */
+let cur,view="upcoming",selDay=null;
+function renderAgenda(){
+ const evs=D.events,y=cur.getFullYear(),mo=cur.getMonth();
+ $("#calt").textContent=MONTHS[mo]+" "+y;
+ const first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
+ const byDay={};evs.forEach(e=>{const d=new Date(e.startsAt);if(d.getFullYear()==y&&d.getMonth()==mo)byDay[d.getDate()]=e});
+ let h=["ma","di","wo","do","vr","za","zo"].map(d=>`<div class="dn">${d}</div>`).join("")+"<div></div>".repeat(first);
+ for(let d=1;d<=days;d++){const e=byDay[d];h+=e?`<button class="day ev ${e.status==="past"?"past":""} ${selDay===e.slug?"sel":""}" data-ev="${e.slug}" aria-label="${d} ${MONTHS[mo]}: ${esc(e.title)}">${d}</button>`:`<span class="day">${d}</span>`}
+ $("#g7").innerHTML=h;
+ const list=evs.filter(e=>e.status===view).sort((a,b)=>view==="upcoming"?a.startsAt.localeCompare(b.startsAt):b.startsAt.localeCompare(a.startsAt));
+ $("#evlist").innerHTML=list.length?list.map(e=>{const f=fmt(e.startsAt);return `<article class="solid ev-i ${selDay===e.slug?"sel":""}" id="e-${e.slug}"><div class="dt"><b>${f.d}</b><small>${f.m}</small></div><div><h3>${esc(e.title)}</h3><p>${f.t} · ${esc(e.venue)}, ${esc(e.city)}</p><p>${esc(e.description)}</p></div>${e.ticketUrl&&view==="upcoming"?`<a class="btn gold" href="${esc(e.ticketUrl)}" rel="noopener">Inschrijven</a>`:""}</article>`}).join(""):`<div class="empty">Geen events.</div>`;
+}
+$("#prev").onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);renderAgenda()};
+$("#next").onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);renderAgenda()};
+$("#g7").addEventListener("click",e=>{const b=e.target.closest("[data-ev]");if(!b)return;selDay=b.dataset.ev;const ev=D.events.find(x=>x.slug===selDay);view=ev.status;$$(".seg[aria-label=Events] button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.w===view));renderAgenda();$("#e-"+selDay)?.scrollIntoView({block:"nearest",behavior:"smooth"})});
+$(".seg[aria-label=Events]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.w;selDay=null;$$(".seg[aria-label=Events] button").forEach(x=>x.setAttribute("aria-pressed",x===b));const f=D.events.filter(x=>x.status===view).sort((a,b)=>a.startsAt.localeCompare(b.startsAt))[0];if(f)cur=new Date(f.startsAt);renderAgenda()});
+
+/* forms */
+function setTab(t){$$(".seg[aria-label=Formulier] button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));const a=t==="apply";$("#ax").classList.toggle("show",a);$$(".contact-only").forEach(x=>x.style.display=a?"none":"");$("#cfbtn").textContent=a?"Verstuur aanvraag":"Verstuur bericht";$("#cf").dataset.ep=a?"apply":"contact";}
+$(".seg[aria-label=Formulier]").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.t)});
+$$("form").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();
+ const msg=$(".msg",f),fd=Object.fromEntries(new FormData(f));msg.className="msg";
+ if(fd.website_hp)return;
+ if(!f.email.value.includes("@")||!f.consent.checked){msg.classList.add("err");msg.textContent="Vul een geldig e-mailadres in en geef je toestemming.";return}
+ const ep=f.dataset.ep;let body={email:fd.email,consent:true};
+ if(ep==="contact")body={...body,firstName:fd.firstName,lastName:fd.lastName,phone:fd.phone,company:fd.company,topic:fd.topic,message:fd.message};
+ if(ep==="apply")body={...body,firstName:fd.firstName,lastName:fd.lastName,company:fd.company,vat:fd.vat,phone:fd.phone,website:fd.website,answers:[1,2,3,4,5].map(i=>fd["a"+i]||"")};
+ msg.textContent="Bezig…";
+ try{const r=await fetch("/api/"+ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(r.status===429)throw new Error("Te veel pogingen, probeer later opnieuw.");
+  if(r.status===400){msg.classList.add("err");msg.textContent="Controleer de ingevulde velden.";return}
+  if(!r.ok)throw 0;
+  msg.textContent="Bedankt! We nemen snel contact op.";f.reset();
+ }catch(err){msg.classList.add("err");msg.textContent=err&&err.message?err.message:"Demo-modus: de backend is hier niet bereikbaar, er is niets verzonden."}
+}));
+
+/* init */
+function init(){
+ const ev=D.events.filter(e=>e.status==="upcoming").sort((a,b)=>a.startsAt.localeCompare(b.startsAt))[0];cur=new Date(ev?ev.startsAt:Date.now());
+ deck();proof();
+ chips($("#fprov"),[...new Set(D.members.map(m=>m.province))].sort(),"prov");
+ chips($("#fsec"),[...new Set(D.members.map(m=>m.sector))].sort(),"sec");
+ map();renderNet();club();renderAgenda();setTab("apply");
+ $$("[data-ph]").forEach(e=>e.outerHTML=ph(300,400,e.dataset.ph));
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+ $$(".rv").forEach(e=>io.observe(e));
+}
+init();
+</script>
+</body>
+</html>

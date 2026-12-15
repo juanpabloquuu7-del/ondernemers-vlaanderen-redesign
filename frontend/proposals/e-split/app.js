@@ -278,7 +278,7 @@ async function boot(){
 boot();
 
 /* ---------- tema de color ---------- */
-(()=>{const root=document.documentElement,btn=$("#themeBtn"),pop=$("#themePop"),meta=document.querySelector('meta[name=theme-color]'),TC={goud:"#0a0a0a",ivoor:"#f4efe4",nacht:"#0a1220",bordeaux:"#150a0d"};
+(()=>{const root=document.documentElement,btn=$("#themeBtn"),pop=$("#themePop"),meta=document.querySelector('meta[name=theme-color]'),TC={goud:"#0a0a0a",platina:"#0c0d0f",nacht:"#0a1220",smaragd:"#07130f"};
  const cur=()=>root.dataset.theme||"goud";
  function sync(){const t=cur();btn.dataset.t=t;pop.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));meta.content=TC[t]}
  function apply(t){if(t===cur())return;if(!reduced()){root.classList.add("tt");setTimeout(()=>root.classList.remove("tt"),300)}

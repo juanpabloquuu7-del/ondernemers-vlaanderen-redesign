@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="../../shared/tokens.css">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js");(function(){try{var T={goud:"#0a0a0a",ivoor:"#f4efe4",nacht:"#0a1220",bordeaux:"#150a0d"},m=/[?&]theme=(goud|ivoor|nacht|bordeaux)\b/.exec(location.search),t=m?m[1]:localStorage.getItem("ov-theme-e");if(!T[t])t="goud";if(m)localStorage.setItem("ov-theme-e",t);if(t!=="goud")document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=T[t]}catch(e){}})()</script>
+<script>document.documentElement.classList.add("js");(function(){try{var T={goud:"#0a0a0a",platina:"#0c0d0f",nacht:"#0a1220",smaragd:"#07130f"},m=/[?&]theme=(goud|platina|nacht|smaragd)\b/.exec(location.search),t=m?m[1]:localStorage.getItem("ov-theme-e");if(!T[t])t="goud";if(m)localStorage.setItem("ov-theme-e",t);if(t!=="goud")document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=T[t]}catch(e){}})()</script>
 <noscript><style>.rv,.rv .ph,.rv .ph img,.w>span,.h-step,.hero-media,.hero-media video,.half{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important}</style></noscript>
 </head>
 <body>
@@ -230,9 +230,9 @@
 <div class="theme" id="theme">
  <div class="theme-pop" id="themePop" role="group" aria-label="Kleurthema" hidden>
   <button type="button" data-t="goud" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Zwart &amp; goud</button>
-  <button type="button" data-t="ivoor" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Ivoor &amp; goud</button>
+  <button type="button" data-t="platina" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Platina &amp; grafiet</button>
   <button type="button" data-t="nacht" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Nachtblauw &amp; champagne</button>
-  <button type="button" data-t="bordeaux" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Bordeaux &amp; goud</button>
+  <button type="button" data-t="smaragd" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Smaragd &amp; goud</button>
  </div>
  <button class="theme-btn" id="themeBtn" type="button" aria-label="Kleurthema kiezen" aria-expanded="false" aria-controls="themePop" data-t="goud"><span class="sw" aria-hidden="true"></span><span>Kleur</span></button>
 </div>

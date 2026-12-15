@@ -69,61 +69,6 @@ function Directory(kind,fRoot,lRoot,{row,onChange,onHover}={}){
  fillMun();render();
  return{S,set,reset,filtered,list}}
 
-/* ---------- mapa de Flandes (posiciones aproximadas por provincia/municipio) ---------- */
-const K=426,PX=l=>(l-2.5)*.63*K,PY=b=>(51.55-b)*K;
-const J={1:[3.50,51.31],2:[3.58,50.74],3:[4.17,51.30],4:[4.15,51.00],5:[3.98,50.74],6:[5.03,51.04],7:[5.12,50.76],8:[5.24,51.40],0:[2.55,51.09]};
-const CH={coast:[J[0],[2.90,51.23],[3.22,51.35],[3.37,51.37],[3.45,51.33],J[1]],WO:[J[1],[3.50,51.17],[3.43,51.04],[3.52,50.95],[3.60,50.85],J[2]],
- sWVL:[J[2],[3.40,50.76],[3.30,50.76],[3.12,50.79],[2.95,50.80],[2.88,50.85],[2.73,50.87],[2.60,50.95],J[0]],
- nOVL:[J[1],[3.55,51.30],[3.78,51.27],[3.97,51.23],J[3]],OA:[J[3],[4.20,51.15],J[4]],BO:[J[4],[4.12,50.93],[4.12,50.85],[4.02,50.79],J[5]],sOVL:[J[5],[3.85,50.76],[3.70,50.75],J[2]],
- nANT:[J[3],[4.24,51.38],[4.43,51.47],[4.75,51.49],[5.10,51.47],J[8]],AL:[J[8],[5.20,51.28],[5.14,51.15],J[6]],AB:[J[6],[4.80,51.03],[4.60,51.02],[4.45,50.995],[4.30,51.00],J[4]],
- nLIM:[J[8],[5.45,51.30],[5.65,51.22],[5.80,51.10],[5.75,50.95],[5.68,50.80],[5.55,50.76],[5.30,50.76],J[7]],LB:[J[6],[5.07,50.97],[5.12,50.88],J[7]],
- sBRA:[J[7],[4.93,50.73],[4.70,50.72],[4.52,50.74],[4.35,50.76],[4.24,50.74],[4.10,50.73],J[5]]};
-const rv=a=>[...a].reverse(),cat=(...c)=>c.flatMap((x,i)=>i?x.slice(1):x);
-const PROV={
- "west-vlaanderen":{label:"West-Vlaanderen",lab:[3.0,51.02],pts:cat(CH.coast,CH.WO,CH.sWVL)},
- "oost-vlaanderen":{label:"Oost-Vlaanderen",lab:[3.86,51.17],pts:cat(CH.nOVL,CH.OA,CH.BO,CH.sOVL,rv(CH.WO))},
- "antwerpen":{label:"Antwerpen",lab:[4.65,51.30],pts:cat(CH.nANT,CH.AL,CH.AB,rv(CH.OA))},
- "limburg":{label:"Limburg",lab:[5.50,51.14],pts:cat(CH.nLIM,rv(CH.LB),rv(CH.AL))},
- "brabant":{label:"Vlaams-Brabant",lab:[4.75,50.88],pts:cat(rv(CH.AB),CH.LB,CH.sBRA,rv(CH.BO))},
- "henegouwen":{label:"Henegouwen",lab:[3.75,50.66],pts:[J[2],[3.70,50.75],[3.85,50.76],J[5],[3.98,50.60],[3.45,50.60],[3.40,50.76]],hen:true}};
-const BRU=Array.from({length:14},(_,i)=>[4.36+.12*Math.cos(i/14*6.283),50.85+.06*Math.sin(i/14*6.283)]);
-const MUN={aalst:[4.04,50.94],brakel:[3.74,50.80],deinze:[3.53,50.98],denderleeuw:[4.07,50.89],destelbergen:[3.80,51.05],"erpe-mere":[3.97,50.93],evergem:[3.70,51.11],gent:[3.72,51.05],geraardsbergen:[3.88,50.79],herzele:[3.88,50.89],lede:[3.98,50.97],liedekerke:[4.08,50.87],lierde:[3.83,50.83],lokeren:[3.99,51.10],melle:[3.80,50.99],merelbeke:[3.74,50.99],ninove:[4.02,50.83],oosterzele:[3.82,50.95],oudenaarde:[3.61,50.85],ronse:[3.60,50.76],"sint-lievens-houtem":[3.87,50.93],"sint-martens-latem":[3.63,51.02],"sint-niklaas":[4.14,51.17],waasmunster:[4.07,51.10],wachtebeke:[3.87,51.17],welle:[4.00,50.90],wetteren:[3.88,51.00],zottegem:[3.81,50.87],"sint-gilles-waas":[4.12,51.22],
- anzegem:[3.47,50.83],ardooie:[3.20,51.00],beernem:[3.33,51.13],bredene:[2.97,51.24],brugge:[3.22,51.21],"de-haan":[3.03,51.27],"de-panne":[2.59,51.08],hooglede:[3.08,50.98],ieper:[2.89,50.85],knokke:[3.30,51.33],kortrijk:[3.26,50.83],kuurne:[3.28,50.85],lauwe:[3.20,50.80],oostende:[2.92,51.22],oostrozebeke:[3.35,50.93],roeselare:[3.12,50.95],torhout:[3.10,51.07],veurne:[2.67,51.07],
- ekeren:[4.42,51.28],kontich:[4.45,51.13],olmen:[5.06,51.19],"oud-turnhout":[5.0,51.32],schilde:[4.58,51.24],schoten:[4.50,51.25],
- boortmeerbeek:[4.57,50.97],haacht:[4.64,50.98],herne:[4.05,50.76],leefdaal:[4.58,50.82],londerzeel:[4.31,50.98],"londerzeel-oost-vlaanderen":[4.31,50.98],oetingen:[4.10,50.80],overijse:[4.53,50.77],
- genk:[5.50,50.97],hasselt:[5.34,50.93],"heusden-zolder":[5.29,51.03],"houthalen-helchteren":[5.37,51.03],lummen:[5.20,50.98],"sint-truiden":[5.19,50.82],zonhoven:[5.38,50.99],vloesberg:[3.73,50.70]};
-function MapView(root,svg,tip,dir){
- let pts=[],world,dots={};
- const proj=a=>a.map(([l,b])=>[PX(l),PY(b)]),pstr=a=>proj(a).map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
- const bbox={};for(const k in PROV){const a=proj(PROV[k].pts);bbox[k]=[Math.min(...a.map(p=>p[0])),Math.min(...a.map(p=>p[1])),Math.max(...a.map(p=>p[0])),Math.max(...a.map(p=>p[1]))]}
- function build(){
-  const mob=mqMob.matches?1.5:1,groups={};
-  PEOPLE.forEach(p=>{const k=p.municipalitySlug||(p.provinceSlug?"~"+p.provinceSlug:"");if(!k)return;(groups[k]=groups[k]||{k,prov:p.provinceSlug,label:p.municipality||PROV[p.provinceSlug]?.label+" (gemeente onbekend)",n:0}).n++});
-  pts=Object.values(groups).map(g=>{let x,y;if(g.k[0]==="~"){const l=PROV[g.prov].lab;x=PX(l[0]);y=PY(l[1])+16}else if(MUN[g.k]){x=PX(MUN[g.k][0]);y=PY(MUN[g.k][1])}else{console.warn("sin coordenada",g.k);return null}
-   return{...g,ox:x,oy:y,x,y,r:(5.5+Math.sqrt(g.n)*2)*mob}}).filter(Boolean);
-  for(let it=0;it<200;it++)for(let i=0;i<pts.length;i++){const a=pts[i];a.x+=(a.ox-a.x)*.008;a.y+=(a.oy-a.y)*.008;for(let j=i+1;j<pts.length;j++){const b=pts[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,m=a.r+b.r+2;if(d<m){const f=(m-d)/2/d;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f}}}
-  svg.innerHTML=`<g class="world"><g>${Object.entries(PROV).map(([k,p])=>`<polygon class="prov ${p.hen?"hen":""}" data-p="${k}" points="${pstr(p.pts)}" ${p.hen?"":`tabindex="-1"`}><title>${esc(p.label)}</title></polygon>`).join("")}<polygon class="prov bru" points="${pstr(BRU)}"><title>Brussel</title></polygon>${Object.entries(PROV).map(([k,p])=>`<text class="plab" x="${PX(p.lab[0]).toFixed(1)}" y="${PY(p.lab[1]).toFixed(1)}">${esc(p.label)}</text>`).join("")}</g><g class="dg map-in">${pts.map((p,i)=>`<g class="dotg" data-k="${p.k}" role="button" tabindex="0" style="--i:${i}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle class="pulse" r="${p.r}"/><circle class="dot ${p.k[0]==="~"?"pv":""}" r="${p.r}"/><circle class="hit" r="${Math.max(p.r,14)}"/><text class="mlab ${p.n>=3?"big":""}" x="${p.r+4}" y="4">${esc(p.k[0]==="~"?"":p.label)}</text></g>`).join("")}</g></g>`;
-  world=$(".world",svg);dots={};$$(".dotg",svg).forEach(g=>dots[g.dataset.k]=g);setTimeout(()=>$(".dg",svg)?.classList.remove("map-in"),1800);sync(dir.filtered(),dir.S)}
- function sync(res,S){
-  const c={};res.forEach(p=>{const k=p.municipalitySlug||(p.provinceSlug?"~"+p.provinceSlug:"");c[k]=(c[k]||0)+1});
-  pts.forEach(p=>{const g=dots[p.k],n=c[p.k]||0;g.classList.toggle("dim",!n);g.classList.toggle("sel",S.mun===p.k);const t=SHOW_COUNTS?`${p.label}: ${n===p.n?p.n:n+" van "+p.n} ${p.n===1?"ondernemer":"ondernemers"}`:p.label;g.setAttribute("aria-label",t);g.dataset.tip=t});
-  $$(".prov[data-p]",svg).forEach(e=>e.classList.toggle("on",e.dataset.p===S.prov));
-  let tr="none";svg.classList.toggle("zoomed",!!S.prov);
-  if(S.prov&&bbox[S.prov]){const[a,b,c2,d]=bbox[S.prov],z=Math.min(900/(c2-a+80),430/(d-b+60),2.4);tr=`translate(${(450-z*(a+c2)/2).toFixed(1)}px,${(215-z*(b+d)/2).toFixed(1)}px) scale(${z.toFixed(3)})`}
-  world.style.transform=tr}
- function hot(k){Object.values(dots).forEach(g=>g.classList.toggle("hot",g.dataset.k===k&&!!k))}
- function showTip(g){const r=g.getBoundingClientRect(),w=root.getBoundingClientRect();tip.textContent=g.dataset.tip;tip.style.left=(r.left+r.width/2-w.left)+"px";tip.style.top=(r.top-w.top)+"px";tip.classList.add("on")}
- svg.addEventListener("click",e=>{const g=e.target.closest(".dotg"),S=dir.S;
-  if(g){const k=g.dataset.k;if(k[0]==="~"){const p=k.slice(1);dir.set({prov:S.prov===p&&!S.mun?"":p,mun:""})}else dir.set(S.mun===k?{mun:""}:{mun:k,prov:groupsProv(k)})}
-  else{const p=e.target.closest(".prov[data-p]");if(p&&!PROV[p.dataset.p].hen)dir.set({prov:S.prov===p.dataset.p?"":p.dataset.p,mun:""})}});
- const groupsProv=k=>pts.find(p=>p.k===k)?.prov||"";
- svg.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList?.contains("dotg")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
- svg.addEventListener("mouseover",e=>{const g=e.target.closest(".dotg");if(g){showTip(g);$$(".card.hl").forEach(c=>c.classList.remove("hl"));if(!g.dataset.k.startsWith("~"))$$(`.card[data-mun="${g.dataset.k}"]`,$("#dir-o")).forEach(c=>c.classList.add("hl"))}});
- svg.addEventListener("mouseout",e=>{if(e.target.closest(".dotg")){tip.classList.remove("on");$$(".card.hl").forEach(c=>c.classList.remove("hl"))}});
- svg.addEventListener("focusin",e=>{const g=e.target.closest?.(".dotg");if(g)showTip(g)});svg.addEventListener("focusout",()=>tip.classList.remove("on"));
- mqMob.addEventListener("change",build);
- return{build,sync,hot}}
-
 /* ---------- agenda / calendario ---------- */
 let calCur,calSel="";
 function renderCal(){const y=calCur.getFullYear(),mo=calCur.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate(),today=new Date(),ts=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
@@ -305,9 +250,7 @@ async function boot(){
  const pc=PARTNERS.map((p,i)=>`<a class="glass pcard rv" href="${href(p)}" data-vt-host style="--d:${(i%3)*70}ms">${photo(p)}<div class="body"><span class="co">${esc(p.subtitle)}</span><h3>${esc(p.name)}</h3></div></a>`).join("")+`<a class="glass pcard cta rv" href="#/word-partner"><div class="body"><span class="co">Business Club</span><h3>Jouw bedrijf hier?</h3><p>Word partner en toon je bedrijf én je gezicht op het platform.</p><span class="btn gold">Word partner <i class="ar">→</i></span></div></a>`;
  $("#pcards").innerHTML=pc;$("#hpartners").innerHTML=pc;
  $("#faq").innerHTML=D.faq.map(f=>`<details class="solid rv"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
- let mv;
- dirO=Directory("ondernemer",$("#dir-o-filters"),$("#dir-o"),{onChange:(res,S)=>mv&&mv.sync(res,S),onHover:k=>mv&&mv.hot(k)});
- mv=MapView($("#mapbox"),$("#map"),$("#tip"),dirO);mv.build();
+ dirO=Directory("ondernemer",$("#dir-o-filters"),$("#dir-o"),{row:true});
  buildAgenda();setTab("apply");
  $$(".view").forEach(v=>observe(v));
  route(location.hash,{initial:true});

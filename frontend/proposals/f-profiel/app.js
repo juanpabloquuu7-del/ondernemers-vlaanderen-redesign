@@ -330,3 +330,22 @@ async function boot(){
  document.documentElement.dataset.ready="1";
  if(document.fonts)document.fonts.ready.then(()=>{fitCard();setNav(cur)})}
 boot();
+
+/* ---------- selector de tema (data-theme en <html>; el script del <head> aplica el guardado antes del primer pintado) ---------- */
+(function(){const root=document.documentElement,btn=$("#tpb"),pop=$("#tpp"),opts=$$(".tp-o"),B=window.OVT||{},meta=$('meta[name=theme-color]');let tm=0;
+ const cur=()=>root.getAttribute("data-theme")||"goud";
+ const sync=()=>{const t=cur();opts.forEach(o=>o.setAttribute("aria-pressed",String(o.dataset.t===t)));if(meta&&B[t])meta.content=B[t]};
+ const apply=t=>{if(!B[t]||t===cur())return;if(!reduced()){root.classList.add("th-anim");clearTimeout(tm);tm=setTimeout(()=>root.classList.toggle("th-anim",false),320)}
+  if(t==="goud")root.removeAttribute("data-theme");else root.setAttribute("data-theme",t);try{localStorage.setItem("ov-theme-f",t)}catch(e){}sync()};
+ const open=(on,focus=true)=>{pop.hidden=!on;btn.setAttribute("aria-expanded",String(on));if(on&&focus)($('.tp-o[aria-pressed=true]')||opts[0]).focus()};
+ btn.onclick=()=>open(pop.hidden);
+ opts.forEach(o=>o.onclick=()=>apply(o.dataset.t));
+ pop.addEventListener("keydown",e=>{const i=opts.indexOf(document.activeElement),k=e.key;
+  if(k==="ArrowDown"||k==="ArrowRight"){e.preventDefault();opts[(i+1)%opts.length].focus()}
+  else if(k==="ArrowUp"||k==="ArrowLeft"){e.preventDefault();opts[(i-1+opts.length)%opts.length].focus()}
+  else if(k==="Home"){e.preventDefault();opts[0].focus()}else if(k==="End"){e.preventDefault();opts[opts.length-1].focus()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){open(false);btn.focus()}});
+ document.addEventListener("pointerdown",e=>{if(!pop.hidden&&!e.target.closest("#tp"))open(false)});
+ pop.addEventListener("focusout",e=>{if(!pop.hidden&&e.relatedTarget&&!e.relatedTarget.closest("#tp"))open(false)});
+ const tp=$("#tp");let ly=scrollY;addEventListener("scroll",()=>{const y=scrollY,d=y-ly;if(Math.abs(d)<8)return;ly=y;tp.classList.toggle("away",d>0&&y>140&&pop.hidden&&!tp.contains(document.activeElement))},{passive:true});tp.addEventListener("focusin",()=>tp.classList.toggle("away",false));
+ sync()})();

@@ -276,3 +276,18 @@ async function boot(){
  document.fonts?.ready.then(()=>{wallMeasure();scrollTask()});
  document.documentElement.dataset.ready="1"}
 boot();
+
+/* ---------- tema de color ---------- */
+(()=>{const root=document.documentElement,btn=$("#themeBtn"),pop=$("#themePop"),meta=document.querySelector('meta[name=theme-color]'),TC={goud:"#0a0a0a",ivoor:"#f4efe4",nacht:"#0a1220",bordeaux:"#150a0d"};
+ const cur=()=>root.dataset.theme||"goud";
+ function sync(){const t=cur();btn.dataset.t=t;pop.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));meta.content=TC[t]}
+ function apply(t){if(t===cur())return;if(!reduced()){root.classList.add("tt");setTimeout(()=>root.classList.remove("tt"),300)}
+  if(t==="goud")delete root.dataset.theme;else root.dataset.theme=t;try{localStorage.setItem("ov-theme-e",t)}catch(e){}sync()}
+ const open=o=>{pop.hidden=!o;btn.setAttribute("aria-expanded",String(o))};
+ btn.onclick=()=>{open(pop.hidden);if(!pop.hidden)(pop.querySelector("[aria-pressed=true]")||pop.firstElementChild).focus()};
+ pop.addEventListener("click",e=>{const b=e.target.closest("button");if(b){apply(b.dataset.t);open(false);btn.focus()}});
+ pop.addEventListener("keydown",e=>{const bs=[...pop.querySelectorAll("button")],i=bs.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();bs[(i+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length].focus()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){open(false);btn.focus()}});
+ document.addEventListener("pointerdown",e=>{if(!pop.hidden&&!$("#theme").contains(e.target))open(false)});
+ sync()})();

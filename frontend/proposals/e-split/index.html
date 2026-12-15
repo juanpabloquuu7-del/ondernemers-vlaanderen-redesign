@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="../../shared/tokens.css">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");(function(){try{var T={goud:"#0a0a0a",ivoor:"#f4efe4",nacht:"#0a1220",bordeaux:"#150a0d"},m=/[?&]theme=(goud|ivoor|nacht|bordeaux)\b/.exec(location.search),t=m?m[1]:localStorage.getItem("ov-theme-e");if(!T[t])t="goud";if(m)localStorage.setItem("ov-theme-e",t);if(t!=="goud")document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=T[t]}catch(e){}})()</script>
 <noscript><style>.rv,.rv .ph,.rv .ph img,.w>span,.h-step,.hero-media,.hero-media video,.half{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important}</style></noscript>
 </head>
 <body>
@@ -226,6 +226,16 @@
  <button class="lb-n next" id="lbn" aria-label="Volgende foto">→</button>
  <p class="lb-c" id="lbc" aria-live="polite"></p>
 </dialog>
+
+<div class="theme" id="theme">
+ <div class="theme-pop" id="themePop" role="group" aria-label="Kleurthema" hidden>
+  <button type="button" data-t="goud" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Zwart &amp; goud</button>
+  <button type="button" data-t="ivoor" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Ivoor &amp; goud</button>
+  <button type="button" data-t="nacht" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Nachtblauw &amp; champagne</button>
+  <button type="button" data-t="bordeaux" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Bordeaux &amp; goud</button>
+ </div>
+ <button class="theme-btn" id="themeBtn" type="button" aria-label="Kleurthema kiezen" aria-expanded="false" aria-controls="themePop" data-t="goud"><span class="sw" aria-hidden="true"></span><span>Kleur</span></button>
+</div>
 
 <script src="../../shared/data.js"></script>
 <script src="app.js"></script>

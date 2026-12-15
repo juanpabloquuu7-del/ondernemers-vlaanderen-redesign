@@ -229,9 +229,82 @@ export async function seed(db: DB, cfg: Pick<Config, 'uploadDir'> & { frontendDi
   db.prepare("INSERT INTO settings (key, value) VALUES ('popup', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(JSON.stringify(popup));
 }
 
+// Los 8 partners de la Business Club (spec v3), en orden. Su ficha es el member con el mismo slug.
+const BUSINESS_CLUB = [
+  'gunther-de-vleeshouwer', 'rob-simons', 'tom-noyez', 'niels-van-rijsselberghe',
+  'anja-de-mil', 'tanja-de-loore', 'dimitri-maes', 'saskia-monseur',
+];
+
+// Carga frontend/shared/directory.json completo (160 perfiles, eventos con galería, próximos, FAQ, partners).
+// Las imágenes NO se copian: se referencian como /shared/dir/... (el backend sirve FRONTEND_DIR en "/").
+// Borra y recrea members, partners, events y testimonials; no toca solicitudes, suscriptores ni popup.
+export async function seedDirectory(db: DB, cfg: { frontendDir?: string }) {
+  const root = resolve(cfg.frontendDir ?? '../frontend');
+  const d = JSON.parse(readFileSync(join(root, 'shared', 'directory.json'), 'utf8'));
+  const img = async (rel: string) => {
+    const m = await sharp(join(root, rel)).metadata();
+    return { url: `/${rel}`, width: m.width!, height: m.height! };
+  };
+  const members = repo(db, 'members');
+  const partners = repo(db, 'partners');
+  const events = repo(db, 'events');
+  for (const r of [members, partners, events, repo(db, 'testimonials')]) r.clear();
+
+  for (const p of d.people) {
+    const photo = { ...(await img(p.photo.full)), thumb: `/${p.photo.thumb}` };
+    members.create({
+      slug: p.slug,
+      kind: p.kind === 'onderneming' ? 'company' : 'person',
+      name: p.name,
+      subtitle: p.subtitle || undefined,
+      featured: p.featured,
+      sector: p.sector,
+      province: p.province,
+      municipality: p.municipality,
+      photo,
+      bio: p.bio.join('\n\n'),
+      website: p.website || undefined,
+      source: p.source || undefined,
+      gallery: p.gallery.length ? await Promise.all(p.gallery.map(img)) : undefined,
+      extras: p.extras,
+    });
+  }
+  for (const [order, slug] of BUSINESS_CLUB.entries()) {
+    const p = d.people.find((q: any) => q.slug === slug);
+    if (p) partners.create({ slug, name: p.subtitle || p.name, tier: 'club', memberSlug: slug, person: p.name, order });
+  }
+  for (const e of d.events) {
+    events.create({
+      slug: e.slug,
+      title: e.title,
+      startsAt: `${e.date}T20:00:00Z`,
+      venue: e.place,
+      image: e.cover ? await img(e.cover) : undefined,
+      gallery: await Promise.all(e.gallery.map(img)),
+      photoCount: e.photoCount,
+      videoUrl: e.video || undefined,
+      source: e.source,
+    });
+  }
+  for (const u of d.upcoming) events.create({ title: u.title, startsAt: `${u.date}T20:00:00Z`, venue: u.place });
+  const { faq, provinces, sectors } = d;
+  db.prepare("INSERT INTO settings (key, value) VALUES ('directory', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(JSON.stringify({ faq, provinces, sectors }));
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cfg = loadConfig();
   const db = openDb(cfg.dbPath);
-  await seed(db, cfg);
-  console.log('Seed listo (miembros/partners reales si hay people.json; events y testimonials de ejemplo).');
+  const full = existsSync(join(resolve(cfg.frontendDir), 'shared', 'directory.json'));
+  const filled = (db.prepare('SELECT COUNT(*) n FROM members').get() as { n: number }).n > 0;
+  if (filled && !process.argv.includes('--force')) {
+    console.error('La base de datos ya tiene contenido: el seed lo BORRARÍA (incluye lo editado en el panel). Repite con --force si es lo que quieres.');
+    process.exit(1);
+  }
+  if (full) {
+    await seedDirectory(db, cfg);
+    console.log('Seed del directorio completo listo (members, partners, events, FAQ).');
+  } else {
+    await seed(db, cfg);
+    console.log('Seed listo (miembros/partners reales si hay people.json; events y testimonials de ejemplo).');
+  }
 }

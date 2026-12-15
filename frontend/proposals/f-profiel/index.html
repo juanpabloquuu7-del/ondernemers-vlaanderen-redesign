@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ondernemers Vlaanderen — het premium ondernemersplatform</title>
+<meta name="description" content="Het premium ondernemersplatform. Geef een gezicht, uitstraling of stem aan je bedrijf! Ondernemersprofielen, business club, events en podcasts op één platform.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<noscript><style>.rv,.rv .ph,.rv .ph img,.w>span,.h-step,.mod{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#app">Naar de inhoud</a>
+
+<header class="hd" id="hd">
+ <nav class="nav" id="nav" aria-label="Hoofdmenu">
+  <a class="logo" href="#/">Ondernemers <b>Vlaanderen</b></a>
+  <div class="links" id="links">
+   <a href="#/ondernemers" data-nav="ondernemers">Members</a><a href="#/partners" data-nav="partners">Business Club</a><a href="#/agenda" data-nav="agenda">Agenda</a><a href="#/concept" data-nav="concept">Concept</a><a href="#/founder" data-nav="founder">Founder</a><a href="#/contact" data-nav="contact">Contact</a>
+   <i class="ind" id="ind" aria-hidden="true"></i>
+  </div>
+  <a class="btn gold sm mag nav-cta" href="#/word-lid">Word member</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+ </nav>
+ <div class="menu" id="menu" hidden>
+  <a href="#/ondernemers">Members</a><a href="#/partners">Business Club</a><a href="#/agenda">Agenda</a><a href="#/concept">Concept</a><a href="#/founder">Founder</a><a href="#/contact">Contact</a><a class="mg" href="#/word-lid">Word member</a><a class="mg" href="#/word-partner">Word partner</a>
+ </div>
+</header>
+
+<main id="app" tabindex="-1">
+
+<!-- HOME -->
+<section class="view" data-view="home" id="v-home">
+ <div class="hero" id="hero">
+  <div class="hero-media" aria-hidden="true"><div class="hero-px" id="hpx"><video id="bg" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" tabindex="-1"></video></div></div>
+  <div class="wrap hero-in">
+   <p class="kick h-step" style="--s:0">Premium platform voor Vlaamse ondernemers</p>
+   <h1 id="h1home" tabindex="-1"><span class="line" data-words>Het premium ondernemersplatform</span></h1>
+   <p class="lead h-step" style="--s:5"><b>Ondernemers Vlaanderen</b> is het online platform waar Vlaamse ondernemers een gezicht krijgen: een artistiek portret, een eigen ondernemersprofiel en een netwerk van events. <em>Geef een gezicht, uitstraling of stem aan je bedrijf!</em></p>
+   <div class="plans" id="plans-hero"></div>
+  </div>
+ </div>
+
+ <!-- scrollytelling: het profiel als product -->
+ <section class="story" id="story" aria-labelledby="st-h"></section>
+
+ <section class="sec" id="s-members">
+  <div class="wrap">
+   <div class="head rv"><div><p class="kick">1 · Members</p><h2 id="mem-h">Ontdek onze <em>members</em></h2></div></div>
+   <div id="home-dir"></div>
+  </div>
+ </section>
+
+ <section class="sec" id="s-club">
+  <div class="wrap">
+   <div class="head rv"><div><p class="kick">2 · Business Club</p><h2>Ontdek onze <em>business club</em></h2><p class="sub-h">Elke partner is een profiel: het gezicht van de ondernemer én het merk erachter.</p></div><a class="btn mag" href="#/partners">Alle partners <i class="ar">→</i></a></div>
+   <div class="pgrid" id="hpartners"></div>
+   <div id="hsoon"></div>
+  </div>
+ </section>
+
+ <section class="sec cv" id="s-events">
+  <div class="wrap">
+   <div class="head rv"><div><p class="kick">3 · Events &amp; agenda</p><h2>Binnenkort en <em>terugblik</em></h2></div><a class="btn mag" href="#/agenda">Bekijk de agenda <i class="ar">→</i></a></div>
+   <div id="hstrip"></div>
+   <div class="evrow" id="hagenda"></div>
+  </div>
+ </section>
+
+ <section class="sec cv" id="s-concept">
+  <div class="wrap">
+   <div class="head rv"><div><p class="kick line">Concept</p><h2>Jouw zichtbaarheid in <em>enkele stappen</em></h2></div><a class="btn mag" href="#/concept">Het volledige concept <i class="ar">→</i></a></div>
+   <div class="crows" id="hpillars"></div>
+  </div>
+ </section>
+
+ <section class="sec cv" id="s-founder">
+  <div class="wrap">
+   <div class="head rv"><div><p class="kick">5 · Founder</p><h2>De man achter <em>het platform</em></h2></div></div>
+   <div id="hfounder"></div>
+  </div>
+ </section>
+
+ <section class="sec close cv" id="s-close">
+  <div class="wrap">
+   <p class="kick line rv">Doe mee</p>
+   <h2 class="mega rv">Laat je <em>zien</em>.</h2>
+   <p class="lead rv">Vraag je lidmaatschap aan of stel ons een vraag. We antwoorden persoonlijk.</p>
+   <div class="panel formpanel" id="hform"></div>
+  </div>
+ </section>
+</section>
+
+<!-- ONDERNEMERS -->
+<section class="view" data-view="ondernemers" id="v-ondernemers" hidden>
+ <div class="wrap">
+  <header class="vhead"><p class="kick">Members</p><h1 tabindex="-1" class="vt">Ontdek onze <em>members</em></h1><p class="lead">Elke member heeft een eigen online ondernemersprofiel, vindbaar per provincie, gemeente en sector.</p></header>
+  <div id="dir-o"></div>
+ </div>
+</section>
+
+<!-- AGENDA -->
+<section class="view" data-view="agenda" id="v-agenda" hidden>
+ <div class="wrap">
+  <header class="vhead"><p class="kick">Agenda</p><h1 tabindex="-1" class="vt">De <em>agenda</em></h1><p class="lead">Netwerkevents van Ondernemers Vlaanderen: wat komt en wat geweest is, met foto's en aftermovies.</p></header>
+  <div id="astrip"></div>
+  <h2 class="h3x">Komende events</h2>
+  <div class="evrow upc2" id="upcs"></div>
+  <h2 class="h3x">Afgelopen events</h2>
+  <div class="evgrid" id="evpast"></div>
+ </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="view" data-view="concept" id="v-concept" hidden>
+ <div class="wrap">
+  <header class="vhead"><p class="kick line">Concept</p><h1 tabindex="-1" class="vt">Jouw zichtbaarheid in <em>enkele stappen</em></h1><p class="lead">Ondernemers Vlaanderen brengt members, partners, podcasts en events samen op één premium platform.</p></header>
+  <div class="crows" id="cpillars"></div>
+
+  <h2 class="h2x rv">Wat kost het?</h2>
+  <div class="prices">
+   <article class="price gold rv"><p class="kick">Lid</p><p class="amt"><b>€350</b><span>/jaar excl. btw</span></p><ul><li>Artistiek portret</li><li>Online profiel</li><li>Publicatie op social media</li><li>Uitnodigingen voor events</li></ul></article>
+   <article class="price rv" style="--d:70ms"><p class="kick">Bedrijfsreportage</p><p class="amt"><b>€1.000</b><span>excl. btw</span></p><ul><li>Bedrijfsreportage</li><li>Inclusief 1 jaar zichtbaarheid</li></ul></article>
+   <article class="price rv" style="--d:140ms"><p class="kick">Extra's voor leden</p><ul class="ex"><li><span>Bedrijfsreportage</span><b>€500 <small>eenmalig</small></b></li><li><span>Podcast</span><b>€500 <small>eenmalig</small></b></li></ul></article>
+  </div>
+  <p class="fine rv">Je betaalt niets bij het aanvragen. Jaarlijks verlengbaar; opzeggen kan door 1 maand vooraf te verwittigen.</p>
+
+  <div class="forwho rv"><div><p class="kick">Voor wie</p><h2>Voor iedereen met een <em>btw-nummer</em> of onderneming</h2></div><p>Handelaars, kmo's, vrije beroepen en zelfstandigen: iedereen met een btw-nummer of een eigen onderneming kan lid worden.</p></div>
+
+  <h2 class="h2x rv">Zo werkt het</h2>
+  <ol class="steps">
+   <li class="rv"><span class="n">1</span><h3>Vertel je verhaal</h3><p>Beantwoord 5 korte vragen.</p></li>
+   <li class="rv" style="--d:70ms"><span class="n">2</span><h3>Kennismaking</h3><p>We bellen je en plannen de sessie.</p></li>
+   <li class="rv" style="--d:140ms"><span class="n">3</span><h3>Fotosessie</h3><p>Je artistiek portret, in studio of op locatie.</p></li>
+   <li class="rv" style="--d:210ms"><span class="n">4</span><h3>Profiel online</h3><p>Jouw profiel staat permanent online.</p></li>
+  </ol>
+
+  <h2 class="h2x rv">Veelgestelde vragen</h2>
+  <div class="faq" id="faq"></div>
+  <div class="plans" id="plans-c" style="margin-top:56px"></div>
+ </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="view" data-view="partners" id="v-partners" hidden>
+ <div class="wrap">
+  <header class="vhead pvh"><div><p class="kick">Business Club</p><h1 tabindex="-1" class="vt">De <em>Business Club</em></h1><p class="lead">Partners tonen hun bedrijf én de ondernemer erachter: een volwaardig online ondernemersprofiel met portret en merkplaat, op het platform en op de events.</p></div><a class="btn gold mag" href="#/word-partner">Word partner <i class="ar">→</i></a></header>
+  <ul class="perks" id="perks"></ul>
+  <div class="plist" id="plist"></div>
+  <div id="psoon"></div>
+ </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="view" data-view="founder" id="v-founder" hidden>
+ <div class="wrap">
+  <header class="vhead"><p class="kick">Founder</p><h1 tabindex="-1" class="vt">Gunter <em>Broodcoorens</em></h1></header>
+  <div id="founder-full"></div>
+ </div>
+</section>
+
+<!-- CONTACT / WORD LID / WORD PARTNER -->
+<section class="view" data-view="contact" id="v-contact" hidden>
+ <div class="wrap">
+  <header class="vhead"><p class="kick" id="ckick">Aanvraag</p><h1 tabindex="-1" class="vt">Laat je <em>zien</em>.</h1><p class="lead">Vraag je lidmaatschap aan of stel ons een vraag. We antwoorden persoonlijk.</p></header>
+  <div class="panel formpanel" id="cform" data-route="1"></div>
+ </div>
+</section>
+
+<section class="view" data-view="privacy" id="v-privacy" hidden>
+ <div class="wrap narrow"><header class="vhead"><p class="kick">Juridisch</p><h1 tabindex="-1" class="vt">Privacybeleid</h1></header><p class="lead">Privacy- en cookietekst: tekst te bevestigen door klant. Gegevens uit de formulieren worden enkel gebruikt om je aanvraag of vraag op te volgen.</p></div>
+</section>
+
+<section class="view" data-view="detail" id="v-detail" hidden></section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><div class="logo">Ondernemers <b>Vlaanderen</b></div><p style="margin-top:8px">Vosken 1, 9620 Zottegem</p><p style="margin-top:6px"><a href="#/privacy">Privacybeleid</a></p></div>
+   <form class="nl" data-ep="newsletter/subscribe" novalidate>
+    <p class="kick">Nieuwsbrief</p>
+    <div class="nlrow"><label class="f">E-mailadres<input name="email" type="email" autocomplete="email" inputmode="email" required></label><button class="btn gold" type="submit">Inschrijven</button></div>
+    <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="chk"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#/privacy">privacybeleid</a>.</span></label>
+    <p class="msg" role="status"></p>
+   </form>
+  </div>
+  <p class="seal">Ontwerp: Juan Pablo</p>
+ </div>
+</footer>
+
+<dialog id="lb" aria-label="Fotogalerij">
+ <div class="lb-stage" id="lbs"></div>
+ <button class="lb-x" id="lbx" aria-label="Sluiten">✕</button>
+ <button class="lb-n prev" id="lbp" aria-label="Vorige foto">←</button>
+ <button class="lb-n next" id="lbn" aria-label="Volgende foto">→</button>
+ <p class="lb-c" id="lbc" aria-live="polite"></p>
+</dialog>
+
+<script src="../../shared/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

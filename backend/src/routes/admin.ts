@@ -106,6 +106,13 @@ export const adminRoutes: FastifyPluginAsync<Deps> = async (root, { cfg, db }) =
       }
     });
 
+    // También sirve de "¿tengo sesión?" para el panel. Nunca devuelve la clave.
+    app.get('/admin/newsletter', async () => ({
+      provider: cfg.newsletter.provider,
+      configured: cfg.newsletter.provider !== 'none' && !!cfg.newsletter.apiKey && !!cfg.newsletter.listId,
+      subscribers: (db.prepare('SELECT COUNT(*) n FROM subscribers').get() as { n: number }).n,
+    }));
+
     app.get('/admin/submissions', async () =>
       (db.prepare('SELECT * FROM submissions ORDER BY id DESC').all() as any[]).map((s) => ({
         id: s.id,

@@ -56,7 +56,7 @@ Invoca con la herramienta Skill las que apliquen ANTES de escribir código (`ani
 ## Reglas globales
 
 - Edita SOLO tu `frontend/proposals/<tu-propuesta>/` (y `docs/shots/<x>/` para capturas). NO toques `frontend/shared/`, otras propuestas, ni backend. NO git add/commit/checkout: el orquestador commitea.
-- Marca y tipografía del cliente (Playfair Display + DM Sans; negro #0a0a0a, oro #C3A350/#7B6736, gris #A1A1A1). Firma del diseñador "Ontwerp: Juan Pablo" en el footer. La palabra "Jenny" no puede aparecer jamás.
+- Marca y tipografía del cliente (Playfair Display + DM Sans; negro #0a0a0a, oro #C3A350/#7B6736, gris #A1A1A1). Firma del diseñador "Ontwerp: Juan Pablo" en el footer. El nombre de otro proyecto del equipo no puede aparecer jamás en el código ni en los textos.
 - Idioma de la interfaz: neerlandés, como el sitio del cliente (ya lo es en las propuestas).
 - Cada propuesta conserva su identidad de diseño actual (A mejora del sitio actual oscuro/dorado, B inmersiva con vídeo, C luminosa/ivory, D comunidad con mapa y calendario). Reutiliza su sistema visual para las vistas nuevas.
 - Servidor ya activo en http://localhost:3917/proposals/<x>/?noapi=1 (no lo pares). Navegador `mcp__Claude_Browser__*`: UNA pestaña propia (tabs_create), ciérrala al terminar. Verifica a 1440, 1024 y 375 px: sin overflow horizontal, consola limpia, 0 imágenes rotas, filtros, ficha de perfil con enlace profundo, ficha de evento con lightbox, formulario (campos nuevos) y el `?noapi=1`. Mide con JS (`getBoundingClientRect`) en vez de adivinar y NO dejes espacios sobrantes (filas huérfanas, columnas vacías, gaps >120px).

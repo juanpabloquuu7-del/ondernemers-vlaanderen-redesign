@@ -11,6 +11,7 @@ export const Image = z.object({
   url: z.string().min(1).max(500),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
+  thumb: z.string().max(500).optional(), // miniatura opcional (si falta, se usa url)
 });
 
 export const MemberIn = z.object({
@@ -20,20 +21,27 @@ export const MemberIn = z.object({
   company: optStr(200),
   role: optStr(200),
   sector: z.string().min(1).max(120),
-  province: z.string().min(1).max(120),
-  municipality: z.string().min(1).max(120),
+  province: z.string().max(120).default(''), // el sitio real tiene perfiles sin provincia/gemeente
+  municipality: z.string().max(120).default(''),
   photo: Image,
-  bio: z.string().max(5000).default(''),
+  bio: z.string().max(10000).default(''), // párrafos separados por línea en blanco
   website: optUrl,
   reportageUrl: optUrl,
   podcastUrl: optUrl,
+  subtitle: optStr(200), // función o empresa que se ve bajo el nombre
+  featured: z.boolean().optional(),
+  source: optStr(500),
+  gallery: z.array(Image).max(50).optional(),
+  extras: z.array(z.enum(['podcast', 'reportage'])).optional(), // reportage/podcast sin enlace propio
 });
 
 export const PartnerIn = z.object({
   slug: optStr(120),
   name: z.string().min(1).max(200),
-  tier: z.enum(['club', 'partner']),
-  logo: Image,
+  tier: z.enum(['club', 'partner']).default('club'),
+  logo: Image.optional(),
+  memberSlug: optStr(120), // ficha de member con el retrato/perfil de este partner
+  order: z.number().int().optional(),
   portrait: Image.optional(),
   person: optStr(200),
   bio: optStr(5000),
@@ -48,11 +56,14 @@ export const EventIn = z.object({
   startsAt: z.iso.datetime({ offset: true }),
   endsAt: z.preprocess((v) => (v === '' ? undefined : v), z.iso.datetime({ offset: true }).optional()),
   venue: z.string().min(1).max(200),
-  city: z.string().min(1).max(120),
+  city: optStr(120),
   image: Image.optional(),
   description: z.string().max(10000).default(''),
   ticketUrl: optUrl,
   gallery: z.array(Image).max(50).optional(),
+  videoUrl: optUrl, // aftermovie
+  photoCount: z.number().int().nonnegative().optional(),
+  source: optStr(500),
 });
 
 export const TestimonialIn = z.object({

@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync } from 'fastify';
 import type { Deps } from '../app.js';
 import { repo, type Row } from '../db.js';
+import { buildDirectory } from '../directory.js';
 
 // Quita id (interno) y añade status calculado en eventos.
 export const strip = ({ id: _id, ...rest }: Row) => {
@@ -19,6 +20,8 @@ export const publicRoutes: FastifyPluginAsync<Deps> = async (app, { db }) => {
   const partners = repo(db, 'partners');
   const events = repo(db, 'events');
   const testimonials = repo(db, 'testimonials');
+
+  app.get('/directory', async (_req, reply) => reply.header('cache-control', 'no-store').send(buildDirectory(db)));
 
   app.get('/members', async (req) => {
     const q = req.query as Record<string, string | undefined>;

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ondernemers Vlaanderen — het premium ondernemersplatform</title>
+<meta name="description" content="Het premium ondernemersplatform. Geef een gezicht, uitstraling of stem aan je bedrijf. Members, partners, podcasts en events op één plek.">
+<meta name="theme-color" content="#07130f">
+<script>(function(){var T={goud:"#0a0a0a",nacht:"#0a1220",platina:"#0c0d0f",smaragd:"#07130f"},t="smaragd",d=document.documentElement;try{var q=/[?&]theme=(\w+)/.exec(location.search),s=q&&q[1]||localStorage.getItem("mz-theme");if(T[s])t=s}catch(e){}d.dataset.theme=t;d.classList.add("js");document.querySelector("meta[name=theme-color]").content=T[t]})()</script>
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.rv{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<a class="skip" href="#app">Naar de inhoud</a>
+
+<header class="cap" id="cap">
+ <nav class="capsule" aria-label="Hoofdmenu">
+  <a class="brand" href="#/" aria-label="Ondernemers Vlaanderen, naar de startpagina">Ondernemers <em>Vlaanderen</em></a>
+  <div class="links" id="links">
+   <a href="#/ondernemers" data-nav="ondernemers">Members</a>
+   <a href="#/partners" data-nav="partners">Business Club</a>
+   <a href="#/agenda" data-nav="agenda">Agenda</a>
+   <a href="#/concept" data-nav="concept">Concept</a>
+   <a href="#/founder" data-nav="founder">Founder</a>
+   <a href="#/contact" data-nav="contact">Contact</a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+ </nav>
+</header>
+
+<main id="app" tabindex="-1">
+
+<!-- ============ HOME: het mozaïek ============ -->
+<div id="home" class="view">
+ <div class="mosaic" id="mosaic">
+
+  <section class="tile t-hero rv" aria-labelledby="h-hero" data-id="hero">
+   <video class="hv" id="hv" muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero-bg.mp4" type="video/mp4"></video>
+   <div class="hshade" aria-hidden="true"></div>
+   <svg class="badge-rot" viewBox="0 0 160 160" width="132" height="132" aria-hidden="true"><defs><path id="bc" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><g class="spin"><text><textPath href="#bc" textLength="358">MEMBERS · PARTNERS · PODCASTS · EVENTS ·</textPath></text></g><circle cx="80" cy="80" r="30" fill="none" stroke="currentColor" stroke-opacity=".45"/><path d="M80 68l12 12-12 12-12-12z" fill="currentColor"/></svg>
+   <div class="hin">
+    <p class="kick"><span class="ln"></span>Het ondernemersplatform van Vlaanderen</p>
+    <h1 id="h-hero">Ondernemers met een <em>gezicht</em>.</h1>
+    <p class="lead">Members, partners, podcasts en events op één plek. Kies hoe je erbij hoort.</p>
+    <div class="doors" id="doors">
+     <a class="door gold" href="#/word-lid"><b>Word member</b><small>Portret en online profiel</small><i class="ar" aria-hidden="true">→</i></a>
+     <a class="door" href="#/word-partner"><b>Word partner</b><small>Logo én gezicht, Business Club</small><i class="ar" aria-hidden="true">→</i></a>
+    </div>
+    <p class="same">De gegevens blijven voor iedereen gelijk.</p>
+   </div>
+  </section>
+
+  <article class="tile t-members rv" data-id="members" data-live>
+   <div class="th"><span class="num">01</span><span class="lab">Members</span><i class="go" aria-hidden="true">→</i></div>
+   <div class="collage" id="collage" aria-hidden="true"></div>
+   <div class="tb"><h2><a class="stretch" href="#/ondernemers">Ontdek onze <em>members</em></a></h2></div>
+  </article>
+
+  <article class="tile t-club rv" data-id="club" data-live>
+   <div class="th"><span class="num">02</span><span class="lab">Business Club</span><i class="go" aria-hidden="true">→</i></div>
+   <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+   <div class="tb"><h2><a class="stretch" href="#/partners">Ontdek onze <em>business club</em></a></h2></div>
+  </article>
+
+  <article class="tile t-events rv" data-id="events">
+   <div class="th"><span class="num">03</span><span class="lab">Events &amp; agenda</span><i class="go" aria-hidden="true">→</i></div>
+   <div class="evbody" id="evtile"></div>
+  </article>
+
+  <article class="tile t-concept rv" data-id="concept">
+   <div class="th"><span class="num">04</span><span class="lab">Concept</span><i class="go" aria-hidden="true">→</i></div>
+   <h2 class="ct"><a class="stretch" href="#/concept">Jouw zichtbaarheid in enkele <em>stappen</em></a></h2>
+   <ol class="crows" id="crows"></ol>
+  </article>
+
+  <article class="tile t-founder rv" data-id="founder">
+   <div class="th"><span class="num">05</span><span class="lab">Founder</span><i class="go" aria-hidden="true">→</i></div>
+   <div class="fbody">
+    <div class="fph"><img src="../../shared/people/gunter-broodcoorens.webp" width="720" height="1080" alt="" loading="lazy" decoding="async"></div>
+    <div class="ftx"><blockquote>“Ik geloof dat authenticiteit <em>verkoopt</em>.”</blockquote><p class="who"><a class="stretch" href="#/founder">Gunter Broodcoorens</a></p><p class="role">Oprichter en fotograaf</p></div>
+   </div>
+  </article>
+
+  <section class="tile t-cta rv" data-id="cta" aria-labelledby="h-cta">
+   <div class="cglow" aria-hidden="true"></div>
+   <div class="cin">
+    <h2 id="h-cta">Laat je <em>zien</em>.</h2>
+    <p class="lead">Vraag je lidmaatschap aan of stel ons een vraag. We antwoorden persoonlijk.</p>
+    <div class="pillseg" role="group" aria-label="Kies een formulier" id="ctaseg">
+     <button type="button" data-t="member" aria-pressed="true">Word member</button>
+     <button type="button" data-t="partner" aria-pressed="false">Word partner</button>
+     <button type="button" data-t="contact" aria-pressed="false">Contact</button>
+    </div>
+    <p class="free" id="ctafree">Je betaalt niets bij het aanvragen.</p>
+    <p class="blurb" id="ctablurb" aria-live="polite"></p>
+    <a class="btn gold" id="ctago" href="#/word-lid">Open het formulier <i class="ar" aria-hidden="true">→</i></a>
+   </div>
+  </section>
+ </div>
+</div>
+
+<!-- ============ andere pagina's ============ -->
+<div id="page" class="view" hidden></div>
+</main>
+
+<footer class="foot">
+ <div class="fwrap">
+  <div class="fl"><p class="brand">Ondernemers <em>Vlaanderen</em></p><p>Vosken 1, 9620 Zottegem</p><p><a href="#/privacy">Privacybeleid</a></p></div>
+  <form class="nl" data-ep="newsletter/subscribe" novalidate>
+   <p class="eyebrow">Nieuwsbrief</p>
+   <div class="nlrow"><label class="f">E-mailadres<input name="email" type="email" autocomplete="email" inputmode="email" required></label><button class="btn gold" type="submit">Inschrijven</button></div>
+   <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="chk"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#/privacy">privacybeleid</a>.</span></label>
+   <p class="msg" role="status"></p>
+  </form>
+ </div>
+ <p class="seal">Ontwerp: Juan Pablo</p>
+</footer>
+
+<div class="dock" id="dock" aria-label="Word member of partner">
+ <a class="gold" href="#/word-lid" data-d="member">Word member</a>
+ <span class="sep" aria-hidden="true"></span>
+ <a href="#/word-partner" data-d="partner">Word partner</a>
+</div>
+
+<div class="kleur" id="kleur">
+ <button class="kbtn" id="kbtn" type="button" aria-expanded="false" aria-controls="kpop"><i class="sw" aria-hidden="true"></i><span>Kleur</span></button>
+ <div class="kpop" id="kpop" role="group" aria-label="Kleur" hidden>
+  <button type="button" data-th="smaragd" aria-pressed="true"><i style="--a:#cfae5c;--b:#07130f"></i>Smaragd &amp; goud</button>
+  <button type="button" data-th="goud" aria-pressed="false"><i style="--a:#C3A350;--b:#0a0a0a"></i>Zwart &amp; goud</button>
+  <button type="button" data-th="nacht" aria-pressed="false"><i style="--a:#d9c28f;--b:#0a1220"></i>Nachtblauw &amp; champagne</button>
+  <button type="button" data-th="platina" aria-pressed="false"><i style="--a:#cfd4db;--b:#0c0d0f"></i>Platina &amp; grafiet</button>
+ </div>
+</div>
+
+<dialog id="lb" aria-label="Fotogalerij">
+ <div class="lb-stage" id="lbs"></div>
+ <button class="lb-x" id="lbx" type="button" aria-label="Sluiten">✕</button>
+ <button class="lb-n prev" id="lbp" type="button" aria-label="Vorige foto">←</button>
+ <button class="lb-n next" id="lbn" type="button" aria-label="Volgende foto">→</button>
+ <p class="lb-c" id="lbc" aria-live="polite"></p>
+</dialog>
+
+<script src="../../shared/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

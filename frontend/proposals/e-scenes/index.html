@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nl" data-theme="goud">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ondernemers Vlaanderen — het premium ondernemersplatform</title>
+<meta name="description" content="Het premium ondernemersplatform voor Vlaamse ondernemers. Word member of partner en laat je zien.">
+<meta name="theme-color" content="#0a0a0a">
+<script>
+/* Thema vóór de eerste paint: ?theme= > localStorage > goud. Geen flits. */
+(function(){var T={goud:"#0a0a0a",nacht:"#0a1220",platina:"#0c0d0f",smaragd:"#07130f"},r=document.documentElement,t=null;
+try{var q=new URLSearchParams(location.search).get("theme");if(q&&T[q]){t=q;localStorage.setItem("ov-e-theme",q)}else t=localStorage.getItem("ov-e-theme")}catch(e){}
+if(!T[t])t="goud";r.dataset.theme=t;r.classList.add("js");
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=T[t];window.__THEMES=T})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.scene *{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#view">Naar de inhoud</a>
+
+<!-- permanente achtergrond: de film -->
+<div class="film" aria-hidden="true">
+ <video id="bg" muted loop playsinline autoplay preload="auto" poster="assets/hero-poster.jpg"><source src="assets/hero-bg.mp4" type="video/mp4"></video>
+ <div class="veil" id="veil"></div>
+ <div class="vig"></div>
+ <div class="grain"></div>
+</div>
+
+<header class="top" id="top">
+ <a class="brand" href="#/" aria-label="Ondernemers Vlaanderen, naar het begin">Ondernemers <em>Vlaanderen</em></a>
+ <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i><i></i></button>
+</header>
+
+<nav class="menu" id="menu" aria-label="Hoofdmenu" aria-hidden="true">
+ <div class="menu-in">
+  <ol class="mlinks" id="mlinks">
+   <li><a href="#/" data-nav="home"><i>00</i><span>Begin</span></a></li>
+   <li><a href="#/ondernemers" data-nav="ondernemers"><i>01</i><span>Members</span></a></li>
+   <li><a href="#/partners" data-nav="partners"><i>02</i><span>Business club</span></a></li>
+   <li><a href="#/agenda" data-nav="agenda"><i>03</i><span>Events &amp; agenda</span></a></li>
+   <li><a href="#/concept" data-nav="concept"><i>04</i><span>Concept</span></a></li>
+   <li><a href="#/founder" data-nav="founder"><i>05</i><span>Founder</span></a></li>
+   <li><a href="#/contact" data-nav="contact"><i>06</i><span>Contact</span></a></li>
+  </ol>
+  <div class="mside">
+   <p class="eyebrow">Doe mee</p>
+   <div class="mbtns"><a class="btn fill" href="#/word-lid">Word member</a><a class="btn" href="#/word-partner">Word partner</a></div>
+   <p class="mfine">Je betaalt niets bij het aanvragen.</p>
+   <address>Ondernemers Vlaanderen<br>Vosken 1, 9620 Zottegem</address>
+   <p><a class="ulink" href="#/privacy">Privacybeleid</a></p>
+  </div>
+ </div>
+</nav>
+
+<aside class="rail" id="rail" aria-label="Scènes"></aside>
+
+<main id="view" tabindex="-1"></main>
+
+<div class="bar" id="bar">
+ <div class="bar-l">
+  <div class="kleur" id="kleur">
+   <button class="kbtn" id="kbtn" type="button" aria-expanded="false" aria-controls="kpop"><i class="kdot"></i><span>Kleur</span></button>
+   <div class="kpop" id="kpop" role="group" aria-label="Kleurthema" hidden>
+    <button type="button" data-th="goud" aria-pressed="false"><i style="--a:#C3A350;--b:#0a0a0a"></i>Zwart &amp; goud</button>
+    <button type="button" data-th="nacht" aria-pressed="false"><i style="--a:#d9c28f;--b:#0a1220"></i>Nachtblauw &amp; champagne</button>
+    <button type="button" data-th="platina" aria-pressed="false"><i style="--a:#cfd4db;--b:#0c0d0f"></i>Platina &amp; grafiet</button>
+    <button type="button" data-th="smaragd" aria-pressed="false"><i style="--a:#cfae5c;--b:#07130f"></i>Smaragd &amp; goud</button>
+   </div>
+  </div>
+ </div>
+ <div class="bar-c">
+  <a class="btn fill" href="#/word-lid" data-cta="member">Word member</a>
+  <a class="btn" href="#/word-partner" data-cta="partner">Word partner</a>
+ </div>
+ <p class="bar-r">Je betaalt niets bij het aanvragen.</p>
+</div>
+
+<div class="cut" id="cut" aria-hidden="true"></div>
+
+<dialog class="lb" id="lb" aria-label="Fotogalerij">
+ <button class="lb-x" type="button" aria-label="Sluiten" data-lb="x">×</button>
+ <button class="lb-n lb-p" type="button" aria-label="Vorige foto" data-lb="p">←</button>
+ <figure><img alt="" id="lbimg" width="1600" height="1067" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></figure>
+ <button class="lb-n lb-nx" type="button" aria-label="Volgende foto" data-lb="n">→</button>
+</dialog>
+
+<script src="../../shared/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

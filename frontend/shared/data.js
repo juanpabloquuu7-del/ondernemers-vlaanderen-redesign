@@ -4,9 +4,9 @@ const P = (file, name, extra) => ({ name, logo: "shared/partners/" + file, ...ex
 const row = { row: true }; // staat in de rij naast de foto's
 window.OV_PARTNERS = [
   P("pareto.svg", "Pareto", { tier: 1, light: 2.6 }), P("leasebroker.png", "LeaseBroker", { tier: 1, zoom: 1.6, light: 1.8 }),
-  { slug: "gunther-de-vleeshouwer" }, { slug: "rob-simons" }, P("conversal.png", "Conversal", row), P("studio4.svg", "STUDIO4", row),
+  { slug: "gunther-de-vleeshouwer" }, { slug: "rob-simons" }, P("conversal.png", "Conversal", row), P("studio4.svg", "STUDIO4", { row: true, zoom: 0.8 }),
   ...["anja-de-mil", "tom-noyez", "tanja-de-loore", "niels-van-rijsselberghe", "saskia-monseur", "dimitri-maes", "lander-kerstens", "karel-van-de-casserie-2"].map((slug) => ({ slug })),
-  P("solid-mailings.png", "SOLID mailings"), P("yellow-mouse.png", "Yellow Mouse"), P("le-parfum-de-nathalie.svg", "Le Parfum de Nathalie"), P("lichtadvies.png", "Lichtadvies"),
+  P("solid-mailings.png", "SOLID mailings"), P("yellow-mouse.png", "Yellow Mouse"), P("le-parfum-de-nathalie.svg", "Le Parfum de Nathalie"),
   P("goonie.png", "Goonie Productions", { zoom: 1.45, light: 1.15 }), P("digiconsult.svg", "DigiConsult"), P("buro86.svg", "Buro86"), P("wine-guy.png", "The Wine Guy", { light: 2.4, zoom: 1.15 }),
 ];
 
@@ -35,8 +35,10 @@ window.ovSearch = function (before, label, onInput, onEnter) {
 /* Partnerraster: portretten met de kaart van de voorstel zelf, logo's als tegel. */
 window.ovPartnerGrid = function (list, portrait) {
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const tile = (x) => `<figure class="ov-logo${x.tier === 1 ? " ov-t1" : ""}${x.row ? " ov-row" : ""}"><span class="ov-mark"><img src="${esc(/^(https?:|\/)/.test(x.logo) ? x.logo : "../../" + x.logo)}" alt="${esc(x.name)}" loading="lazy" decoding="async" style="--z:${x.zoom || 1};--l:${x.light || 1.45}"></span>${x.row ? `<figcaption><small>Partner</small>${esc(x.name)}</figcaption>` : ""}</figure>`;
-  return `<div class="ov-pgrid">${list.map((x, i) => (x.photo ? portrait(x, i) : tile(x))).join("") || "<p>Geen partners gevonden.</p>"}</div>`;
+  const tile = (x) => `<figure class="ov-logo${x.tier === 1 ? " ov-t1" : ""}"><span class="ov-mark"><img src="${esc(/^(https?:|\/)/.test(x.logo) ? x.logo : "../../" + x.logo)}" alt="${esc(x.name)}" loading="lazy" decoding="async" style="--z:${x.zoom || 1};--l:${x.light || 1.45}"></span></figure>`;
+  const stack = list.filter((x) => x.row); // samen in 2 kolommen, boven elkaar, naast de foto's
+  const cell = (x, i) => (x.photo ? portrait(x, i) : !x.row ? tile(x) : x === stack[0] ? `<div class="ov-stack">${stack.map(tile).join("")}</div>` : "");
+  return `<div class="ov-pgrid">${list.map(cell).join("") || "<p>Geen partners gevonden.</p>"}</div>`;
 };
 
 document.head.insertAdjacentHTML("beforeend", `<style>
@@ -48,9 +50,9 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .ov-logo:hover img{filter:none;opacity:1}
 .ov-logo.ov-t1{grid-column:span 2;aspect-ratio:auto;height:clamp(130px,15vw,200px)}
 .ov-t1 .ov-mark img{left:22%;width:56%}
-.ov-logo.ov-row{aspect-ratio:auto;align-self:stretch;min-height:190px}
-.ov-row figcaption{padding:14px 16px 18px;font-weight:600}
-.ov-row figcaption small{display:block;color:#C3A350;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.ov-stack{grid-column:span 2;display:grid;grid-auto-rows:1fr;gap:clamp(10px,1.6vw,22px);min-width:0}
+.ov-stack .ov-logo{aspect-ratio:auto;align-self:stretch;min-height:clamp(130px,15vw,200px)}
+.ov-stack .ov-mark img{left:22%;width:56%}
 .ov-search{display:block;margin:0 0 22px;max-width:460px}
 .ov-search input{width:100%;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:16px}
 .ov-search input::placeholder{color:rgba(255,255,255,.66)}

@@ -93,9 +93,9 @@ function renderCal(){const y=calCur.getFullYear(),mo=calCur.getMonth(),first=(ne
 function selEvent(date,scroll){calSel=calSel===date&&!scroll?"":date;$$("[data-ek]").forEach(e=>{if(!e.classList.contains("day"))e.classList.toggle("sel",e.dataset.ek===calSel)});renderCal();
  if(calSel&&scroll){const t=$$(`#v-agenda [data-ek="${calSel}"]`).find(e=>!e.classList.contains("day"));t?.scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"})}}
 function buildAgenda(){const up=D.upcoming,past=D.events;
- $("#upcs").innerHTML=up.map(upcBlock).join("");$("#evpast").innerHTML=past.map(evCard).join("");
+ $("#upcs").innerHTML=up.map(upcBlock).join("")||"<p>Nieuwe data volgen binnenkort.</p>";$("#evpast").innerHTML=past.map(evCard).join("");
  $("#hagenda").innerHTML=up.map(upcBlock).join("")+past.slice(0,2).map(evCard).join("");
- calCur=pd(up[0].date);calCur.setDate(1);renderCal();
+ calCur=up[0]?pd(up[0].date):new Date();calCur.setDate(1);renderCal();
  $("#prev").onclick=()=>{calCur=new Date(calCur.getFullYear(),calCur.getMonth()-1,1);renderCal()};$("#next").onclick=()=>{calCur=new Date(calCur.getFullYear(),calCur.getMonth()+1,1);renderCal()};
  $("#g7").addEventListener("click",e=>{const b=e.target.closest(".day.ev");if(!b)return;calSel=calSel===b.dataset.ek?"":b.dataset.ek;$$("#v-agenda [data-ek]").forEach(x=>{if(!x.classList.contains("day"))x.classList.toggle("sel",x.dataset.ek===calSel)});renderCal();if(calSel){const t=$$(`#v-agenda [data-ek="${calSel}"]`).find(x=>!x.classList.contains("day"));t?.scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"})}})}
 

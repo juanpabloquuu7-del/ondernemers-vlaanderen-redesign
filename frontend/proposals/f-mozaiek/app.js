@@ -51,13 +51,14 @@ $("#burger").addEventListener("click",()=>menu($("#links").dataset.open===undefi
 $("#links").addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
 
 /* ---------- observer (één) ---------- */
-let doorsVis=false;
+let doorsVis=false,ctaVis=false;
 const io=new IntersectionObserver(es=>{for(const e of es){const t=e.target;
  if(t.id==="doors"){doorsVis=e.isIntersecting;dockState();continue}
+ if(t.classList.contains("t-cta")){ctaVis=e.isIntersecting;dockState()}
  if(t.hasAttribute("data-live"))t.classList.toggle("live",e.isIntersecting);
  if(e.isIntersecting&&t.classList.contains("rv")&&!t.classList.contains("in")){t.classList.add("in");if(!t.hasAttribute("data-live"))io.unobserve(t)}}},{rootMargin:"0px 0px -6% 0px",threshold:.08});
 const observe=r=>$$(".rv,[data-live]",r).forEach(el=>io.observe(el));
-function dockState(){$("#dock").classList.toggle("off",cur&&cur.name==="home"&&doorsVis)}
+function dockState(){$("#dock").classList.toggle("off",cur&&cur.name==="home"&&(doorsVis||ctaVis))}
 
 /* ---------- home ---------- */
 function buildHome(){

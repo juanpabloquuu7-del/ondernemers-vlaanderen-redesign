@@ -28,10 +28,10 @@ const href=p=>`#/${p.kind}/${p.slug}`;
 function photo(p,full,eager){const f=p.photo[full?"full":"thumb"],[w,h]=dim(f,p.kind==="onderneming"?[480,320]:[480,720]);
  return `<div class="ph" data-vt="${p.slug}" style="aspect-ratio:${w}/${h}"><img src="${src(f)}" alt="${esc(p.kind==="onderneming"?p.name:"Portret van "+p.name)}" width="${w}" height="${h}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async"></div>`}
 function card(p,i,pt){return `<a class="card rv${pt?" pt":""}" href="${href(p)}" data-vt-host data-slug="${p.slug}" data-mun="${p.municipalitySlug}" style="--d:${(i%6)*60}ms">${photo(p)}<div class="meta">${pt?'<span class="pb">Partner</span>':""}<b>${esc(p.name)}</b><small>${esc(p.subtitle)}</small>${loc(p)?`<small class="loc">${esc(loc(p))}</small>`:""}</div></a>`}
-const choose=()=>`<a class="glass opt gold rv" href="#/word-lid"><span class="kick">Member</span><h3>Word member</h3><p>Artistiek portret, online ondernemersprofiel en netwerk &amp; events. €350 per jaar, excl. btw.</p><span class="go">Aanvragen <i class="ar">→</i></span></a><a class="glass opt rv" href="#/word-partner" style="--d:70ms"><span class="kick">Business Club</span><h3>Word partner</h3><p>Jouw bedrijf én het gezicht erachter, samen in de kijker met een eigen partnerprofiel.</p><span class="go">Aanvragen <i class="ar">→</i></span></a>`;
+const choose=()=>`<a class="glass opt gold rv" href="#/word-lid"><span class="kick">Members Club</span><h3>Word member</h3><p>Artistiek portret, online ondernemersprofiel en netwerk &amp; events. €350 per jaar, excl. btw.</p><span class="go">Aanvragen <i class="ar">→</i></span></a><a class="glass opt rv" href="#/word-partner" style="--d:70ms"><span class="kick">Business Club</span><h3>Word partner</h3><p>Jouw bedrijf én het gezicht erachter, samen in de kijker met een eigen partnerprofiel.</p><span class="go">Aanvragen <i class="ar">→</i></span></a>`;
 const PODCAST={"lies-van-hoof":{t:"Perfect skin by Lies — in gesprek",d:"Over huid, mindset en ondernemen met aandacht. Voorbeeld van de podcastmodule op een ondernemersprofiel.",len:"32 min"}};
 const COMPOF={};const hostOf=u=>{try{return new URL(cleanUrl(u)).hostname.replace(/^www\./,"")}catch{return""}};
-const PILLARS=[["01","Artistiek portret","In je werkoutfit, met een object uit je vak. In studio The Spot in Zottegem of op jouw locatie."],["02","Online profiel","Permanent online en vindbaar per provincie, gemeente en sector."],["03","Social media","Een publicatie per jaar op onze social media."],["04","Netwerk & events","Netwerkevents waar je andere ondernemers ontmoet."]];
+const PILLARS=[["01","Artistiek portret","Artistiek ondernemersportret. In de stijl die jezelf wenst, eventueel in je werkoutfit op met een object uit jouw vak. In onze photostudios over gans Vlaanderen of op jouw locatie."],["02","Online profiel","Permanent online en vindbaar per provincie, gemeente en sector."],["03","Social media","Een publicatie per jaar op onze social media."],["04","Netwerk & events","Netwerkevents waar je andere ondernemers ontmoet."]];
 const pillars=()=>PILLARS.map((p,i)=>`<article class="prow rv" style="--d:${i*70}ms"><span class="n">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join("");
 function evCard(e,i=0){const [w,h]=[3,2];return `<a class="evc rv" href="#/event/${e.slug}" data-vt-host data-ek="${e.date}" style="--d:${(i%2)*70}ms"><div class="ph" data-vt="e-${e.slug}" style="aspect-ratio:${w}/${h}"><img src="${src(e.cover)}" alt="" width="900" height="600" loading="lazy" decoding="async"></div><div class="body"><time datetime="${e.date}">${DTF.format(pd(e.date))}</time><h3>${esc(e.title)}</h3><p>${esc(e.place)}</p><small>${e.photoCount?e.photoCount+" foto's":""}${e.photoCount&&e.video?" · ":""}${e.video?"aftermovie":""}</small></div></a>`}
 function upcBlock(e,i=0){const d=pd(e.date);return `<article class="solid upc rv" data-ek="${e.date}" style="--d:${i*70}ms"><div class="dbig" aria-hidden="true"><b>${d.getDate()}</b><span>${MSF.format(d).replace(".","")}</span></div><div><h3>${esc(e.title)}</h3><p><time datetime="${e.date}">${DTF.format(d)}</time> · ${esc(e.place)}</p><a href="#/contact">Meer info aanvragen</a></div></article>`}
@@ -254,7 +254,7 @@ async function boot(){
  catch{$("#v-home").innerHTML='<div class="wrap vhead"><h1>Gegevens niet beschikbaar</h1><p class="lead">De ondernemersgegevens konden niet geladen worden. Open deze pagina via een webserver.</p></div>';return}
  PEOPLE=D.people.filter(p=>p.kind==="ondernemer");COMP=D.people.filter(p=>p.kind==="onderneming");D.people.forEach(p=>BY[p.slug]=p);D.events.forEach(e=>EVBY[e.slug]=e);
  ALLEV=[...D.upcoming.map(e=>({...e,up:true})),...D.events.map(e=>({...e,up:false}))];
- const PSLUGS=Array.isArray(D.partners)&&D.partners.length?D.partners:["gunther-de-vleeshouwer","rob-simons","tom-noyez","niels-van-rijsselberghe","anja-de-mil","tanja-de-loore","dimitri-maes","saskia-monseur"].map(slug=>({slug}));
+ const PSLUGS=D.partners;
  PARTNERS=PSLUGS.map(x=>BY[x.slug]).filter(Boolean);PSLUGS.forEach(x=>{if(x.logo&&BY[x.slug])PLOGO[x.slug]=x.logo});
  LOGO_PARTNERS=PSLUGS.filter(x=>!BY[x.slug]&&x.name).map(x=>({name:x.name,logo:x.logo||""}));
  history.scrollRestoration="manual";history.replaceState({i:0},"",location.href);trail[0]=location.hash;
@@ -264,8 +264,13 @@ async function boot(){
  $("#hfeat").innerHTML=feat.map((p,i)=>card(p,i)).join("");$("#hfounder").innerHTML=$("#v-founder .founder").outerHTML;
  $("#hpillars").innerHTML=$("#cpillars").innerHTML=pillars();
  $("#pcards").innerHTML=PARTNERS.map(story).join("")+bcBlock();
- $("#hpartners").innerHTML=`<div class="cards c4 pg">${PARTNERS.map((p,i)=>card(p,i,true)).join("")}</div>${bcBlock()}`;
- const lg=$("#plogos");if(LOGO_PARTNERS.length){lg.innerHTML=LOGO_PARTNERS.map(logoCard).join("");lg.hidden=false}
+ document.querySelectorAll("[data-bio]").forEach(e=>e.innerHTML=window.FOUNDER_BIO);document.querySelectorAll("[data-quote]").forEach(e=>e.textContent="“"+window.FOUNDER_QUOTE+"”");
+ const grid=q=>ovPartnerGrid(PSLUGS.map(x=>x.slug?BY[x.slug]:x).filter(x=>x&&ovMatch(x,q)),(p,i)=>card(p,i,true))+bcBlock();
+ const shown=el=>el.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));
+ $("#hpartners").innerHTML=grid("");
+ ovSearch($("#hpartners"),"Zoek een partner",q=>{$("#hpartners").innerHTML=grid(q);shown($("#hpartners"))});
+ ovSearch($("#hfeat"),"Zoek een member",q=>{const l=q?PEOPLE.filter(p=>!PARTNERS.includes(p)&&ovMatch(p,q)).slice(0,12):feat;$("#hfeat").innerHTML=l.map((p,i)=>card(p,i)).join("")||"<p>Geen ondernemers gevonden.</p>";shown($("#hfeat"))});
+ const lg=$("#plogos");if(LOGO_PARTNERS.length){lg.innerHTML=ovPartnerGrid(D.partners.filter(x=>x.logo));lg.style.display="block";lg.hidden=false}
  $("#faq").innerHTML=D.faq.map(f=>`<details class="solid rv"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
  dirO=Directory("ondernemer",$("#dir-o-filters"),$("#dir-o"),{row:true});
  buildAgenda();setTab("apply");

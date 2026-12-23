@@ -10,8 +10,8 @@ const view=$("#view");
 let D,DIMS={},PEOPLE=[],COMP=[],BY={},EVBY={},ALLEV=[],PARTNERS=[],LOGOP=[];const PLOGO={},COMPOF={};
 const dim=(f,fb)=>DIMS[f]||fb;
 const PODCAST={"lies-van-hoof":{t:"Perfect skin by Lies — in gesprek",d:"Over huid, mindset en ondernemen met aandacht. Voorbeeld van de podcastmodule op een ondernemersprofiel.",len:"32 min"}};
-const STEPS=[["01","Vertel je verhaal","Beantwoord 5 korte vragen."],["02","Kennismaking","We bellen je en plannen de sessie."],["03","Fotosessie","Je artistiek portret, in studio of op locatie."],["04","Profiel online","Jouw profiel staat permanent online."]];
-const PILLARS=[["Artistiek portret","In je werkoutfit, met een object uit je vak. In studio The Spot in Zottegem of op jouw locatie."],["Online profiel","Permanent online en vindbaar per provincie, gemeente en sector."],["Social media","Een publicatie per jaar op onze social media."],["Netwerk & events","Netwerkevents waar je andere ondernemers ontmoet."]];
+const STEPS=[["01","Vertel je verhaal","<a href=\"#/word-lid\">Beantwoord 5 korte vragen →</a>"],["02","Kennismaking","We bellen je en plannen de sessie."],["03","Fotosessie","Ondernemersportret: bij jou of in 1 van onze photostudios over gans Vlaanderen."],["04","Profiel online","Jouw profiel staat permanent online."]];
+const PILLARS=[["Artistiek portret","Artistiek ondernemersportret. In de stijl die jezelf wenst, eventueel in je werkoutfit op met een object uit jouw vak. In onze photostudios over gans Vlaanderen of op jouw locatie."],["Online profiel","Permanent online en vindbaar per provincie, gemeente en sector."],["Social media","Een publicatie per jaar op onze social media."],["Netwerk & events","Netwerkevents waar je andere ondernemers ontmoet."]];
 const SCENES=["Begin","Members","Business club","Events","Concept","Founder"];
 
 /* ---------- helpers ---------- */
@@ -113,17 +113,13 @@ menu.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
 /* ---------- HOME: de zes scènes ---------- */
 function members(){return PEOPLE.filter(p=>!isPartner(p)).sort((a,b)=>(b.featured-a.featured)).slice(0,12)}
 const dateBox=(e)=>{const d=pd(e.date);return `<b>${d.getDate()}</b><small>${MSF.format(d).replace(".","")}</small>`};
+const pgrid=q=>ovPartnerGrid(D.partners.map(x=>x.slug?BY[x.slug]:x).filter(x=>x&&ovMatch(x,q)),pcard);
 function homeHTML(){
  const M=members(),UP=ALLEV.filter(e=>e.up),PAST=ALLEV.filter(e=>!e.up),EV=[...UP,...PAST.slice(0,4)];
  const mnames=M.map((p,i)=>`<a class="bn${i?"":" cur"}" href="#/ondernemer/${p.slug}" tabindex="-1" data-i="${i}">${esc(p.name)}</a>`).join("")+`<a class="bn" href="#/ondernemers" tabindex="-1" data-i="${M.length}">Alle <em>members</em></a>`;
  const mmeta=M.map((p,i)=>`<span class="${i?"":"cur"}">${esc(p.subtitle)}${loc(p)?" · "+esc(loc(p)):""}</span>`).join("")+`<span>Zoek op provincie, gemeente en sector</span>`;
  const mcards=M.map((p,i)=>`<a class="mc${i?"":" cur"}" href="#/ondernemer/${p.slug}" data-i="${i}" style="--i:${i}" aria-label="${esc(p.name)}, ${esc(p.subtitle)}"><div class="ph">${pimg(p,{sizes:"(max-width:700px) 62vw, 380px"})}</div><span class="mn" aria-hidden="true">${String(i+1).padStart(2,"0")}</span></a>`).join("")
   +`<a class="mc mall" href="#/ondernemers" data-i="${M.length}" style="--i:${M.length}"><span>Bekijk alle<br><em>members</em></span><i class="ar big" aria-hidden="true">→</i></a>`;
- const slides=PARTNERS.map((p,i)=>`<article class="pslide${i?"":" cur"}" data-i="${i}" aria-roledescription="dia" aria-label="${esc(p.name)}"${i?' aria-hidden="true"':""}>
-   <a class="pp ph" href="#/ondernemer/${p.slug}" tabindex="${i?-1:0}">${pimg(p,{full:true,eager:i===0})}</a>
-   <div class="pt"><span class="pidx" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><p class="eyebrow">Partner · Business club</p><h2 class="pname">${lastEm(p.name)}</h2><p class="ploc">${esc(loc(p))}</p>${plaque(p)}<div class="pbt"><a class="btn fill" href="#/ondernemer/${p.slug}" tabindex="${i?-1:0}">Bekijk profiel${ar}</a></div></div></article>`).join("");
- const thumbs=PARTNERS.map((p,i)=>`<button type="button" class="pth${i?"":" cur"}" data-i="${i}" aria-label="${esc(p.name)}, ${esc(p.subtitle)}" aria-pressed="${i?"false":"true"}"><img src="${esc(src(p.photo.thumb))}" alt="" width="48" height="72" loading="lazy" decoding="async"></button>`).join("");
- const logos=LOGOP.map(l=>`<span class="lg">${l.logo?`<img src="${esc(src(l.logo))}" alt="${esc(l.name)}" width="120" height="48" loading="lazy">`:esc(l.name)}</span>`).join("");
  const evrows=EV.map((e,i)=>{const d=pd(e.date);return `<li><a class="er${i?"":" cur"}" href="#/event/${e.slug}" data-i="${i}"><span class="ed">${dateBox(e)}</span><span class="et"><span class="chip${e.up?" up":""}">${e.up?"Binnenkort":"Terugblik · "+YF.format(d)}</span><h3>${esc(e.title)}</h3><p>${esc(e.place)}</p></span><i class="ar" aria-hidden="true">→</i></a></li>`}).join("");
  const evview=EV.map((e,i)=>{const d=pd(e.date);return `<figure class="evf${i?"":" cur"}" data-i="${i}">${e.cover?`<img src="${esc(src(e.cover))}" alt="" width="900" height="600" loading="lazy" decoding="async">`:`<div class="evplate"><span aria-hidden="true">${d.getDate()}</span><p>${esc(DTF.format(d))}</p></div>`}<figcaption>${e.up?"Binnenkort":"Terugblik"}</figcaption></figure>`}).join("");
  const crows=STEPS.map((s,i)=>`<li class="crow" style="--i:${i}"><span class="cn" aria-hidden="true">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></li>`).join("");
@@ -135,8 +131,8 @@ function homeHTML(){
   <div class="s0-foot">
    <p class="lead">Een artistiek portret, een online profiel en een netwerk dat samenkomt op events. Kies hoe je erbij hoort.</p>
    <div class="doors">
-    <a class="door" href="#/word-lid"><span class="dnum" aria-hidden="true">01</span><span class="dk">Member</span><b>Word member</b><span class="dd">Artistiek portret, online ondernemersprofiel en netwerk. €350 per jaar, excl. btw.</span><i class="ar big" aria-hidden="true">→</i></a>
-    <a class="door" href="#/word-partner"><span class="dnum" aria-hidden="true">02</span><span class="dk">Business club</span><b>Word partner</b><span class="dd">Jouw bedrijf én het gezicht erachter, samen in de kijker met een eigen partnerprofiel.</span><i class="ar big" aria-hidden="true">→</i></a>
+    <a class="door" href="#/word-lid"><span class="dnum" aria-hidden="true">01</span><span class="dk">Members Club</span><b>Word member</b><span class="dd">Artistiek portret, online ondernemersprofiel en netwerk. €350 per jaar, excl. btw.</span><i class="ar big" aria-hidden="true">→</i></a>
+    <a class="door" href="#/word-partner"><span class="dnum" aria-hidden="true">02</span><span class="dk">Business Club</span><b>Word partner</b><span class="dd">Jouw bedrijf én het gezicht erachter, samen in de kijker met een eigen partnerprofiel.</span><i class="ar big" aria-hidden="true">→</i></a>
    </div>
   </div>
  </div>
@@ -151,10 +147,8 @@ function homeHTML(){
 </section>
 
 <section class="scene s2" id="sc2" data-name="Business club" aria-label="Business club">
- <header class="sh"><p class="eyebrow rl"><span>Ontdek onze business club</span></p><div class="shr"><span class="since">Meer zichtbaarheid vanaf 2027</span><a class="more" href="#/partners">Alle partners${ar}</a></div></header>
- <div class="stage" id="pstage" role="group" aria-roledescription="carrousel" aria-label="Partners van de business club">${slides}</div>
- <div class="pctl"><button type="button" class="arw" data-p="-1" aria-label="Vorige partner">←</button><div class="pths">${thumbs}</div><button type="button" class="arw" data-p="1" aria-label="Volgende partner">→</button></div>
- <div class="plogos"><span class="pk">Ook partner</span>${logos}<a class="lg ghost" href="#/word-partner">Jouw logo hier</a><a class="lg ghost" href="#/word-partner">Jouw logo hier</a></div>
+ <header class="sh"><div><p class="eyebrow rl"><span>Business Club</span></p><h2 class="h2">Ontdek onze <em>partners</em></h2></div><div class="shr"><span class="since">Meer zichtbaarheid vanaf 2027</span><a class="more" href="#/partners">Alle partners${ar}</a></div></header>
+ <div id="pgrid">${pgrid("")}</div>
 </section>
 
 <section class="scene s3" id="sc3" data-name="Events" aria-label="Events en agenda">
@@ -170,13 +164,13 @@ function homeHTML(){
 
 <section class="scene s5" id="sc5" data-name="Founder" aria-label="Founder en aanvraag">
  <div class="s5l"><div class="fph"><img src="${esc(src("shared/people/gunter-broodcoorens.webp"))}" alt="Portret van Gunter Broodcoorens, oprichter van Ondernemers Vlaanderen" width="720" height="1080" loading="lazy" decoding="async"></div>
-  <div class="fcap"><p class="eyebrow rl"><span>Founder</span></p><h2 class="fname">Gunter <em>Broodcoorens</em></h2><p>Fotograaf en merkstrateeg. Oprichter van Ondernemers Vlaanderen, met photostudio The Spot in Zottegem.</p><blockquote>“Ik geloof dat authenticiteit verkoopt.”</blockquote><a class="ulink" href="#/founder">Meer over Gunter</a></div></div>
+  <div class="fcap"><p class="eyebrow rl"><span>Founder</span></p><h2 class="fname">Gunter <em>Broodcoorens</em></h2><p>Fotograaf &amp; merkstrateeg. Vanuit zijn photostudio te Zottegem werkt hij voor bedrijven, magazines &amp; particulieren.</p><blockquote>“Ik geloof dat authenticiteit verkoopt.”</blockquote><a class="ulink" href="#/founder">Meer over Gunter</a></div></div>
  <div class="s5r"><p class="eyebrow rl"><span>Aanvragen</span></p><h2 class="mega">Laat je <em>zien</em>.</h2><p class="lead">Vraag je lidmaatschap aan of stel ons een vraag. We antwoorden persoonlijk.</p>${formHTML("member",false)}</div>
 </section>`}
 
 function footerHTML(){return `<footer class="foot"><div class="foot-in"><div><a class="brand" href="#/">Ondernemers <em>Vlaanderen</em></a><address>Vosken 1, 9620 Zottegem</address><p><a class="ulink" href="#/privacy">Privacybeleid</a></p></div>
  <form class="nl" novalidate><p class="eyebrow">Nieuwsbrief</p><div class="nlr"><label class="fld">E-mailadres<input name="email" type="email" autocomplete="email" inputmode="email" required></label><button class="btn fill" type="submit">Inschrijven</button></div><input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="chk"><input type="checkbox" name="consent" required><span>Ik ga akkoord met het <a href="#/privacy">privacybeleid</a>.</span></label><p class="msg" role="status" aria-live="polite"></p></form></div>
- <p class="credit">Ontwerp: Juan Pablo</p></footer>`}
+ <p class="clubs" style="display:flex;flex-wrap:wrap;gap:10px 28px;margin:20px 0"><a href="#/word-lid">Members Club (word member)</a><a href="#/word-partner">Business Club (word partner)</a></p><p class="credit">Ontwerp: Juan Pablo</p></footer>`}
 
 /* ---------- HOME: gedrag ---------- */
 let homeT=[],activeScene=-1;
@@ -194,17 +188,8 @@ function initHome(){
  track.addEventListener("dragstart",e=>e.preventDefault());
  fitNames();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitNames);
 
- /* partners: één plan tegelijk */
- const sl=$$(".pslide",view),ths=$$(".pth",view);let pc=0,ptimer=0,user=false;
- const setP=(i,u)=>{i=(i+sl.length)%sl.length;if(i===pc)return;if(u)user=true;const o=sl[pc];o.classList.remove("cur");o.classList.add("out");o.setAttribute("aria-hidden","true");$$("a",o).forEach(a=>a.tabIndex=-1);setTimeout(()=>o.classList.remove("out"),900);
-  pc=i;const n=sl[i];n.classList.add("cur");n.removeAttribute("aria-hidden");$$("a",n).forEach(a=>a.tabIndex=0);ths.forEach((t,k)=>{t.classList.toggle("cur",k===i);t.setAttribute("aria-pressed",String(k===i))})};
- $$("[data-p]",view).forEach(b=>b.addEventListener("click",()=>setP(pc+ +b.dataset.p,true)));
- ths.forEach((t,i)=>t.addEventListener("click",()=>setP(i,true)));
- const st=$("#pstage");let tx=0,ty=0;st.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;user=true},{passive:true});
- st.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.4)setP(pc+(dx<0?1:-1),true)},{passive:true});
- homeKey=e=>{if(activeScene!==2||e.target.closest("input,textarea,select"))return;if(e.key==="ArrowRight"){setP(pc+1,true)}else if(e.key==="ArrowLeft"){setP(pc-1,true)}};
- const tick=()=>{if(!user&&activeScene===2&&!RM.matches&&!document.hidden&&!st.matches(":hover,:focus-within"))setP(pc+1)};
- homeT.push(setInterval(tick,7000));
+ ovSearch($("#mtrack"),"Zoek een member",null,q=>{DS.q=q;location.hash="#/ondernemers"});
+ ovSearch($("#pgrid"),"Zoek een partner",q=>{$("#pgrid").innerHTML=pgrid(q);$$("#pgrid .rv").forEach(x=>x.classList.add("in"))});
 
  /* events: lijst stuurt het beeld */
  const rows=$$(".er",view),figs=$$(".evf",view);let ec=0;
@@ -236,7 +221,7 @@ addEventListener("resize",()=>{if(!sy)sy=requestAnimationFrame(onScroll)});
 
 /* ---------- PAGINA'S ---------- */
 const pageHead=(k,h,lead)=>`<header class="phead"><p class="eyebrow rl rv"><span class="pgk">${k}</span></p><h1 class="mega rv" style="--d:60ms" tabindex="-1">${h}</h1>${lead?`<p class="lead rv" style="--d:120ms">${lead}</p>`:""}</header>`;
-const doors=()=>`<div class="doors2"><a class="door" href="#/word-lid"><span class="dnum" aria-hidden="true">01</span><span class="dk">Member</span><b>Word member</b><span class="dd">Artistiek portret, online profiel en netwerk. €350 per jaar, excl. btw.</span><i class="ar big" aria-hidden="true">→</i></a><a class="door" href="#/word-partner"><span class="dnum" aria-hidden="true">02</span><span class="dk">Business club</span><b>Word partner</b><span class="dd">Je bedrijf én het gezicht erachter, met een eigen partnerprofiel.</span><i class="ar big" aria-hidden="true">→</i></a></div>`;
+const doors=()=>`<div class="doors2"><a class="door" href="#/word-lid"><span class="dnum" aria-hidden="true">01</span><span class="dk">Members Club</span><b>Word member</b><span class="dd">Artistiek portret, online profiel en netwerk. €350 per jaar, excl. btw.</span><i class="ar big" aria-hidden="true">→</i></a><a class="door" href="#/word-partner"><span class="dnum" aria-hidden="true">02</span><span class="dk">Business Club</span><b>Word partner</b><span class="dd">Je bedrijf én het gezicht erachter, met een eigen partnerprofiel.</span><i class="ar big" aria-hidden="true">→</i></a></div>`;
 
 /* directory */
 const DS={q:"",prov:"",mun:"",sec:"",n:24};
@@ -264,10 +249,9 @@ function dirInit(){const g=$("#dgrid"),more=$("#dmore");
 function partnersPage(){
  const rows=PARTNERS.map((p,i)=>`<article class="prow ${i%2?"flip":""}"><a class="prp ph rv" href="#/ondernemer/${p.slug}">${pimg(p,{full:true,sizes:"(max-width:800px) 80vw, 40vw"})}</a>
   <div class="prt"><span class="pidx rv" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><p class="eyebrow rl rv"><span>Partner · Business club</span></p><h2 class="pname rv" style="--d:60ms">${lastEm(p.name)}</h2><p class="ploc rv" style="--d:130ms">${esc(loc(p))} · ${esc(p.sector)}</p><div class="rv" style="--d:170ms">${plaque(p)}</div><p class="rv pq" style="--d:200ms">${esc(first(p.bio[0]))}</p><div class="pbt rv" style="--d:230ms"><a class="btn fill" href="#/ondernemer/${p.slug}">Bekijk online profiel${ar}</a></div></div></article>`).join("");
- const logos=LOGOP.map(l=>`<span class="lg">${l.logo?`<img src="${esc(src(l.logo))}" alt="${esc(l.name)}" width="120" height="48" loading="lazy">`:esc(l.name)}</span>`).join("");
  return `<div class="page wide">${pageHead("Partners · Business club","De <em>business club</em>","Business Club — meer zichtbaarheid vanaf 2027. Partners tonen hun bedrijf én de ondernemer erachter, met een eigen online ondernemersprofiel en een vaste plek op de events.")}
  <div class="prows">${rows}</div>
- <section class="plstrip rv"><p class="eyebrow rl"><span>Ook partner</span></p><div class="plogos2">${logos}<a class="lg ghost" href="#/word-partner">Jouw logo hier</a><a class="lg ghost" href="#/word-partner">Jouw logo hier</a><a class="lg ghost" href="#/word-partner">Jouw logo hier</a></div></section>
+ <section class="plstrip rv"><p class="eyebrow rl"><span>Ook partner</span></p><div>${ovPartnerGrid(D.partners.filter(x=>x.logo))}</div><div class="plogos2"><a class="lg ghost" href="#/word-partner">Jouw logo hier</a><a class="lg ghost" href="#/word-partner">Jouw logo hier</a><a class="lg ghost" href="#/word-partner">Jouw logo hier</a></div></section>
  <section class="cta rv"><h2 class="h2">Jouw bedrijf én het gezicht <em>erachter</em>.</h2><div class="btns"><a class="btn fill" href="#/word-partner">Word partner${ar}</a><a class="btn" href="#/concept">Het concept</a></div></section></div>`}
 const first=t=>{t=String(t||"");const m=t.match(/^(.+?[.!?])(\s|$)/);let r=m?m[1]:t;if(r.length>170)r=r.slice(0,167).replace(/\s+\S*$/,"")+"…";return r};
 
@@ -310,16 +294,15 @@ function conceptPage(){
  <section class="blk"><p class="eyebrow rl rv"><span>Wat zit erin</span></p><div class="pill4">${PILLARS.map((p,i)=>`<article class="rv" style="--d:${i*60}ms"><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join("")}</div></section>
  <section class="blk"><p class="eyebrow rl rv"><span>Wat kost het?</span></p><div class="prices">
   <article class="price rv"><p class="pk">Lid</p><p class="amt"><b>€350</b><span>/jaar excl. btw</span></p><ul><li>Artistiek portret</li><li>Online profiel</li><li>Publicatie op social media</li><li>Uitnodigingen voor events</li></ul></article>
-  <article class="price rv" style="--d:70ms"><p class="pk">Bedrijfsreportage</p><p class="amt"><b>€1.000</b><span>excl. btw</span></p><ul><li>Bedrijfsreportage</li><li>Inclusief 1 jaar zichtbaarheid</li></ul></article>
-  <article class="price rv" style="--d:140ms"><p class="pk">Extra's voor leden</p><ul class="ex"><li><span>Bedrijfsreportage</span><b>€500 <small>eenmalig</small></b></li><li><span>Podcast</span><b>€500 <small>eenmalig</small></b></li></ul></article></div>
+  <article class="price rv" style="--d:140ms"><p class="pk">Extra opties (geen verplichting)</p><ul class="ex"><li><span>Bedrijfsreportage</span><b>€500 <small>eenmalig</small></b></li><li><span>Podcast</span><b>€500 <small>eenmalig</small></b></li></ul></article></div>
   <p class="fine rv">Je betaalt niets bij het aanvragen. Jaarlijks verlengbaar; opzeggen kan door 1 maand vooraf te verwittigen.</p></section>
- <section class="forwho rv"><p class="eyebrow rl"><span>Voor wie</span></p><h2 class="h2">Voor iedereen met een <em>btw-nummer</em> of onderneming.</h2><p class="lead">Handelaars, kmo's, vrije beroepen en zelfstandigen: iedereen met een btw-nummer of een eigen onderneming kan lid worden.</p></section>
+ <section class="forwho rv"><p class="eyebrow rl"><span>Voor wie</span></p><h2 class="h2">Voor iedereen die <em>ondernemend</em> in het leven staat.</h2><p class="lead">Handelaars, kmo's, vrije beroepen en zelfstandigen: iedereen met een btw-nummer of een eigen onderneming kan lid worden.</p></section>
  <section class="blk"><p class="eyebrow rl rv"><span>Veelgestelde vragen</span></p><div class="faq">${D.faq.map((f,i)=>`<details class="rv" style="--d:${i*40}ms"><summary>${esc(f.q)}<i aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`).join("")}</div></section>
  <section class="cta rv"><h2 class="h2">Kies jouw <em>plek</em>.</h2>${doors()}</section></div>`}
 
 function founderPage(){return `<article class="ficha founder"><div class="fp"><div class="fpi ph"><img src="${esc(src("shared/people/gunter-broodcoorens.webp"))}" alt="Portret van Gunter Broodcoorens, oprichter van Ondernemers Vlaanderen" width="720" height="1080" fetchpriority="high" decoding="async"></div></div>
  <div class="fb"><p class="eyebrow rl"><span>Founder</span></p><h1 class="mega nm" tabindex="-1">Gunter <em>Broodcoorens</em></h1><p class="pco">Fotograaf en merkstrateeg</p>
- <div class="bio"><p>Gunter Broodcoorens is oprichter van Ondernemers Vlaanderen en heeft zijn photostudio The Spot in Zottegem.</p></div><blockquote class="quote">“Ik geloof dat authenticiteit verkoopt.”</blockquote>
+ <div class="bio">${window.FOUNDER_BIO}</div><blockquote class="quote">“${window.FOUNDER_QUOTE}”</blockquote>
  <div class="dbtns"><a class="btn fill" href="#/contact">Contact${ar}</a><a class="btn" href="#/word-lid">Word member</a></div></div></article>`}
 function formPage(t){return `<div class="page narrow">${pageHead(t==="contact"?"Contact":"Aanvraag","Laat je <em>zien</em>.","Vraag je lidmaatschap aan of stel ons een vraag. We antwoorden persoonlijk.").replace('class="pgk"','class="pgk"')}<div class="rv" style="--d:140ms">${formHTML(t,true)}</div></div>`}
 const privacyPage=()=>`<div class="page narrow">${pageHead("Juridisch","Privacy<em>beleid</em>","De volledige privacy- en cookietekst wordt door de klant aangeleverd (tekst te bevestigen door klant). Gegevens uit de formulieren worden enkel gebruikt om je aanvraag of vraag op te volgen.")}</div>`;
@@ -382,7 +365,7 @@ async function boot(){
  const UPS=(D.upcoming||[]).map(e=>({...e,slug:"up-"+slugify(e.title+" "+e.date),up:true,gallery:[],cover:""}));UPS.forEach(e=>EVBY[e.slug]=e);
  D.events.forEach(e=>EVBY[e.slug]=e);
  ALLEV=[...UPS.sort((a,b)=>a.date.localeCompare(b.date)),...D.events.map(e=>({...e,up:false})).sort((a,b)=>b.date.localeCompare(a.date))];
- const PS=Array.isArray(D.partners)&&D.partners.length?D.partners:["gunther-de-vleeshouwer","rob-simons","tom-noyez","niels-van-rijsselberghe","anja-de-mil","tanja-de-loore","dimitri-maes","saskia-monseur"].map(slug=>({slug}));
+ const PS=D.partners;
  PARTNERS=PS.map(x=>BY[x.slug]).filter(Boolean);PS.forEach(x=>{if(x.logo&&BY[x.slug])PLOGO[x.slug]=x.logo});
  LOGOP=PS.filter(x=>!BY[x.slug]&&x.name).map(x=>({name:x.name,logo:x.logo||""})); /* partners zonder portret: logo of naam; niets verzinnen */
  COMP.forEach(c=>{const p=PEOPLE.find(x=>hostOf(x.website)&&hostOf(x.website)===hostOf(c.website));if(p)COMPOF[p.slug]=c});

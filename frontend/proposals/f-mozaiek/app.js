@@ -17,8 +17,8 @@ const longDate=s=>new Intl.DateTimeFormat("nl-BE",{day:"numeric",month:"long",ye
 let D,DIMS={},PEOPLE=[],BY={},COMPOF={},PARTNERS=[],PLOGO={},LOGO_PARTNERS=[],EVBY={};
 const dim=(p,def)=>DIMS[p]||def;
 const PODCAST={"lies-van-hoof":{t:"Perfect skin by Lies — in gesprek",d:"Over huid, mindset en ondernemen met aandacht. Voorbeeld van de podcastmodule op een ondernemersprofiel.",len:32*60}};
-const PILLARS=[["01","Artistiek portret","In je werkoutfit, met een object uit je vak. In studio The Spot in Zottegem of op jouw locatie."],["02","Online profiel","Permanent online en vindbaar per provincie, gemeente en sector."],["03","Social media","Een publicatie per jaar op onze social media."],["04","Netwerk & events","Netwerkevents waar je andere ondernemers ontmoet."]];
-const STEPS=[["Vertel je verhaal","Beantwoord 5 korte vragen."],["Kennismaking","We bellen je en plannen de sessie."],["Fotosessie","Je artistiek portret, in studio of op locatie."],["Profiel online","Jouw profiel staat permanent online."]];
+const PILLARS=[["01","Artistiek portret","Artistiek ondernemersportret. In de stijl die jezelf wenst, eventueel in je werkoutfit op met een object uit jouw vak. In onze photostudios over gans Vlaanderen of op jouw locatie."],["02","Online profiel","Permanent online en vindbaar per provincie, gemeente en sector."],["03","Social media","Een publicatie per jaar op onze social media."],["04","Netwerk & events","Netwerkevents waar je andere ondernemers ontmoet."]];
+const STEPS=[["Vertel je verhaal","<a href=\"#/word-lid\">Beantwoord 5 korte vragen →</a>"],["Kennismaking","We bellen je en plannen de sessie."],["Fotosessie","Ondernemersportret: bij jou of in 1 van onze photostudios over gans Vlaanderen."],["Profiel online","Jouw profiel staat permanent online."]];
 const loc=p=>[p.municipality,p.province].filter(Boolean).join(", ");
 const href=p=>"#/ondernemer/"+p.slug;
 const isPartner=p=>PARTNERS.includes(p);
@@ -61,6 +61,11 @@ const observe=r=>$$(".rv,[data-live]",r).forEach(el=>io.observe(el));
 function dockState(){$("#dock").classList.toggle("off",cur&&cur.name==="home"&&(doorsVis||ctaVis))}
 
 /* ---------- home ---------- */
+function buildClubs(){
+ const lm=$("#hm"),pg=$("#hp"),feat=[...PEOPLE.filter(p=>p.featured),...PEOPLE].filter((p,i,a)=>!isPartner(p)&&a.indexOf(p)===i).slice(0,6);
+ const members=q=>{lm.innerHTML=(q?PEOPLE.filter(p=>!isPartner(p)&&ovMatch(p,q)).slice(0,12):feat).map(card).join("")||"<p>Geen ondernemers gevonden.</p>"};
+ const partners=q=>{pg.innerHTML=ovPartnerGrid(D.partners.map(x=>x.slug?BY[x.slug]:x).filter(x=>x&&ovMatch(x,q)),card)};
+ members("");partners("");ovSearch(lm,"Zoek een member",members);ovSearch(pg,"Zoek een partner",partners)}
 function buildHome(){
  const pool=shuffle(PEOPLE.filter(p=>!isPartner(p)),7),feat=PEOPLE.filter(p=>p.featured&&!isPartner(p));
  HOME.pool=[...feat,...pool.filter(p=>!feat.includes(p))].slice(0,30);
@@ -133,7 +138,7 @@ function pagePartners(){
  const perks=[["01","Logo én gezicht","Je bedrijfslogo samen met het portret van de ondernemer erachter."],["02","Online ondernemersprofiel","Een eigen profielpagina met bedrijf, reportage en podcast."],["03","Meer zichtbaarheid vanaf 2027","Een vaste plek op het platform en op de events van de Business Club."]];
  const main=`<section class="sec"><div class="perks">${perks.map((x,i)=>`<div class="perk rv" style="--d:${i*70}ms"><span class="n">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div></section>
   <section class="sec"><h2 class="h2x">Onze <em>partners</em></h2>${PARTNERS.map(partnerRow).join("")}</section>
-  ${LOGO_PARTNERS.length?`<section class="sec"><h2 class="h2x">Ook in de <em>Business Club</em></h2><div class="logoplates">${LOGO_PARTNERS.map(x=>plate({slug:x.slug,subtitle:x.name,name:x.name})).join("")}</div></section>`:""}
+  ${LOGO_PARTNERS.length?`<section class="sec"><h2 class="h2x">Ook in de <em>Business Club</em></h2><div>${ovPartnerGrid(D.partners.filter(x=>x.logo))}</div></section>`:""}
   <section class="sec"><div class="forwho rv"><div><p class="eyebrow">Business Club</p><h2>Meer zichtbaarheid <em>vanaf 2027</em></h2></div><div><p>Partners tonen hun bedrijfslogo én het gezicht erachter, met een eigen online ondernemersprofiel.</p><div class="actions"><a class="btn gold" href="#/word-partner">Word partner <i class="ar" aria-hidden="true">→</i></a><a class="btn" href="#/concept">Het concept</a></div></div></div></section>`;
  return {title:"Business Club",html:shell(phead("02","Partners · Business Club","De <em>Business Club</em>","Partners tonen hun bedrijf én de ondernemer erachter, met een eigen plek op het platform en op de events."),alsoLinks("partners")+ctaBox("partner"),main)}}
 
@@ -205,14 +210,14 @@ function pageEvent(slug){const e=EVBY[slug];if(!e)return null;const i=D.events.i
 /* ---------- concept / founder / privacy ---------- */
 function pageConcept(){
  const main=`<section class="sec">${PILLARS.map((p,i)=>`<div class="crow rv" style="--d:${i*60}ms"><span class="n">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join("")}</section>
- <section class="sec"><h2 class="h2x">Wat kost <em>het</em>?</h2><div class="prices"><article class="price g rv"><p class="k">Lid</p><p class="amt">€350<small>/jaar excl. btw</small></p><ul><li>Artistiek portret</li><li>Online profiel</li><li>Publicatie op social media</li><li>Uitnodigingen voor events</li></ul></article><article class="price rv" style="--d:70ms"><p class="k">Bedrijfsreportage</p><p class="amt">€1.000<small>excl. btw</small></p><ul><li>Bedrijfsreportage</li><li>Inclusief 1 jaar zichtbaarheid</li></ul></article><article class="price rv" style="--d:140ms"><p class="k">Extra's voor leden</p><ul class="ex"><li><span>Bedrijfsreportage</span><b>€500 <small>eenmalig</small></b></li><li><span>Podcast</span><b>€500 <small>eenmalig</small></b></li></ul></article></div><p class="fine">Je betaalt niets bij het aanvragen. Jaarlijks verlengbaar; opzeggen kan door 1 maand vooraf te verwittigen.</p></section>
- <section class="sec"><div class="forwho rv"><div><p class="eyebrow">Voor wie</p><h2>Voor iedereen met een <em>btw-nummer</em> of onderneming</h2></div><p>Handelaars, kmo's, vrije beroepen en zelfstandigen: iedereen met een btw-nummer of een eigen onderneming kan lid worden.</p></div></section>
+ <section class="sec"><h2 class="h2x">Wat kost <em>het</em>?</h2><div class="prices"><article class="price g rv"><p class="k">Lid</p><p class="amt">€350<small>/jaar excl. btw</small></p><ul><li>Artistiek portret</li><li>Online profiel</li><li>Publicatie op social media</li><li>Uitnodigingen voor events</li></ul></article><article class="price rv" style="--d:140ms"><p class="k">Extra opties (geen verplichting)</p><ul class="ex"><li><span>Bedrijfsreportage</span><b>€500 <small>eenmalig</small></b></li><li><span>Podcast</span><b>€500 <small>eenmalig</small></b></li></ul></article></div><p class="fine">Je betaalt niets bij het aanvragen. Jaarlijks verlengbaar; opzeggen kan door 1 maand vooraf te verwittigen.</p></section>
+ <section class="sec"><div class="forwho rv"><div><p class="eyebrow">Voor wie</p><h2>Voor iedereen die <em>ondernemend</em> in het leven staat</h2></div><p>Handelaars, kmo's, vrije beroepen en zelfstandigen: iedereen met een btw-nummer of een eigen onderneming kan lid worden.</p></div></section>
  <section class="sec"><h2 class="h2x">Zo werkt <em>het</em></h2><ol class="steps">${STEPS.map((s,i)=>`<li class="rv" style="--d:${i*70}ms"><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("")}</ol></section>
  <section class="sec"><h2 class="h2x">Veelgestelde <em>vragen</em></h2>${D.faq.map(f=>`<details class="q"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</section>
  <section class="sec"><div class="actions"><a class="btn gold" href="#/word-lid">Word member <i class="ar" aria-hidden="true">→</i></a><a class="btn" href="#/word-partner">Word partner <i class="ar" aria-hidden="true">→</i></a></div></section>`;
  return {title:"Concept",html:shell(phead("04","Concept","Jouw zichtbaarheid in enkele <em>stappen</em>","Ondernemers Vlaanderen brengt members, partners, podcasts en events samen."),alsoLinks("concept")+ctaBox("member"),main)}}
 function pageFounder(){
- const main=`<div class="fgrid2"><div class="ph rv"><img src="../../shared/people/gunter-broodcoorens.webp" alt="Portret van Gunter Broodcoorens, oprichter van Ondernemers Vlaanderen" width="720" height="1080" decoding="async"></div><div><p class="eyebrow">Oprichter</p><h2 class="h2x" style="margin-top:12px">Fotograaf en merkstrateeg</h2><p class="lead2">Gunter Broodcoorens is oprichter van Ondernemers Vlaanderen en heeft zijn photostudio The Spot in Zottegem.</p><blockquote>“Ik geloof dat authenticiteit <em>verkoopt</em>.”</blockquote><div class="actions"><a class="btn gold" href="#/contact">Contact <i class="ar" aria-hidden="true">→</i></a><a class="btn" href="#/concept">Het concept</a></div></div></div>`;
+ const main=`<div class="fgrid2"><div class="ph rv"><img src="../../shared/people/gunter-broodcoorens.webp" alt="Portret van Gunter Broodcoorens, oprichter van Ondernemers Vlaanderen" width="720" height="1080" decoding="async"></div><div><p class="eyebrow">Oprichter</p><h2 class="h2x" style="margin-top:12px">Fotograaf en merkstrateeg</h2><div class="lead2">${window.FOUNDER_BIO}</div><blockquote>“${window.FOUNDER_QUOTE}”</blockquote><div class="actions"><a class="btn gold" href="#/contact">Contact <i class="ar" aria-hidden="true">→</i></a><a class="btn" href="#/concept">Het concept</a></div></div></div>`;
  return {title:"Founder",html:shell(phead("05","Founder","Gunter <em>Broodcoorens</em>",""),alsoLinks("founder")+ctaBox("member"),main)}}
 const pagePrivacy=()=>({title:"Privacybeleid",html:shell(phead("§","Juridisch","Privacy<em>beleid</em>","Tekst te bevestigen door klant."),alsoLinks("")+ctaBox("member"),`<p class="lead2">De volledige privacy- en cookietekst wordt door de klant aangeleverd (tekst te bevestigen door klant). Gegevens uit de formulieren worden enkel gebruikt om je aanvraag of vraag op te volgen.</p>`)});
 
@@ -332,11 +337,11 @@ async function boot(){
  try{[D,DIMS]=await Promise.all([loadDirectory("../../shared/"),fetch("dims.json").then(r=>r.ok?r.json():{}).catch(()=>({}))])}
  catch{$("#home").innerHTML='<div class="wrap"><h1>Gegevens niet beschikbaar</h1><p>De ondernemersgegevens konden niet geladen worden. Open deze pagina via een webserver.</p></div>';return}
  PEOPLE=D.people.filter(p=>p.kind==="ondernemer");const COMP=D.people.filter(p=>p.kind==="onderneming");D.people.forEach(p=>BY[p.slug]=p);D.events.forEach(e=>EVBY[e.slug]=e);
- const PS=Array.isArray(D.partners)&&D.partners.length?D.partners:["gunther-de-vleeshouwer","rob-simons","tom-noyez","niels-van-rijsselberghe","anja-de-mil","tanja-de-loore","dimitri-maes","saskia-monseur"].map(slug=>({slug}));
+ const PS=D.partners;
  PARTNERS=PS.map(x=>BY[x.slug]).filter(Boolean);PS.forEach(x=>{if(x.logo&&BY[x.slug])PLOGO[x.slug]=x.logo});
  LOGO_PARTNERS=PS.filter(x=>!BY[x.slug]&&x.name).map(x=>({slug:"p-"+norm(x.name).replace(/\W+/g,"-"),name:x.name,logo:x.logo||""}));
  COMP.forEach(c=>{const p=PEOPLE.find(x=>hostOf(x.website)&&hostOf(x.website)===hostOf(c.website));if(p)COMPOF[p.slug]=c});
- buildHome();heroVideo();
+ buildHome();buildClubs();heroVideo();
  history.scrollRestoration="manual";
  route();
  observe(document);io.observe($("#doors"));
